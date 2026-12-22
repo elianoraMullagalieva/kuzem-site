@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KÜZEM · видео в макете</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;800;900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Oranienbaum&family=Pinyon+Script&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#efe8dc;--line:rgba(239,232,220,.24)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0b0c08;overflow:hidden;color:var(--fg);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,7,.6),rgba(10,11,7,0) 16%,rgba(10,11,7,0) 70%,rgba(10,11,7,.6))}
+.black{position:absolute;inset:0;background:#0b0c08;opacity:0;transition:opacity .25s}
+.noise{position:absolute;inset:-50%;opacity:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");mix-blend-mode:overlay}
+header{position:absolute;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 32px;border-bottom:1px solid var(--line);font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.03em;text-transform:uppercase}
+.logo{font:900 20px 'Hanken Grotesk',sans-serif;letter-spacing:.05em;text-transform:none}
+nav{display:flex;gap:4px}
+nav a{padding:6px 11px;border-radius:99px;opacity:.65}
+nav a.on{opacity:1;box-shadow:inset 0 0 0 1px var(--line)}
+.right{justify-self:end;display:flex;gap:14px;align-items:center}
+.pill{padding:7px 13px;border-radius:99px;background:var(--fg);color:#12130b}
+.t{position:absolute;z-index:4;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .5s}
+.t.on{opacity:1;transform:none;transition:opacity .6s .3s,transform .6s .3s}
+.lab{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:12px}
+.h{font:800 clamp(36px,4vw,64px)/.95 'Hanken Grotesk',sans-serif;letter-spacing:-.025em}
+.h i{font:italic 400 1.1em/.8 'Instrument Serif',serif;letter-spacing:0}
+.p{font:400 14px/1.5 'Hanken Grotesk',sans-serif;max-width:32ch;opacity:.85;margin-top:14px}
+.q{font:italic 400 clamp(26px,2.4vw,40px)/1.1 'Instrument Serif',serif;text-align:center}
+.foot{position:absolute;z-index:5;left:32px;right:32px;bottom:24px;display:flex;justify-content:space-between;font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.cards{position:absolute;z-index:4;left:32px;right:32px;bottom:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cards div{aspect-ratio:1/1;border:1px solid var(--line);background:rgba(239,232,220,.04)}
+.cards p{font:400 11px 'IBM Plex Mono',monospace;margin-top:8px;opacity:.75;text-transform:uppercase}
+
+header{border-bottom:0!important;font:400 11px/1.4 Manrope,sans-serif!important;letter-spacing:.08em!important;background:linear-gradient(rgba(5,5,5,.5),rgba(5,5,5,0))}
+.logo{font:italic 400 26px/1 'Instrument Serif',serif!important;justify-self:center;letter-spacing:0!important;white-space:nowrap;text-transform:none!important}
+.h{font:400 clamp(48px,6.4vw,104px)/.92 'Oranienbaum',serif!important;letter-spacing:.005em!important;text-transform:uppercase}
+.h i{font:inherit!important;font-style:normal!important}
+.lab,.foot,.cards p{font-family:Manrope,sans-serif!important;letter-spacing:.12em!important}
+.p{font:400 clamp(14px,1.3vw,19px)/1.35 'Oranienbaum',serif!important;text-transform:uppercase;letter-spacing:.07em;max-width:40ch}
+.q{font:400 clamp(30px,3vw,52px)/1.05 'Oranienbaum',serif!important;text-transform:uppercase}
+body.instr .h,body.instr .p,body.instr .q{font-family:'Instrument Serif',serif!important}
+.vsw{position:absolute;z-index:9;right:24px;bottom:56px;display:flex;gap:4px;font:500 10px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.vsw button{all:unset;cursor:pointer;padding:8px 11px;border-radius:99px;background:rgba(5,5,5,.5);opacity:.65}.vsw button.on{opacity:1;background:#efe8dc;color:#0b0b0b}
+nav a{box-shadow:none!important;border:0!important}.pill{background:none!important;color:inherit!important;padding:0!important}
+.t.first .h{font-size:clamp(40px,5.2vw,84px)!important}
+@media (max-width:760px){nav{display:none!important}header{grid-template-columns:1fr auto!important;padding:14px 18px!important}
+.t:not(.first){top:auto!important;bottom:120px!important;left:18px!important;right:18px!important;transform:none!important;text-align:left!important}
+.t:not(.first) .h{font-size:44px!important}.t .p{font-size:13px!important}.vsw{bottom:62px;right:12px}}
+nav{justify-self:start;gap:30px!important;display:flex}nav a{opacity:.72}nav a.on{opacity:1}
+header{font:500 11px Manrope,sans-serif!important;letter-spacing:.14em!important;padding:26px 44px!important}
+.right{justify-self:end;display:flex;gap:28px}.ic{display:inline-flex;gap:8px;align-items:center;opacity:.85}
+@media (max-width:760px){header{grid-template-columns:1fr auto 1fr!important}.right .ic:first-child{display:none}}
+.cards .cd{opacity:0;transform:translateY(20px);transition:opacity 1.2s var(--d),transform 1.2s var(--d)}.cards.on .cd{opacity:1;transform:none}
+.cards .cd i{display:block;aspect-ratio:1/1;background-size:300% 200%;background-position:50% 0;background-repeat:no-repeat;background-color:transparent!important;border:0!important}
+.cards>div{background:none!important;border:0!important;aspect-ratio:auto!important}
+.shopbtn{display:inline-block;margin-top:26px;padding:14px 22px;border:1px solid rgba(239,232,220,.6);font:600 10px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:inherit;text-decoration:none;pointer-events:auto}.cards .cd{pointer-events:auto;cursor:pointer}
+@media (max-width:760px){nav{display:flex!important}nav a:not(:first-child){display:none}nav a:first-child:before{content:"☰  "}nav a:first-child{white-space:nowrap}}
+nav a,nav a:visited{color:inherit;text-decoration:none}
+
+/* финал как витрина v4: высокие карточки */
+.foot{transition:opacity .6s}body.finon .foot{opacity:0;pointer-events:none}
+@media (min-width:761px) and (max-width:1050px){nav a:nth-child(2),nav a:nth-child(3){display:none}}
+.t.fin{left:0!important;right:0!important;top:0!important;bottom:0!important;transform:none!important;text-align:left!important;display:flex!important;flex-direction:column;justify-content:flex-start;gap:34px;padding:104px 44px 90px;overflow-y:auto;scrollbar-width:none;pointer-events:auto}
+.t.fin::-webkit-scrollbar{display:none}
+.fin .fh{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.fin .lab{font:500 11px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:14px}
+.fin .h{font-size:clamp(48px,min(7vw,10vh),120px)!important;line-height:.9!important}
+.fin .fr{display:flex;flex-direction:column;align-items:flex-end;gap:20px}
+.fin .fr p{max-width:34ch;font:400 17px/1.4 'Instrument Serif',serif;text-transform:uppercase;letter-spacing:.06em;text-align:right;opacity:.85}
+.fin .fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:100%}
+.fin .cd{display:block;background:#f1eee8;color:#151515;text-decoration:none;opacity:0;transform:translateY(24px);transition:opacity 1.2s var(--d),transform 1.2s var(--d)}
+.fin.on .cd{opacity:1;transform:none}
+.fin .ph{position:relative;display:block;aspect-ratio:4/5;overflow:hidden}
+.fin .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.fin .ph img.b{opacity:0;transform:scale(1.06)}
+.fin .cd:hover .ph img.b,.fin .cd.hov .ph img.b{opacity:1;transform:scale(1)}
+.fin .tg{position:absolute;left:16px;top:14px;z-index:2;font:500 10px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#efe8dc;opacity:.85}
+.fin .inf{display:flex;flex-direction:column;gap:6px;padding:16px 18px 20px;min-height:96px}
+.fin .nm{font:400 24px/1.05 'Instrument Serif',serif;text-transform:uppercase}
+.fin .ds{font:400 11px/1.4 Manrope,sans-serif;letter-spacing:.04em;opacity:.6}
+.shopbtn{display:inline-flex!important;align-items:center;gap:14px;margin-top:0!important;padding:15px 24px!important;border:1px solid rgba(239,232,220,.42)!important;background:rgba(10,10,8,.28);font:500 11px Manrope,sans-serif!important;letter-spacing:.16em!important;transition:background .4s,color .4s,border-color .4s}
+.shopbtn:hover{background:#efe8dc;color:#0b0b0b!important;border-color:#efe8dc!important}
+.shopbtn .ar{display:inline-block;transition:transform .4s}.shopbtn:hover .ar{transform:translateX(5px)}
+.fin .ed{grid-column:span 2;position:relative;overflow:hidden;display:block;color:#efe8dc;opacity:0;transform:translateY(24px);transition:opacity 1.2s var(--d),transform 1.2s var(--d)}
+.fin.on .ed{opacity:1;transform:none}
+.fin .ed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.fin .ed:hover img{transform:scale(1.03)}
+.fin .ed .cap{position:absolute;right:28px;top:26px;width:32%;text-align:right;align-items:flex-end;display:flex;flex-direction:column;gap:12px}
+.fin .ed .lab{margin:0;opacity:.8}.fin .ed .et{font:400 clamp(22px,2.1vw,36px)/.98 'Instrument Serif',serif;text-transform:uppercase}
+@media (max-width:760px){
+.t.fin{padding:84px 0 70px;gap:24px}
+.fin .fh{grid-template-columns:1fr;gap:14px;padding:0 18px}.fin .h{font-size:44px!important}.fin .fr{align-items:flex-start}.fin .fr p{text-align:left;font-size:14px}
+.fin .fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fin .ed{aspect-ratio:4/5}.fin .ed .cap{left:18px;bottom:18px}
+.fin .fg::-webkit-scrollbar{display:none}
+.fin .ds{display:none}
+.fin .inf{padding:12px 14px 14px;min-height:0}.fin .nm{font-size:20px}}
+</style>
+</head>
+<body class="instr">
+<div class="stage">
+  <video id="v" poster="i/film-poster-4k.jpg" muted playsinline autoplay preload="auto"></video>
+  <script>/* 4K Topaz на больших экранах, лёгкая 1080p на телефонах и медленной сети */(function(){var v=document.getElementById('v'),c=navigator.connection||{},big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800&&innerWidth>760&&!c.saveData&&!/2g/.test(c.effectiveType||'');v.src=big?'i/film-4k.mp4':'i/film-web.mp4';})();</script>
+  <div class="sh"></div>
+  <div class="black" id="blk"></div>
+  <div class="noise" id="nz"></div>
+  <header>
+    <nav><a href="shop.html">Collection</a><a href="shop.html#rings">Rings</a><a href="shop.html#earrings">Earrings</a><a class="on" href="index.html">Story</a></nav>
+    <span class="logo">K<span style="position:relative;display:inline-block">u<svg viewBox="0 0 22 6" style="position:absolute;left:50%;top:-.02em;transform:translateX(-50%);width:.6em;height:.16em"><ellipse cx="4" cy="3" rx="3.4" ry="2" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="4" cy="3" r="1" fill="currentColor"/><ellipse cx="18" cy="3" rx="3.4" ry="2" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="18" cy="3" r="1" fill="currentColor"/></svg></span>zem</span>
+    <span class="right"><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>Search</span><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 5h11l-1 9.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 015 0v1"/></svg>Bag (0)</span></span>
+  </header>
+
+  <div class="t first" data-a="0" data-b="1.5" style="left:50%;top:11%;transform:translateX(-50%);text-align:center;width:min(90vw,900px)">
+    <div class="lab">Collection I · Tumar</div>
+    <div class="h">KÜZ <i>timäsen</i></div>
+    <div class="p" style="margin:14px auto 0">May no evil eye touch you.</div>
+  </div>
+  <div class="t" data-a="1.7" data-b="3.1" style="left:44px;top:24%">
+    <div class="lab">кызым</div>
+    <div class="h">kyzym, <i>my</i><br>daughter</div>
+  </div>
+  <div class="t" data-a="99" data-b="99" style="left:32px;top:28%">
+    <div class="lab">күзем</div>
+    <div class="h">küzem<br><i>my eye</i></div>
+    <div class="p">The dearest one is called “my eye”.</div>
+  </div>
+  <div class="t" data-a="3.4" data-b="4.6" style="right:44px;bottom:120px;text-align:right">
+    <div class="lab">родной взгляд</div>
+    <div class="h"><i>the gaze</i><br>that keeps</div>
+  </div>
+  <div class="t" data-a="8.2" data-b="10.2" style="left:50%;top:44%;transform:translateX(-50%)">
+    <div class="h">Räxmät, äni.</div>
+  </div>
+  <div class="t fin" data-a="10.4" data-b="99">
+    <div class="fh">
+      <div><div class="lab">Collection I · Tumar</div><div class="h">Küz timäsen</div></div>
+      <div class="fr"><p>A tumar is the amulet our grandmothers sewed into clothes. Ten pieces, one gaze.</p><a href="shop.html" class="shopbtn">Shop the collection <span class="ar">→</span></a></div>
+    </div>
+    <div class="fg">
+      <a href="shop.html#rings" class="cd" style="--d:0.30s"><span class="ph"><img src="i/shop/ring-on.jpg" alt="Küzem"><img class="b" src="i/shop/ring-b.jpg" alt=""><span class="tg">Ring</span></span><span class="inf"><span class="nm">Küzem</span><span class="ds">Eye ring with a silver teardrop</span></span></a>
+      <a href="shop.html#earrings" class="cd" style="--d:0.55s"><span class="ph"><img src="i/shop/ear-l-on.jpg" alt="Karaş"><img class="b" src="i/shop/ear-l-b.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Karaş</span><span class="ds">Eye earrings with a teardrop</span></span></a>
+      <a href="shop.html#earrings" class="cd" style="--d:0.80s"><span class="ph"><img src="i/shop/long-b.jpg" alt="Çulpı"><img class="b" src="i/shop/long-on.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Çulpı</span><span class="ds">Long chains, sky blue eyes</span></span></a>
+      <a href="shop.html#bracelets" class="cd" style="--d:1.05s"><span class="ph"><img src="i/shop/cuff-a.jpg" alt="Qalqan"><img class="b" src="i/shop/cuff-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Qalqan</span><span class="ds">Wide engraved cuff with an eye</span></span></a>
+      <a href="shop.html" class="ed" style="--d:1.3s"><img src="i/shop/ed-head.jpg" alt=""><span class="cap"><span class="lab">Collection I · Tumar</span><span class="et">May no evil eye touch you</span></span></a>
+      <a href="shop.html#headpieces" class="cd" style="--d:1.5s"><span class="ph"><img src="i/shop/head-34.jpg" alt="Tumar"><img class="b" src="i/shop/head-on.jpg" alt=""><span class="tg">Headpiece</span></span><span class="inf"><span class="nm">Tumar</span><span class="ds">Chain headpiece with eye pendants</span></span></a>
+      <a href="shop.html#bracelets" class="cd" style="--d:1.7s"><span class="ph"><img src="i/shop/chain-a.jpg" alt="Yul"><img class="b" src="i/shop/chain-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Yul</span><span class="ds">Fine chain bracelet, eye charm</span></span></a>
+    </div>
+  </div>
+
+  <div class="foot"><span id="tc">00:00</span><span>Scroll · enter the gaze ↓</span></div>
+</div>
+<script>
+const v=document.getElementById('v'),blk=document.getElementById('blk'),nz=document.getElementById('nz'),tc=document.getElementById('tc');
+const T=[...document.querySelectorAll('.t')];
+// после 10 с видео заканчивается — держим чёрный экран с шумом 3 с, потом заново
+let extra=0;
+v.loop=false;
+v.addEventListener('ended',()=>{extra=performance.now();});
+function tick(){
+  let t=v.currentTime;
+  const E=v.duration||8; if(v.ended){t=E+(performance.now()-extra)/1000; if(t>E+8){v.currentTime=0;v.play();}}
+  window.__t=t;
+  render(t);
+  requestAnimationFrame(tick);
+}
+function render(t){
+  T.forEach(e=>e.classList.toggle('on',t>=+e.dataset.a&&t<+e.dataset.b));
+  document.body.classList.toggle('finon',t>=10.4);
+  const k=Math.max(0,Math.min(1,(t-7.5)/0.5));
+  blk.style.opacity=k; nz.style.opacity=k*0.35;
+  tc.textContent='00:'+String(Math.floor(t)).padStart(2,'0');
+}
+window.seekTo=t=>{v.pause(); if(t<7.9){v.currentTime=t;} render(t);};
+requestAnimationFrame(tick);
+const CD=[...document.querySelectorAll('.fin .cd')];CD.forEach(c=>c.addEventListener('mouseenter',()=>CD.forEach(x=>x.classList.toggle('hov',x===c))));document.querySelector('.fin .fg').addEventListener('mouseleave',()=>CD.forEach(x=>x.classList.remove('hov')));
+</script>
+
+</body>
+</html>
