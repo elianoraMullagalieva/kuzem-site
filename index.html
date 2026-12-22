@@ -95,6 +95,43 @@ nav a,nav a:visited{color:inherit;text-decoration:none}
 .fin .fg::-webkit-scrollbar{display:none}
 .fin .ds{display:none}
 .fin .inf{padding:12px 14px 14px;min-height:0}.fin .nm{font-size:20px}}
+
+/* v5: тоньше и мельче, выход из зрачка через блики */
+@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-serif-light.woff2) format('woff2');font-display:block}
+body.instr{--hs:clamp(40px,min(5.8vw,10.5vh),96px)}
+body.instr .h{font-family:'Kuzem Serif Light','Instrument Serif',serif!important;font-size:clamp(36px,3.9vw,66px)!important;line-height:.96!important;letter-spacing:.012em!important;font-synthesis:none}
+body.instr .rax .h,body.instr .fin .h{font-size:var(--hs)!important;line-height:.95!important;white-space:nowrap}
+.fin .ed .et,.fin .nm{font-family:'Kuzem Serif Light','Instrument Serif',serif}
+video{will-change:transform}
+.black{transition:none}
+.glow{position:absolute;inset:-20%;z-index:1;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(38% 34% at 55% 63%,rgba(108,142,150,.42),rgba(60,88,92,.16) 48%,transparent 74%),radial-gradient(30% 40% at 24% 40%,rgba(86,104,82,.2),transparent 72%);animation:gz 11s ease-in-out infinite alternate}
+@keyframes gz{from{transform:translate(-1.5%,1%) scale(1)}to{transform:translate(2.5%,-2.5%) scale(1.1)}}
+.gl{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;pointer-events:none}
+.t.rax{display:grid!important;place-items:center;transform:none!important;filter:blur(9px);transition:opacity .4s ease,filter .5s ease}
+.t.rax.on{filter:none;transition:opacity .4s ease,filter .5s ease}
+.t.fin{transition:opacity .15s!important}
+.fin .lab,.fin .fr{transition:opacity .9s ease .35s}.fin:not(.set) .fh .lab,.fin:not(.set) .fr{opacity:0}
+.fin .h{opacity:0;filter:blur(9px);transform:translate(var(--dx,0),var(--dy,0));transition:opacity .45s ease,filter .55s ease}
+.fin.on .h{opacity:1;filter:none}
+.fin.set .h{transform:none;transition:opacity .45s ease,filter .55s ease,transform 1.15s cubic-bezier(.65,0,.15,1)}
+.fin.on:not(.set) .cd,.fin.on:not(.set) .ed{opacity:0;transform:translateY(24px)}
+.fin:not(.set){pointer-events:none!important;overflow:hidden!important}
+@media (max-width:760px){body.instr{--hs:42px}body.instr .t:not(.first):not(.fin):not(.rax) .h{font-size:36px!important}
+.t.rax{top:0!important;bottom:0!important;left:0!important;right:0!important;text-align:center!important}}
+@media (prefers-reduced-motion:reduce){.glow{animation:none}}
+/* финал как в коллаже */
+.t.fin{padding:84px 44px 44px;gap:22px}
+.fin .fh .lab{margin-bottom:20px}
+.fin .fr{flex-direction:row;align-items:center;gap:26px;padding-bottom:4px}
+.fin .fr p{margin:0;max-width:none;white-space:nowrap;font-size:16px}
+.shopbtn{padding:11px 18px!important;gap:10px;font-size:10px!important}
+.fin .inf{min-height:0;padding:13px 16px 15px;gap:5px}
+@media (min-width:761px){header nav a:first-child{padding-left:0}.fin .ph{max-height:calc(100vh - 322px);min-height:300px}}
+@media (max-width:760px){.t.fin{padding:78px 0 40px;gap:20px}.fin .fr{justify-content:space-between}.fin .fr p{font-size:14px}.fin .fh .lab{margin-bottom:14px}}
+.pup{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform-origin:49% 51%;will-change:transform}
+.fin .ph{width:100%}.fin .cd,.fin .ed{transition-duration:.9s}
+@media (min-width:761px) and (max-width:1100px){.fin .ph{min-height:0}}
+@media (max-width:760px){header{padding:20px 18px!important}header nav a:first-child{padding-left:0}.t:not(.first):not(.fin):not(.rax){bottom:62px!important}}
 </style>
 </head>
 <body class="instr">
@@ -102,7 +139,10 @@ nav a,nav a:visited{color:inherit;text-decoration:none}
   <video id="v" poster="i/film-poster-4k.jpg" muted playsinline autoplay preload="auto"></video>
   <script>/* 4K Topaz на больших экранах, лёгкая 1080p на телефонах и медленной сети */(function(){var v=document.getElementById('v'),c=navigator.connection||{},big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800&&innerWidth>760&&!c.saveData&&!/2g/.test(c.effectiveType||'');v.src=big?'i/film-4k.mp4':'i/film-web.mp4';})();</script>
   <div class="sh"></div>
+  <img class="pup" id="pup" src="i/pupil.jpg" alt="">
   <div class="black" id="blk"></div>
+  <div class="glow" id="glow"></div>
+  <canvas class="gl" id="gl"></canvas>
   <div class="noise" id="nz"></div>
   <header>
     <nav><a href="shop.html">Collection</a><a href="shop.html#rings">Rings</a><a href="shop.html#earrings">Earrings</a><a class="on" href="index.html">Story</a></nav>
@@ -128,22 +168,22 @@ nav a,nav a:visited{color:inherit;text-decoration:none}
     <div class="lab">родной взгляд</div>
     <div class="h"><i>the gaze</i><br>that keeps</div>
   </div>
-  <div class="t" data-a="8.2" data-b="10.2" style="left:50%;top:44%;transform:translateX(-50%)">
+  <div class="t rax" data-a="7.95" data-b="8.95" style="left:0;right:0;top:0;bottom:0">
     <div class="h">Räxmät, äni.</div>
   </div>
-  <div class="t fin" data-a="10.4" data-b="99">
+  <div class="t fin" data-a="8.95" data-b="99">
     <div class="fh">
-      <div><div class="lab">Collection I · Tumar</div><div class="h">Küz timäsen</div></div>
-      <div class="fr"><p>A tumar is the amulet our grandmothers sewed into clothes. Ten pieces, one gaze.</p><a href="shop.html" class="shopbtn">Shop the collection <span class="ar">→</span></a></div>
+      <div><div class="lab">Collection I · Tumar</div><div class="h" id="fh">Küz timäsen</div></div>
+      <div class="fr"><p>Ten pieces, one gaze</p><a href="shop.html" class="shopbtn">Shop <span class="ar">→</span></a></div>
     </div>
     <div class="fg">
-      <a href="shop.html#rings" class="cd" style="--d:0.30s"><span class="ph"><img src="i/shop/ring-on.jpg" alt="Küzem"><img class="b" src="i/shop/ring-b.jpg" alt=""><span class="tg">Ring</span></span><span class="inf"><span class="nm">Küzem</span><span class="ds">Eye ring with a silver teardrop</span></span></a>
-      <a href="shop.html#earrings" class="cd" style="--d:0.55s"><span class="ph"><img src="i/shop/ear-l-on.jpg" alt="Karaş"><img class="b" src="i/shop/ear-l-b.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Karaş</span><span class="ds">Eye earrings with a teardrop</span></span></a>
-      <a href="shop.html#earrings" class="cd" style="--d:0.80s"><span class="ph"><img src="i/shop/long-b.jpg" alt="Çulpı"><img class="b" src="i/shop/long-on.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Çulpı</span><span class="ds">Long chains, sky blue eyes</span></span></a>
-      <a href="shop.html#bracelets" class="cd" style="--d:1.05s"><span class="ph"><img src="i/shop/cuff-a.jpg" alt="Qalqan"><img class="b" src="i/shop/cuff-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Qalqan</span><span class="ds">Wide engraved cuff with an eye</span></span></a>
-      <a href="shop.html" class="ed" style="--d:1.3s"><img src="i/shop/ed-head.jpg" alt=""><span class="cap"><span class="lab">Collection I · Tumar</span><span class="et">May no evil eye touch you</span></span></a>
-      <a href="shop.html#headpieces" class="cd" style="--d:1.5s"><span class="ph"><img src="i/shop/head-34.jpg" alt="Tumar"><img class="b" src="i/shop/head-on.jpg" alt=""><span class="tg">Headpiece</span></span><span class="inf"><span class="nm">Tumar</span><span class="ds">Chain headpiece with eye pendants</span></span></a>
-      <a href="shop.html#bracelets" class="cd" style="--d:1.7s"><span class="ph"><img src="i/shop/chain-a.jpg" alt="Yul"><img class="b" src="i/shop/chain-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Yul</span><span class="ds">Fine chain bracelet, eye charm</span></span></a>
+      <a href="shop.html#rings" class="cd" style="--d:0.10s"><span class="ph"><img src="i/shop/ring-on.jpg" alt="Küzem"><img class="b" src="i/shop/ring-b.jpg" alt=""><span class="tg">Ring</span></span><span class="inf"><span class="nm">Küzem</span><span class="ds">Eye ring, silver teardrop</span></span></a>
+      <a href="shop.html#earrings" class="cd" style="--d:0.20s"><span class="ph"><img src="i/shop/ear-l-on.jpg" alt="Karaş"><img class="b" src="i/shop/ear-l-b.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Karaş</span><span class="ds">Eye earrings, teardrop</span></span></a>
+      <a href="shop.html#earrings" class="cd" style="--d:0.30s"><span class="ph"><img src="i/shop/long-b.jpg" alt="Çulpı"><img class="b" src="i/shop/long-on.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Çulpı</span><span class="ds">Long chains, sky blue eyes</span></span></a>
+      <a href="shop.html#bracelets" class="cd" style="--d:0.40s"><span class="ph"><img src="i/shop/cuff-a.jpg" alt="Qalqan"><img class="b" src="i/shop/cuff-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Qalqan</span><span class="ds">Wide engraved cuff</span></span></a>
+      <a href="shop.html" class="ed" style="--d:0.5s"><img src="i/shop/ed-head.jpg" alt=""><span class="cap"><span class="lab">Collection I · Tumar</span><span class="et">May no evil eye touch you</span></span></a>
+      <a href="shop.html#headpieces" class="cd" style="--d:0.6s"><span class="ph"><img src="i/shop/head-34.jpg" alt="Tumar"><img class="b" src="i/shop/head-on.jpg" alt=""><span class="tg">Headpiece</span></span><span class="inf"><span class="nm">Tumar</span><span class="ds">Chain headpiece</span></span></a>
+      <a href="shop.html#bracelets" class="cd" style="--d:0.7s"><span class="ph"><img src="i/shop/chain-a.jpg" alt="Yul"><img class="b" src="i/shop/chain-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Yul</span><span class="ds">Fine chain, eye charm</span></span></a>
     </div>
   </div>
 
@@ -154,23 +194,44 @@ const v=document.getElementById('v'),blk=document.getElementById('blk'),nz=docum
 const T=[...document.querySelectorAll('.t')];
 // после 10 с видео заканчивается — держим чёрный экран с шумом 3 с, потом заново
 let extra=0;
+const fin=document.querySelector('.fin'),fh=document.getElementById('fh'),glow=document.getElementById('glow'),pup=document.getElementById('pup'),gl=document.getElementById('gl'),gx=gl.getContext('2d');
 v.loop=false;
 v.addEventListener('ended',()=>{extra=performance.now();});
+const ss=(a,b,t)=>{const k=Math.max(0,Math.min(1,(t-a)/(b-a)));return k*k*(3-2*k)};
+// заголовок стартует из центра экрана, на месте «Räxmät», и уезжает к себе
+function centre(){const tr=fh.style.transform;fh.style.transform='none';const r=fh.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(fh);const w=rg.getBoundingClientRect();fh.style.transform=tr;
+  fin.style.setProperty('--dx',(innerWidth/2-(w.left+w.width/2))+'px');fin.style.setProperty('--dy',(innerHeight/2-(r.top+r.height/2))+'px');}
+let GW=0,GH=0,G=[];
+function size(){const d=Math.min(2,devicePixelRatio||1);GW=innerWidth;GH=innerHeight;gl.width=GW*d;gl.height=GH*d;gx.setTransform(d,0,0,d,0,0);
+  const n=GW<760?46:95;G=Array.from({length:n},()=>({a:Math.random()*6.283,r:.1+Math.random()*.72,s:Math.random()<.12?1.7:.5+Math.random()*.7,p:Math.random()*6.283,w:.5+Math.random()*1.3,v:.004+Math.random()*.01,l:Math.random()<.14,c:Math.random()<.3?'232,196,150':'206,222,222'}));if(!fin.classList.contains('set'))centre();}
+addEventListener('resize',size);size();(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{if(!fin.classList.contains('set'))centre()});
+// искры продолжают блики последнего кадра и медленно разлетаются от зрачка
+function glints(t){gx.clearRect(0,0,GW,GH);const R=Math.hypot(GW,GH)*.62,cx=GW*.5,cy=GH*.52;
+  for(const g of G){const r=((g.r+(t-7)*g.v)%.85+.85)%.85,x=cx+Math.cos(g.a)*r*R,y=cy+Math.sin(g.a)*r*R,tw=.5+.5*Math.sin(t*g.w+g.p),o=tw*tw*.75*Math.min(1,r*5)*Math.min(1,(.85-r)*6);
+    if(o<.02)continue;
+    if(g.l){const L=10+22*r;gx.strokeStyle='rgba('+g.c+','+o*.4+')';gx.lineWidth=.7;gx.beginPath();gx.moveTo(x,y);gx.lineTo(x+Math.cos(g.a)*L,y+Math.sin(g.a)*L);gx.stroke();}
+    else{gx.fillStyle='rgba('+g.c+','+o+')';gx.beginPath();gx.arc(x,y,g.s,0,6.283);gx.fill();if(g.s>1.5){gx.fillStyle='rgba('+g.c+','+o*.13+')';gx.beginPath();gx.arc(x,y,g.s*4,0,6.283);gx.fill();}}}}
 function tick(){
   let t=v.currentTime;
-  const E=v.duration||8; if(v.ended){t=E+(performance.now()-extra)/1000; if(t>E+8){v.currentTime=0;v.play();}}
+  if(v.ended){t=(v.duration||8)+(performance.now()-extra)/1000;}
   window.__t=t;
   render(t);
   requestAnimationFrame(tick);
 }
 function render(t){
   T.forEach(e=>e.classList.toggle('on',t>=+e.dataset.a&&t<+e.dataset.b));
-  document.body.classList.toggle('finon',t>=10.4);
-  const k=Math.max(0,Math.min(1,(t-7.5)/0.5));
-  blk.style.opacity=k; nz.style.opacity=k*0.35;
-  tc.textContent='00:'+String(Math.floor(t)).padStart(2,'0');
+  fin.classList.toggle('set',t>=9.75);
+  document.body.classList.toggle('finon',t>=8.95);
+  // кадр зрачка подхватывает ролик и летит дальше, гаснет до ровного тона
+  const q=Math.max(0,t-7.6);
+  pup.style.opacity=t<7.58?0:1; pup.style.transform='scale('+(1+1.75*(1-Math.exp(-q*1.7))+q*.02)+')';
+  blk.style.opacity=.5*ss(7.7,8.5,t)+.3*ss(8.7,10.6,t);
+  glow.style.opacity=.4*ss(8,9,t);
+  const g=ss(7.6,8.3,t)*(1-.3*ss(9.8,11.4,t)); gl.style.opacity=g; if(g>0)glints(t);
+  nz.style.opacity=ss(7.8,8.8,t)*.22;
+  tc.textContent='00:'+String(Math.min(99,Math.floor(t))).padStart(2,'0');
 }
-window.seekTo=t=>{v.pause(); if(t<7.9){v.currentTime=t;} render(t);};
+window.seekTo=t=>{v.pause(); v.currentTime=Math.min(t,8); render(t);};
 requestAnimationFrame(tick);
 const CD=[...document.querySelectorAll('.fin .cd')];CD.forEach(c=>c.addEventListener('mouseenter',()=>CD.forEach(x=>x.classList.toggle('hov',x===c))));document.querySelector('.fin .fg').addEventListener('mouseleave',()=>CD.forEach(x=>x.classList.remove('hov')));
 </script>
