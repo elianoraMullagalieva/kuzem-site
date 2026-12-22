@@ -137,9 +137,9 @@ video{will-change:transform}
 <body class="instr">
 <div class="stage">
   <video id="v" poster="i/film-poster-4k.jpg" muted playsinline autoplay preload="auto"></video>
-  <script>/* 4K Topaz на больших экранах, лёгкая 1080p на телефонах и медленной сети */(function(){var v=document.getElementById('v'),c=navigator.connection||{},big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800&&innerWidth>760&&!c.saveData&&!/2g/.test(c.effectiveType||'');v.src=big?'i/film-4k.mp4':'i/film-web.mp4';})();</script>
+  <script>/* 4K Topaz на больших экранах, лёгкая 1080p на телефонах и медленной сети */(function(){var v=document.getElementById('v'),c=navigator.connection||{},big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800&&innerWidth>760&&!c.saveData&&!/2g/.test(c.effectiveType||'');v.src=big?'i/film-4k.mp4?v=6':'i/film-web.mp4?v=6';})();</script>
   <div class="sh"></div>
-  <img class="pup" id="pup" src="i/pupil.jpg" alt="">
+  <img class="pup" id="pup" src="i/pupil.jpg?v=6" alt="">
   <div class="black" id="blk"></div>
   <div class="glow" id="glow"></div>
   <canvas class="gl" id="gl"></canvas>
