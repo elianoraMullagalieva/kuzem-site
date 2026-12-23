@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="tt">
-<head>
+<head><link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KÜZEM · видео в макете</title>
+<title>KÜZEM · Collection I · Tumar</title>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;800;900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Oranienbaum&family=Pinyon+Script&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--fg:#efe8dc;--line:rgba(239,232,220,.24)}
@@ -97,7 +97,7 @@ nav a,nav a:visited{color:inherit;text-decoration:none}
 .fin .inf{padding:12px 14px 14px;min-height:0}.fin .nm{font-size:20px}}
 
 /* v5: тоньше и мельче, выход из зрачка через блики */
-@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-serif-light.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-serif-tatar.woff2?v=2) format('woff2');font-display:block}
 body.instr{--hs:clamp(40px,min(5.8vw,10.5vh),96px)}
 body.instr .h{font-family:'Kuzem Serif Light','Instrument Serif',serif!important;font-size:clamp(36px,3.9vw,66px)!important;line-height:.96!important;letter-spacing:.012em!important;font-synthesis:none}
 body.instr .rax .h,body.instr .fin .h{font-size:var(--hs)!important;line-height:.95!important;white-space:nowrap}
@@ -132,12 +132,41 @@ video{will-change:transform}
 .fin .ph{width:100%}.fin .cd,.fin .ed{transition-duration:.9s}
 @media (min-width:761px) and (max-width:1100px){.fin .ph{min-height:0}}
 @media (max-width:760px){header{padding:20px 18px!important}header nav a:first-child{padding-left:0}.t:not(.first):not(.fin):not(.rax){bottom:62px!important}}
+@font-face{font-family:'Kuzem Thin';src:url(i/font/kuzem-serif-tatar-thin.woff2) format('woff2')}
+.logo{font-family:'Kuzem Thin','Kuzem Serif Light',serif!important;font-style:normal!important;font-size:27px!important;line-height:1.3!important;letter-spacing:.03em!important}
+</style>
+<style>
+#ring{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#4e523a;transition:opacity .75s ease .7s,transform 1.45s cubic-bezier(.6,0,.8,.4)}
+#ring.off{opacity:0;transform:scale(1.7);pointer-events:none}
+#shop{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9998;background:#070707;opacity:0;transition:opacity .75s ease}#shop.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#ring{transition:opacity .3s}#ring.off{transform:none}}
+#sndbox .snd{min-height:0;margin:-14px 0;height:44px}@media(max-width:760px){header .right{gap:0!important;justify-self:stretch!important;justify-content:flex-end;min-width:0}header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}#sndbox{margin-right:0}#sndbox .snd{justify-content:center}#sndbox span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style>
 </head>
 <body class="instr">
+<script src="snd/sound.js"></script>
+<script>
+/* Кольцо на время загрузки. Фильм качается следом и ждёт входа. Из каталога сразу открывается фильм */
+(function(){
+var st,from=/shop[^/]*\.html/.test(document.referrer)||location.hash==='#shop',ring=null,live=false,ready=false;
+function film(){var v=document.getElementById('v');if(!v.src){v.preload='auto';v.src=window.filmSrc;v.load()}return v}
+function tell(){if(live&&ready&&ring)ring.contentWindow.postMessage('kuzem:site-ready','*')}
+if(!from){ring=document.createElement('iframe');ring.id='ring';ring.title='Күзем ring';ring.src='ring/index.html';document.body.appendChild(ring)}
+addEventListener('DOMContentLoaded',function(){
+  st=document.querySelector('.stage');var v=document.getElementById('v');
+  if(!ring){var v0=film();if(location.hash!=='#shop')v0.play().catch(function(){});return}
+  st.inert=true;v.addEventListener('canplay',function(){ready=true;tell()},{once:true});setTimeout(film,5000);
+});
+addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)return;
+  if(e.data==='kuzem:live'){live=true;film();tell()}
+  if(e.data==='kuzem:enter'){var v=film(),r=ring;st.inert=false;r.classList.add('off');
+    setTimeout(function(){v.play().catch(function(){})},700);setTimeout(function(){r.remove();ring=null},1600)}
+});
+})();
+</script>
 <div class="stage">
-  <video id="v" poster="i/film-poster-4k.jpg" muted playsinline autoplay preload="auto"></video>
-  <script>/* 4K Topaz на больших экранах, лёгкая 1080p на телефонах и медленной сети */(function(){var v=document.getElementById('v'),c=navigator.connection||{},big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800&&innerWidth>760&&!c.saveData&&!/2g/.test(c.effectiveType||'');v.src=big?'i/film-4k.mp4?v=6':'i/film-web.mp4?v=6';})();</script>
+  <video id="v" poster="i/film-poster-4k.jpg" muted playsinline preload="auto"></video>
+  <script>/* 4K Topaz на больших экранах, лёгкая 1080p на телефонах и медленной сети */(function(){var v=document.getElementById('v'),c=navigator.connection||{},big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800&&innerWidth>760&&!c.saveData&&!/2g/.test(c.effectiveType||'');window.filmSrc=big?'i/film-4k.mp4?v=6':'i/film-web.mp4?v=6';})();</script>
   <div class="sh"></div>
   <img class="pup" id="pup" src="i/pupil.jpg?v=6" alt="">
   <div class="black" id="blk"></div>
@@ -146,18 +175,18 @@ video{will-change:transform}
   <div class="noise" id="nz"></div>
   <header>
     <nav><a href="shop.html">Collection</a><a href="shop.html#rings">Rings</a><a href="shop.html#earrings">Earrings</a><a class="on" href="index.html">Story</a></nav>
-    <span class="logo">K<span style="position:relative;display:inline-block">u<svg viewBox="0 0 22 6" style="position:absolute;left:50%;top:-.02em;transform:translateX(-50%);width:.6em;height:.16em"><ellipse cx="4" cy="3" rx="3.4" ry="2" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="4" cy="3" r="1" fill="currentColor"/><ellipse cx="18" cy="3" rx="3.4" ry="2" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="18" cy="3" r="1" fill="currentColor"/></svg></span>zem</span>
-    <span class="right"><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>Search</span><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 5h11l-1 9.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 015 0v1"/></svg>Bag (0)</span></span>
+    <span class="logo"><span aria-label="Күзем">К&#xE002;ЗЕМ</span></span>
+    <span class="right"><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>Search</span><span id="sndbox"></span><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 5h11l-1 9.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 015 0v1"/></svg>Bag (0)</span></span>
   </header>
 
   <div class="t first" data-a="0" data-b="1.5" style="left:50%;top:11%;transform:translateX(-50%);text-align:center;width:min(90vw,900px)">
     <div class="lab">Collection I · Tumar</div>
-    <div class="h">KÜZ <i>timäsen</i></div>
+    <div class="h">Күз <i>тимәсен</i></div>
     <div class="p" style="margin:14px auto 0">May no evil eye touch you.</div>
   </div>
   <div class="t" data-a="1.7" data-b="3.1" style="left:44px;top:24%">
-    <div class="lab">кызым</div>
-    <div class="h">kyzym, <i>my</i><br>daughter</div>
+    <div class="lab">My daughter</div>
+    <div class="h" lang="tt">Кызым</div>
   </div>
   <div class="t" data-a="99" data-b="99" style="left:32px;top:28%">
     <div class="lab">күзем</div>
@@ -169,21 +198,21 @@ video{will-change:transform}
     <div class="h"><i>the gaze</i><br>that keeps</div>
   </div>
   <div class="t rax" data-a="7.95" data-b="8.95" style="left:0;right:0;top:0;bottom:0">
-    <div class="h">Räxmät, äni.</div>
+    <div class="h">Рәхмәт, әни.</div>
   </div>
   <div class="t fin" data-a="8.95" data-b="99">
     <div class="fh">
-      <div><div class="lab">Collection I · Tumar</div><div class="h" id="fh">Küz timäsen</div></div>
+      <div><div class="lab">Collection I · Tumar</div><div class="h" id="fh">Күз тимәсен</div></div>
       <div class="fr"><p>Ten pieces, one gaze</p><a href="shop.html" class="shopbtn">Shop <span class="ar">→</span></a></div>
     </div>
     <div class="fg">
-      <a href="shop.html#rings" class="cd" style="--d:0.10s"><span class="ph"><img src="i/shop/ring-on.jpg" alt="Küzem"><img class="b" src="i/shop/ring-b.jpg" alt=""><span class="tg">Ring</span></span><span class="inf"><span class="nm">Küzem</span><span class="ds">Eye ring, silver teardrop</span></span></a>
-      <a href="shop.html#earrings" class="cd" style="--d:0.20s"><span class="ph"><img src="i/shop/ear-l-on.jpg" alt="Karaş"><img class="b" src="i/shop/ear-l-b.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Karaş</span><span class="ds">Eye earrings, teardrop</span></span></a>
-      <a href="shop.html#earrings" class="cd" style="--d:0.30s"><span class="ph"><img src="i/shop/long-b.jpg" alt="Çulpı"><img class="b" src="i/shop/long-on.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Çulpı</span><span class="ds">Long chains, sky blue eyes</span></span></a>
-      <a href="shop.html#bracelets" class="cd" style="--d:0.40s"><span class="ph"><img src="i/shop/cuff-a.jpg" alt="Qalqan"><img class="b" src="i/shop/cuff-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Qalqan</span><span class="ds">Wide engraved cuff</span></span></a>
+      <a href="shop.html#rings" class="cd" style="--d:0.10s"><span class="ph"><img src="i/shop/ring-on.jpg" alt="Küzem"><img class="b" src="i/shop/ring-b.jpg" alt=""><span class="tg">Ring</span></span><span class="inf"><span class="nm">Күзем</span><span class="ds">Eye ring, silver teardrop</span></span></a>
+      <a href="shop.html#earrings" class="cd" style="--d:0.20s"><span class="ph"><img src="i/shop/long-b.jpg" alt="Çulpı"><img class="b" src="i/shop/long-on.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Чулпы</span><span class="ds">Long chains, sky blue eyes</span></span></a>
+      <a href="shop.html#headpieces" class="cd" style="--d:0.30s"><span class="ph"><img src="i/shop/head-34.jpg" alt="Tumar"><img class="b" src="i/shop/head-on.jpg" alt=""><span class="tg">Headpiece</span></span><span class="inf"><span class="nm">Тумар</span><span class="ds">Chain headpiece</span></span></a>
+      <a href="shop.html#bracelets" class="cd" style="--d:0.40s"><span class="ph"><img src="i/shop/cuff-a.jpg" alt="Qalqan"><img class="b" src="i/shop/cuff-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Калкан</span><span class="ds">Wide engraved cuff</span></span></a>
       <a href="shop.html" class="ed" style="--d:0.5s"><img src="i/shop/ed-head.jpg" alt=""><span class="cap"><span class="lab">Collection I · Tumar</span><span class="et">May no evil eye touch you</span></span></a>
-      <a href="shop.html#headpieces" class="cd" style="--d:0.6s"><span class="ph"><img src="i/shop/head-34.jpg" alt="Tumar"><img class="b" src="i/shop/head-on.jpg" alt=""><span class="tg">Headpiece</span></span><span class="inf"><span class="nm">Tumar</span><span class="ds">Chain headpiece</span></span></a>
-      <a href="shop.html#bracelets" class="cd" style="--d:0.7s"><span class="ph"><img src="i/shop/chain-a.jpg" alt="Yul"><img class="b" src="i/shop/chain-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Yul</span><span class="ds">Fine chain, eye charm</span></span></a>
+      <a href="shop.html#earrings" class="cd" style="--d:0.6s"><span class="ph"><img src="i/shop/ear-l-on.jpg" alt="Karaş"><img class="b" src="i/shop/ear-l-b.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Караш</span><span class="ds">Eye earrings, teardrop</span></span></a>
+      <a href="shop.html#bracelets" class="cd" style="--d:0.7s"><span class="ph"><img src="i/shop/chain-a.jpg" alt="Yul"><img class="b" src="i/shop/chain-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Юл</span><span class="ds">Fine chain, eye charm</span></span></a>
     </div>
   </div>
 
@@ -236,5 +265,17 @@ requestAnimationFrame(tick);
 const CD=[...document.querySelectorAll('.fin .cd')];CD.forEach(c=>c.addEventListener('mouseenter',()=>CD.forEach(x=>x.classList.toggle('hov',x===c))));document.querySelector('.fin .fg').addEventListener('mouseleave',()=>CD.forEach(x=>x.classList.remove('hov')));
 </script>
 
+<script>/* звук главной: кнопка в шапке, «Рәхмәт, әни» и карточки меняют оркестровку */
+(function(){var S=window.KuzemSound;if(!S)return;document.getElementById('sndbox').appendChild(S.button(document));if(!document.getElementById('ring'))S.stage('film');
+var r=false;addEventListener('click',function f(e){if(e.target.closest('.snd'))return;removeEventListener('click',f);S.touch()});
+setInterval(function(){if(document.getElementById('ring')||window.KuzemShell&&KuzemShell.open)return;var t=window.__t||0;if(t>=7.8&&!r){r=true;S.fx('rax',.9)}if(t<7)r=false;S.stage(t>=8.95?'finale':'film')},100)})();</script>
+<script>/* одна сцена: каталог открывается поверх фильма, музыка не прерывается */
+(function(){var f=null,v=document.getElementById('v'),st=document.querySelector('.stage'),S=window.KuzemSound,was=false;
+function open(h,push){if(f)return;was=!v.paused&&!v.ended;v.pause();f=document.createElement('iframe');f.id='shop';f.title='KÜZEM collection';f.src='shop.html'+(h||'');f.onload=function(){f&&f.classList.add('on');f&&f.focus()};document.body.appendChild(f);st.inert=true;if(push)history.pushState({shop:1},'','#shop')}
+function close(replay){if(!f)return;var o=f;f=null;st.inert=false;o.classList.remove('on');setTimeout(function(){o.remove()},800);if(replay||(!v.ended&&was)){if(replay)v.currentTime=0;v.play().catch(function(){})}}
+window.KuzemShell={get open(){return !!f},story:function(){close(true);history.pushState({},'',location.pathname+location.search)}};
+addEventListener('popstate',function(e){(e.state&&e.state.shop)?open('',false):close(false)});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="shop.html"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();open(a.hash,true)});
+if(location.hash==='#shop'){document.getElementById('v').src=window.filmSrc;open('',false);S&&S.auto()}})();</script>
 </body>
 </html>

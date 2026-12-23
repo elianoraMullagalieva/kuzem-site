@@ -70,7 +70,7 @@ footer{padding:60px 44px;display:flex;justify-content:space-between;font:500 11p
 @media (max-width:760px){nav{display:flex!important}nav a:not(:first-child){display:none}nav a:first-child:before{content:"☰  "}nav a:first-child{white-space:nowrap}}
 body:after{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}@keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
 .ed.wide .cap>div:last-child{font-size:clamp(20px,2.3vw,34px);line-height:1.05}
-@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-serif-light.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-serif-tatar.woff2?v=2) format('woff2');font-display:block}
 .shopbtn{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid rgba(239,232,220,.42);font:500 10px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:background .4s,color .4s}
 .shopbtn:hover{background:#efe8dc;color:#0b0b0b}.shopbtn .ar{display:inline-block;transition:transform .4s}.shopbtn:hover .ar{transform:translateX(4px)}
 /* v5: первый ряд целиком на экране, как в коллаже */
@@ -93,17 +93,36 @@ h1{font-size:clamp(44px,min(5.8vw,10.5vh),96px);line-height:.92;letter-spacing:.
 @media (min-width:761px) and (max-width:1100px){.ph{min-height:0}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ed{grid-column:span 2;aspect-ratio:auto}.btns{flex-direction:column}}
 @media (max-width:760px){.btns{flex-direction:row;gap:5px;padding-top:8px}.btn{padding:10px 2px;letter-spacing:.1em}.btn i{display:none}}
 @media (min-width:761px) and (max-width:1050px){nav a:nth-child(2),nav a:nth-child(3){display:none}}
+/* v6: мобильный каталог, крупные карточки и лёгкая шапка */
+@media (max-width:760px){
+header{background:none;padding:18px 20px 20px;font-size:10px;isolation:isolate}
+header:before{content:"";position:absolute;z-index:-1;inset:0 0 -44px;pointer-events:none;background:linear-gradient(rgba(7,7,7,.74),rgba(7,7,7,.62) 28%,rgba(7,7,7,.36) 55%,rgba(7,7,7,.12) 80%,rgba(7,7,7,0))}
+nav a.on{opacity:.9}.logo{font-size:25px}
+.intro{padding:20px 20px 24px}h1{font-size:clamp(48px,14.6vw,64px)}.filters{padding:0 20px 18px}
+.grid{grid-template-columns:minmax(0,1fr);gap:3px}.ed{grid-column:auto}
+.tag{left:20px;top:18px;font-size:11px}
+.info{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px 18px}
+.nm{font-size:32px;line-height:1;white-space:nowrap}
+.btns{margin:0;padding:0;gap:6px;flex:none}.btn{flex:none;min-width:84px;padding:15px 12px;font-size:10px;letter-spacing:.12em}
+.ed.r .cap{right:20px;top:34px;width:46%}.ed.r .cap .lab{white-space:nowrap;font-size:10px;letter-spacing:.14em}
+.ed.wide{aspect-ratio:auto;display:flex;flex-direction:column;background:var(--ink)}
+.ed.wide img{position:relative;inset:auto;height:auto;aspect-ratio:4/3}
+.ed.wide .cap{position:static;padding:28px 20px 6px}.ed.wide .cap>div:last-child{font-size:34px}
+footer{flex-direction:column;gap:12px;padding:44px 20px 52px}
+}
+@font-face{font-family:'Kuzem Thin';src:url(i/font/kuzem-serif-tatar-thin.woff2) format('woff2')}
+.logo{font-family:'Kuzem Thin','Kuzem Serif Light',serif!important;font-style:normal!important;font-size:27px!important;line-height:1.3!important;letter-spacing:.03em!important}
 </style>
-</head>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="flow.css"></head>
 <body>
 <header>
   <nav><a class="on" href="#all">Collection</a><a href="#rings">Rings</a><a href="#earrings">Earrings</a><a href="index.html">Story</a></nav>
-  <a class="logo" href="index.html">K<span class="u">u<svg viewBox="0 0 22 6"><ellipse cx="4" cy="3" rx="3.4" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="4" cy="3" r="1.05" fill="currentColor"/><ellipse cx="18" cy="3" rx="3.4" ry="2" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="18" cy="3" r="1.05" fill="currentColor"/></svg></span>zem</a>
+  <a class="logo" href="index.html"><span aria-label="Күзем">К&#xE002;ЗЕМ</span></a>
   <span class="right"><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>Search</span><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 5h11l-1 9.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 015 0v1"/></svg>Bag (0)</span></span>
 </header>
 
 <section class="intro">
-  <div><div class="lab">Collection I · Tumar</div><h1>Küz timäsen</h1></div>
+  <div><div class="lab">Collection I · Tumar</div><h1>Күз тимәсен</h1></div>
   <div class="fr"><p>Ten pieces, one gaze</p><a class="shopbtn" href="index.html">Film <span class="ar">→</span></a></div>
 </section>
 <div class="filters"><span data-f="all" class="on">All</span><span data-f="rings">Rings</span><span data-f="earrings">Earrings</span><span data-f="bracelets">Bracelets</span><span data-f="headpieces">Headpieces</span><span class="cnt"><b id="cnt">10</b> pieces</span></div>
@@ -113,17 +132,17 @@ h1{font-size:clamp(44px,min(5.8vw,10.5vh),96px);line-height:.92;letter-spacing:.
 
 <script>
 const P=[
- ['Ring','Küzem','Eye ring, silver teardrop','ring-on','ring-b'],
- ['Earrings','Karaş','Eye earrings, teardrop','ear-l-on','ear-l-b'],
- ['Earrings','Çulpı','Long chains, sky blue eyes','long-b','long-on'],
- ['Bracelet','Qalqan','Wide engraved cuff','cuff-a','cuff-on'],
+ ['Ring','Күзем','Eye ring, silver teardrop','ring-on','ring-b'],
+ ['Earrings','Чулпы','Long chains, sky blue eyes','long-b','long-on'],
+ ['Headpiece','Тумар','Chain headpiece','head-34','head-on'],
+ ['Bracelet','Калкан','Wide engraved cuff','cuff-a','cuff-on'],
  ['ED','shop/ed-head','Collection I · Tumar','May no evil eye touch you','r'],
- ['Headpiece','Tumar','Chain headpiece','head-34','head-on'],
- ['Bracelet','Yul','Fine chain, eye charm','chain-a','chain-on'],
- ['Ear cuff','Qolaq','Tiny cuff, sage grey eye','cuffear-b','cuffear-on'],
- ['Earrings','Bizäk','Amber eye studs','orn-b','orn-on'],
- ['Earring','Yan küz','Almond eye, engraved','new-A-a','new-A-on'],
- ['Earring','Yoldız','Eye with tiny stones','new-B-a','new-B-on'],
+ ['Earrings','Караш','Eye earrings, teardrop','ear-l-on','ear-l-b'],
+ ['Bracelet','Юл','Fine chain, eye charm','chain-a','chain-on'],
+ ['Ear cuff','Колак','Tiny cuff, sage grey eye','cuffear-b','cuffear-on'],
+ ['Earrings','Бизәк','Amber eye studs','orn-b','orn-on'],
+ ['Earring','Ян күз','Almond eye, engraved','new-A-a','new-A-on'],
+ ['Earring','Йолдыз','Eye with tiny stones','new-B-a','new-B-on'],
  ['ED','shop/ed-amber','Every gaze is its own','Amber · sky<br>Sage · olive','wide'],
 ];
 const g=document.getElementById('grid');
@@ -148,5 +167,5 @@ document.querySelectorAll('.filters span[data-f]').forEach(x=>x.onclick=()=>{loc
 addEventListener('hashchange',()=>filt(location.hash.slice(1)));filt(location.hash.slice(1));
 g.onmouseleave=()=>{const vis=[...document.querySelectorAll('.p')].filter(p=>p.style.display!=='none');cards.forEach(x=>x.classList.remove('hov'))};
 </script>
-</body>
+<script>try{if(parent!==window&&parent.KuzemSound)window.KuzemSound=parent.KuzemSound}catch(e){}</script><script src="snd/sound.js"></script><script src="flow.js"></script></body>
 </html>
