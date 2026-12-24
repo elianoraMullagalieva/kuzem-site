@@ -114,7 +114,20 @@ footer{flex-direction:column;gap:12px;padding:44px 20px 52px}
 .logo{font-family:'Kuzem Thin','Kuzem Serif Light',serif!important;font-style:normal!important;font-size:27px!important;line-height:1.3!important;letter-spacing:.03em!important}
 </style>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="flow.css"><style>/* телефон: слово «Sound» остаётся, у сумки только значок и число */@media(max-width:760px){.bw{display:none}header .right{gap:10px!important}header .right .snd{gap:6px;min-width:0}header .right .snd span{position:static!important;width:auto!important;height:auto!important;clip-path:none!important}header .right .ic{gap:4px;white-space:nowrap}#sndbox{margin:0}}@media(max-width:350px){header .right .snd span{display:none}}</style>
-<style>@media(max-width:760px){.info{flex-wrap:wrap!important}.info .ds{order:9;flex:0 0 100%;font-size:12px;opacity:.72;margin:0}}</style><style>header .logo,header .logo span{letter-spacing:.015em!important}.h,.nm,.t .h{letter-spacing:-.008em!important}</style><style>@media(max-width:760px){.fr p{white-space:normal!important;min-width:0;text-wrap:balance}.fr .shopbtn{flex:none}}</style></head>
+<style>@media(max-width:760px){.info{flex-wrap:wrap!important}.info .ds{order:9;flex:0 0 100%;font-size:12px;opacity:.72;margin:0}}</style><style>header .logo,header .logo span{letter-spacing:.015em!important}.h,.nm,.t .h{letter-spacing:-.008em!important}</style><style>@media(max-width:760px){.fr p{white-space:normal!important;min-width:0;text-wrap:balance}.fr .shopbtn{flex:none}}</style><style>/* одна кнопка из двух половин, всегда в одном ряду и никогда поверх украшения */
+.p .info,.fin .inf{container-type:inline-size;display:block!important;padding:0!important;position:relative}
+.ib{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;padding:14px 14px 15px 16px}
+.ib .nm{grid-column:1;font-size:24px!important;white-space:nowrap}.ib .ds{grid-column:1/-1;margin:0;flex:none!important}
+.sp{grid-column:2;display:inline-grid;grid-template-columns:auto auto;border:1px solid #151515;color:#151515;overflow:hidden}
+.sp b{display:grid;place-items:center;min-height:34px;padding:0 11px;font:600 9.5px Manrope,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+.sp b+b{background:#151515;color:#f1eee8}.sp b:hover{background:#151515;color:#f1eee8}.sp b+b:hover{background:#4e523a}
+.sp b:focus-visible{outline:2px solid #4e523a;outline-offset:-4px}
+@container (max-width:289px){.ib{padding:13px 12px 12px}.ib .ds{min-height:2.8em}.sp{grid-column:1/-1;order:3;grid-template-columns:1fr 1fr;margin-top:6px}.sp b{padding:0 4px;letter-spacing:.06em}}
+@media(max-width:760px){.ib{padding:16px 20px 18px}.ib .nm{font-size:32px!important}.ib .ds{font-size:12px!important;opacity:.72}.sp b{min-height:44px;padding:0 14px;font-size:10px}}
+</style><style>.p.wh .tag{transition:color .6s}.p.wh:hover .tag,.p.wh.hov .tag{color:#151515;opacity:.6}.ed .cap>div:last-child{text-wrap:balance}
+@media(min-width:761px) and (max-width:940px){header .right .ic:first-child{display:none}h1{white-space:nowrap;font-size:46px}.intro{gap:24px}.intro .fr{gap:18px}.intro .fr p{font-size:13px}}
+@media(min-width:1101px){.ed.wide{background:#050404}.ed.wide img{left:12%;width:88%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%);mask:linear-gradient(90deg,transparent,#000 14%)}}
+@media(min-width:761px) and (max-width:1100px){.ed.wide{aspect-ratio:auto;display:grid;grid-template-columns:30% 1fr;background:#050404}.ed.wide img{position:relative;order:2;aspect-ratio:16/9;height:auto}.ed.wide .cap{position:static;align-self:end;padding:0 10px 26px 24px}}</style><style>@media(min-width:761px) and (max-width:1100px){.ed.r .cap{right:18px;top:22px;width:46%}.ed.r .cap>div:last-child{font-size:clamp(20px,2.9vw,30px)}.ed.r .cap .lab{font-size:9px;letter-spacing:.12em;white-space:nowrap}}</style></head>
 <body>
 <header>
   <nav><a class="on" href="#all">Collection</a><a href="#rings">Rings</a><a href="#earrings">Earrings</a><a href="index.html">Story</a></nav>
@@ -135,24 +148,23 @@ footer{flex-direction:column;gap:12px;padding:44px 20px 52px}
 const P=[
  ['Ring','Küzem','Eye ring, silver teardrop','ring-on','ring-b'],
  ['Earrings','Çulpı','Long chains, sky blue eyes','long-b','long-on'],
- ['Headpiece','Tumar','Chain headpiece','head-34','head-on'],
+ ['Headpiece','Tumar','Chain headpiece','head-34','head-macro-on'],
  ['Bracelet','Qalqan','Wide engraved cuff','cuff-a','cuff-on'],
  ['ED','shop/ed-head','Collection I · Tumar','May no evil eye touch you','r'],
  ['Earrings','Qaraş','Eye earrings, teardrop','ear-l-on','ear-l-b'],
  ['Bracelet','Yul','Fine chain, eye charm','chain-a','chain-on'],
- ['Ear cuff','Qolaq','Tiny cuff, sage grey eye','cuffear-b','cuffear-on'],
- ['Earrings','Bizäk','Amber eye studs','orn-b','orn-on'],
+ ['Ear cuff','Qolaq','Tiny cuff, sage grey eye','cuffear-near','cuffear-ear-on'],
+ ['Earrings','Bizäk','Amber eye studs','orn-ear-on','orn-b'],
  ['Earring','Yan küz','Almond eye, engraved','new-A-a','new-A-on'],
- ['Earring','Yoldız','Eye with tiny stones','new-B-a','new-B-on'],
+ ['Earring','Yoldız','Eye with tiny stones','new-B-on','new-B-a'],
  ['ED','shop/ed-amber','Every gaze is its own','Amber · sky<br>Sage · olive','wide'],
 ];
 const g=document.getElementById('grid');
 P.forEach((p,i)=>{
   if(p[0]==='ED'){g.insertAdjacentHTML('beforeend',`<a class="ed ${p[4]||''}" href="index.html"><img src="i/${p[1]}.jpg" alt=""><div class="cap"><div class="lab">${p[2]}</div><div>${p[3]}</div></div></a>`);return;}
-  g.insertAdjacentHTML('beforeend',`<article data-k="${p[0]}" class="p${/-a$/.test(p[3])&&/^(new|ring|ear-l|ear-s)/.test(p[3])?' wb':''}">
+  g.insertAdjacentHTML('beforeend',`<article data-k="${p[0]}" class="p${/-a$/.test(p[3])&&/^(new|ring|ear-l|ear-s)/.test(p[3])?' wb':''}${/^new-.*-a$/.test(p[4])?' wh':''}">
    <div class="ph"><img class="a" src="i/shop/${p[3]}.jpg" alt="${p[1]}" loading="lazy"><img class="b" src="i/shop/${p[4]}.jpg" alt="" loading="lazy"><span class="tag">${p[0]}</span></div>
-   <div class="info"><div class="nm">${p[1]}</div><div class="ds">${p[2]}</div>
-   <div class="btns"><a class="btn" href="#"><i>◎</i>Try on</a><a class="btn dark" href="#">Buy</a></div></div></article>`);
+   <div class="info"><div class="ib"><div class="nm">${p[1]}</div><div class="sp"><b class="btn2 try" role="button" tabindex="0">Try on</b><b class="btn2 buy" role="button" tabindex="0">Buy</b></div><div class="ds">${p[2]}</div></div></div></article>`);
 });
 // одна карточка показана «наведённой» сразу; при наведении на другую подсветка переходит к ней
 const cards=[...document.querySelectorAll('.p')];
@@ -160,7 +172,7 @@ cards.forEach(c=>c.addEventListener('mouseenter',()=>cards.forEach(x=>x.classLis
 g.addEventListener('mouseleave',()=>cards.forEach((x,i)=>x.classList.remove('hov')));
 
 const cat=t=>({'Ring':'rings','Headpiece':'headpieces','Bracelet':'bracelets'}[t]||'earrings');
-function filt(f){f=f||'all';document.querySelectorAll('.filters span[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f===f));
+function filt(f){if(/^(piece|try|buy)-/.test(f))f='all';f=f||'all';document.querySelectorAll('.filters span[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f===f));
  let n=0;document.querySelectorAll('.p').forEach(p=>{const ok=f==='all'||cat(p.dataset.k)===f;p.style.display=ok?'':'none';if(ok)n++});
  document.querySelectorAll('.ed').forEach(e=>e.style.display=f==='all'?'':'none');document.getElementById('cnt').textContent=n;
  const vis=[...document.querySelectorAll('.p')].filter(p=>p.style.display!=='none');cards.forEach(x=>x.classList.remove('hov'));}

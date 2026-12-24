@@ -143,7 +143,17 @@ video{will-change:transform}
 #sndbox .snd{min-height:0;margin:-14px 0;height:44px}@media(max-width:760px){header .right{gap:0!important;justify-self:stretch!important;justify-content:flex-end;min-width:0}header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}#sndbox{margin-right:0}#sndbox .snd{justify-content:center}}
 </style>
 <style>/* телефон: слово «Sound» остаётся, у сумки только значок и число */@media(max-width:760px){.bw{display:none}header .right{gap:10px!important}header .right .snd{gap:6px;min-width:0}header .right .snd span{position:static!important;width:auto!important;height:auto!important;clip-path:none!important}header .right .ic{gap:4px;white-space:nowrap}#sndbox{margin:0}}@media(max-width:350px){header .right .snd span{display:none}}</style>
-<style>@media(max-width:760px){.t.first .p{font-size:17px!important;letter-spacing:.05em!important;opacity:1!important}.fin .ds{font-size:12px!important;opacity:.72!important}}html.film,html.film *{cursor:none!important}</style><style>header .logo,header .logo span{letter-spacing:.015em!important}.h,.nm,.t .h{letter-spacing:-.008em!important}</style><style>@media(min-width:761px){.t.first .p{max-width:none!important;white-space:nowrap}}</style><style>@media(max-width:760px){.fr p{white-space:normal!important;min-width:0;text-wrap:balance}.fr .shopbtn{flex:none}}</style></head>
+<style>@media(max-width:760px){.t.first .p{font-size:17px!important;letter-spacing:.05em!important;opacity:1!important}.fin .ds{font-size:12px!important;opacity:.72!important}}html.film,html.film *{cursor:none!important}</style><style>header .logo,header .logo span{letter-spacing:.015em!important}.h,.nm,.t .h{letter-spacing:-.008em!important}</style><style>@media(min-width:761px){.t.first .p{max-width:none!important;white-space:nowrap}}</style><style>@media(max-width:760px){.fr p{white-space:normal!important;min-width:0;text-wrap:balance}.fr .shopbtn{flex:none}}</style><style>/* одна кнопка из двух половин, всегда в одном ряду и никогда поверх украшения */
+.p .info,.fin .inf{container-type:inline-size;display:block!important;padding:0!important;position:relative}
+.ib{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;padding:14px 14px 15px 16px}
+.ib .nm{grid-column:1;font-size:24px!important;white-space:nowrap}.ib .ds{grid-column:1/-1;margin:0;flex:none!important}
+.sp{grid-column:2;display:inline-grid;grid-template-columns:auto auto;border:1px solid #151515;color:#151515;overflow:hidden}
+.sp b{display:grid;place-items:center;min-height:34px;padding:0 11px;font:600 9.5px Manrope,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+.sp b+b{background:#151515;color:#f1eee8}.sp b:hover{background:#151515;color:#f1eee8}.sp b+b:hover{background:#4e523a}
+.sp b:focus-visible{outline:2px solid #4e523a;outline-offset:-4px}
+@container (max-width:289px){.ib{padding:13px 12px 12px}.ib .ds{min-height:2.8em}.sp{grid-column:1/-1;order:3;grid-template-columns:1fr 1fr;margin-top:6px}.sp b{padding:0 4px;letter-spacing:.06em}}
+@media(max-width:760px){.ib{padding:16px 20px 18px}.ib .nm{font-size:32px!important}.ib .ds{font-size:12px!important;opacity:.72}.sp b{min-height:44px;padding:0 14px;font-size:10px}}
+</style></head>
 <body class="instr">
 <script src="ru.js"></script><script src="snd/sound.js"></script>
 <script>
@@ -151,12 +161,22 @@ video{will-change:transform}
 (function(){
 var FILM=/[?&]film/.test(location.search),st,from=!FILM&&(/shop[^/]*\.html/.test(document.referrer)||location.hash==='#shop'),ring=null,live=false,ready=false;
 function film(){var v=document.getElementById('v');if(!v.src){v.preload='auto';v.src=window.filmSrc;v.load()}return v}
+function say(p){try{ring&&ring.contentWindow.postMessage('kuzem:load:'+p.toFixed(3),'*')}catch(e){}}
+// фильм скачивается целиком, пока крутится кольцо: после входа интернет уже не нужен. Кольцо вокруг зрачка показывает, сколько готово
+function load(u,last){var v=document.getElementById('v'),ac=window.AbortController?new AbortController():null,t0=performance.now(),slow=false;
+  function direct(){if(!v.src){v.preload='auto';v.src=u;v.load()}setTimeout(function(){ready=true;tell()},6000)}
+  if(!window.fetch||!window.ReadableStream||!ac)return direct();
+  fetch(u,{signal:ac.signal}).then(function(r){if(!r.ok||!r.body)throw 0;var n=+r.headers.get('content-length')||0,g=0,C=[],R=r.body.getReader();
+    return (function next(){return R.read().then(function(x){if(x.done)return new Blob(C,{type:'video/mp4'});C.push(x.value);g+=x.value.length;if(n)say(Math.min(.97,g/n));
+      var dt=(performance.now()-t0)/1000;if(n&&dt>2.5&&g/n<.9&&dt*(n/g)>(last?25:14)){slow=true;ac.abort();throw 0}return next()})})()})
+  .then(function(b){v.preload='auto';v.src=URL.createObjectURL(b);v.load()})
+  .catch(function(){if(slow&&!last){var w='i/film-web.mp4?v=7';if(u!==w)return load(w,true)}direct()})}
 function tell(){if(live&&ready&&ring)ring.contentWindow.postMessage('kuzem:site-ready','*')}
 if(!from){ring=document.createElement('iframe');ring.id='ring';ring.title='Küzem ring';ring.src='ring/index.html'+(location.search?location.search+(FILM&&!/[?&]lang=/.test(location.search)?'':''):'');document.body.appendChild(ring)}
 addEventListener('DOMContentLoaded',function(){
   st=document.querySelector('.stage');var v=document.getElementById('v');
   if(!ring){var v0=film();if(location.hash!=='#shop')v0.play().catch(function(){});return}
-  st.inert=true;v.addEventListener('canplay',function(){ready=true;tell()},{once:true});setTimeout(film,5000);
+  st.inert=true;v.addEventListener('canplaythrough',function(){ready=true;tell()},{once:true});if(!FILM)setTimeout(function(){load(window.filmSrc)},700);
 });
 var P=null;
 // влёт: в зрачке проступает фильм, радужка расходится за края экрана
@@ -174,8 +194,8 @@ function shoot(){var v=document.getElementById('v'),r=ring,w=r.contentWindow,d=d
     if(/[?&]step/.test(location.search))return;
     var t0=0;setTimeout(function(){requestAnimationFrame(function run(n){t0=t0||n;var t=(n-t0)/1000;at(t);if(!on&&t>=V0){on=true;v.play().catch(function(){})}if(t<4.8)requestAnimationFrame(run);else{r.remove();ring=null;st.inert=false}})},400)})()}}
 addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)return;if(e.data==='kuzem:open')return reveal(ring,film());
-  if(e.data==='kuzem:live'){live=true;tell();if(FILM){film();shoot()}else setTimeout(film,900)/* фильм грузим, когда кольцо уже повернулось */}
-  if(e.data==='kuzem:enter'){var v=film(),r=ring;if(r.classList.contains('off'))return;r.classList.add('off');setTimeout(function(){reveal(r,v)},live&&!matchMedia('(prefers-reduced-motion:reduce)').matches?4500:0)}
+  if(e.data==='kuzem:live'){live=true;tell();if(FILM){film();shoot()}}
+  if(e.data==='kuzem:enter'){var v=document.getElementById('v'),r=ring;if(r.classList.contains('off'))return;r.classList.add('off');setTimeout(function(){reveal(r,v)},live&&!matchMedia('(prefers-reduced-motion:reduce)').matches?4500:0)}
 });
 })();
 </script>
@@ -222,13 +242,13 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
       <div class="fr"><p>Ten pieces, one gaze</p><a href="shop.html" class="shopbtn">Shop <span class="ar">→</span></a></div>
     </div>
     <div class="fg">
-      <a href="shop.html#rings" class="cd" style="--d:0.10s"><span class="ph"><img src="i/shop/ring-on.jpg" alt="Küzem"><img class="b" src="i/shop/ring-b.jpg" alt=""><span class="tg">Ring</span></span><span class="inf"><span class="nm">Küzem</span><span class="ds">Eye ring, silver teardrop</span></span></a>
-      <a href="shop.html#earrings" class="cd" style="--d:0.20s"><span class="ph"><img src="i/shop/long-b.jpg" alt="Çulpı"><img class="b" src="i/shop/long-on.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Çulpı</span><span class="ds">Long chains, sky blue eyes</span></span></a>
-      <a href="shop.html#headpieces" class="cd" style="--d:0.30s"><span class="ph"><img src="i/shop/head-34.jpg" alt="Tumar"><img class="b" src="i/shop/head-on.jpg" alt=""><span class="tg">Headpiece</span></span><span class="inf"><span class="nm">Tumar</span><span class="ds">Chain headpiece</span></span></a>
-      <a href="shop.html#bracelets" class="cd" style="--d:0.40s"><span class="ph"><img src="i/shop/cuff-a.jpg" alt="Qalqan"><img class="b" src="i/shop/cuff-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Qalqan</span><span class="ds">Wide engraved cuff</span></span></a>
+      <a href="shop.html#piece-0" class="cd" style="--d:0.10s"><span class="ph"><img src="i/shop/ring-on.jpg" alt="Küzem"><img class="b" src="i/shop/ring-b.jpg" alt=""><span class="tg">Ring</span></span><span class="inf"><span class="ib"><span class="nm">Küzem</span><span class="sp"><b data-h="#try-0">Try on</b><b data-h="#buy-0">Buy</b></span><span class="ds">Eye ring, silver teardrop</span></span></span></a>
+      <a href="shop.html#piece-1" class="cd" style="--d:0.20s"><span class="ph"><img src="i/shop/long-b.jpg" alt="Çulpı"><img class="b" src="i/shop/long-on.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="ib"><span class="nm">Çulpı</span><span class="sp"><b data-h="#try-1">Try on</b><b data-h="#buy-1">Buy</b></span><span class="ds">Long chains, sky blue eyes</span></span></span></a>
+      <a href="shop.html#piece-2" class="cd" style="--d:0.30s"><span class="ph"><img src="i/shop/head-34.jpg" alt="Tumar"><img class="b" src="i/shop/head-macro-on.jpg" alt=""><span class="tg">Headpiece</span></span><span class="inf"><span class="ib"><span class="nm">Tumar</span><span class="sp"><b data-h="#try-2">Try on</b><b data-h="#buy-2">Buy</b></span><span class="ds">Chain headpiece</span></span></span></a>
+      <a href="shop.html#piece-3" class="cd" style="--d:0.40s"><span class="ph"><img src="i/shop/cuff-a.jpg" alt="Qalqan"><img class="b" src="i/shop/cuff-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="ib"><span class="nm">Qalqan</span><span class="sp"><b data-h="#try-3">Try on</b><b data-h="#buy-3">Buy</b></span><span class="ds">Wide engraved cuff</span></span></span></a>
       <a href="shop.html" class="ed" style="--d:0.5s"><img src="i/shop/ed-head.jpg" alt=""><span class="cap"><span class="lab">Collection I · Tumar</span><span class="et">May no evil eye touch you</span></span></a>
-      <a href="shop.html#earrings" class="cd" style="--d:0.6s"><span class="ph"><img src="i/shop/ear-l-on.jpg" alt="Qaraş"><img class="b" src="i/shop/ear-l-b.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Qaraş</span><span class="ds">Eye earrings, teardrop</span></span></a>
-      <a href="shop.html#bracelets" class="cd" style="--d:0.7s"><span class="ph"><img src="i/shop/chain-a.jpg" alt="Yul"><img class="b" src="i/shop/chain-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Yul</span><span class="ds">Fine chain, eye charm</span></span></a>
+      <a href="shop.html#piece-4" class="cd" style="--d:0.6s"><span class="ph"><img src="i/shop/ear-l-on.jpg" alt="Qaraş"><img class="b" src="i/shop/ear-l-b.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="ib"><span class="nm">Qaraş</span><span class="sp"><b data-h="#try-4">Try on</b><b data-h="#buy-4">Buy</b></span><span class="ds">Eye earrings, teardrop</span></span></span></a>
+      <a href="shop.html#piece-5" class="cd" style="--d:0.7s"><span class="ph"><img src="i/shop/chain-a.jpg" alt="Yul"><img class="b" src="i/shop/chain-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="ib"><span class="nm">Yul</span><span class="sp"><b data-h="#try-5">Try on</b><b data-h="#buy-5">Buy</b></span><span class="ds">Fine chain, eye charm</span></span></span></a>
     </div>
   </div>
 
@@ -294,7 +314,7 @@ function open(h,push){if(f)return;was=!v.paused&&!v.ended;v.pause();f=document.c
 function close(replay){if(!f)return;var o=f;f=null;st.inert=false;o.classList.remove('on');setTimeout(function(){o.remove()},800);if(replay||(!v.ended&&was)){if(replay)v.currentTime=0;v.play().catch(function(){})}}
 window.KuzemShell={get open(){return !!f},story:function(){close(true);history.pushState({},'',location.pathname+location.search)}};
 addEventListener('popstate',function(e){(e.state&&e.state.shop)?open('',false):close(false)});
-document.addEventListener('click',function(e){var a=e.target.closest('a[href^="shop.html"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();open(a.hash,true)});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="shop.html"]'),b=e.target.closest('[data-h]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();open(b?b.dataset.h:a.hash,true)});
 if(location.hash==='#shop'){document.getElementById('v').src=window.filmSrc;open('',false);S&&S.auto()}})();</script>
 </body>
 </html>

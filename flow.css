@@ -50,3 +50,21 @@ body.buying{overflow:hidden}body.buying header{background:none!important}body.bu
 .act{position:sticky;bottom:-26px;margin:0 -20px;padding:14px 20px 22px;background:linear-gradient(rgba(11,11,10,0),#0b0b0a 26%);gap:18px}.go2{flex:1;background:#0b0b0a}
 .right{gap:0!important}header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}.right .snd{justify-content:center}.right .snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.right{justify-self:stretch!important;justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){#flow *,#bless *,#fly{transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* корзина: количество, правка, возврат, «вместе красиво» */
+.its{display:grid}.it{grid-template-columns:112px minmax(0,1fr)!important;gap:20px;align-items:stretch!important;padding:18px 0!important}
+.it .pic{padding:0;border:0;background:none;cursor:pointer;width:112px;height:140px;overflow:hidden}.it .pic img{width:112px!important;height:140px!important;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.it .pic:hover img{transform:scale(1.05)}
+.it .tx{display:flex;flex-direction:column;min-width:0}.it small{text-wrap:pretty}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:auto;padding-top:10px}
+.qty{display:inline-grid;grid-template-columns:40px 28px 40px;align-items:center;border:1px solid var(--line);margin-right:2px}.qty button{height:40px;background:none;border:0;color:inherit;font:400 18px Manrope,sans-serif;cursor:pointer}.qty button:hover:not(:disabled){background:rgba(239,232,220,.1)}.qty button:disabled{opacity:.3;cursor:default}.qty i{font:500 13px Manrope,sans-serif;text-align:center}
+.undo{display:flex;gap:14px;align-items:center;margin:-14px 0 12px;font:400 13px Manrope,sans-serif}.undo span{opacity:.7}.undo .lnk{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.more{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}.more>b{display:block;margin-bottom:14px;font:500 12px Manrope,sans-serif;opacity:.7}
+.more>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.more button{display:grid;grid-template-columns:1fr auto;gap:8px 6px;align-items:baseline;padding:0;background:none;border:0;color:inherit;text-align:left;cursor:pointer}
+.more img{grid-column:1/-1;width:100%;aspect-ratio:4/5;object-fit:cover}.more span{font:400 19px/1.1 'Kuzem Serif Light',serif;text-transform:uppercase}.more i{font:500 10px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65}.more button:hover i{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px){.it{grid-template-columns:96px minmax(0,1fr)!important;gap:16px}.it .pic,.it .pic img{width:96px!important;height:128px!important}.qty button{height:44px}.qty{grid-template-columns:44px 24px 44px}.ctl{gap:2px 16px}.more button{grid-template-columns:1fr}.more i{min-height:24px}.more span{font-size:17px}.more{padding-bottom:20px}#flow [data-s=bag] .act{order:9}}
+
+/* текст корзины мягко уходит под шапку и не спорит с ней */
+@media(min-width:761px){.fp{-webkit-mask:linear-gradient(transparent 58px,#000 92px);mask:linear-gradient(transparent 58px,#000 92px)}}
+@media(max-width:760px){#flow.wide .fp{-webkit-mask:linear-gradient(transparent 52px,#000 84px);mask:linear-gradient(transparent 52px,#000 84px)}}
+.fp{scroll-padding:110px 0 120px}@media(max-width:760px){.act{pointer-events:none}.act>*{pointer-events:auto}body.buying header{pointer-events:none}body.buying header>*{pointer-events:auto}}
+@media(max-width:760px){.ctl{gap:2px 13px}.ctl .lnk{letter-spacing:.07em}.qty{grid-template-columns:42px 22px 42px;margin-right:0}}

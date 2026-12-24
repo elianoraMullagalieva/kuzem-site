@@ -45,6 +45,9 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}butt
 @media(max-width:719px) and (max-height:680px){#hint{display:none}}@media(max-width:340px){#ui button{width:36px!important}#ui{gap:4px!important}#ui #own{padding:0 4px!important}}
 /* режим съёмки: без подсказки, курсора и плавностей браузера, всё ведёт время */
 .film,.film *{cursor:none!important;transition:none!important;animation:none!important}.film #hint{display:none!important}.film .logo,.film #ui,.film #snd{opacity:var(--bye,1)!important}.film #in span{transform:none;filter:none}.film #in{pointer-events:none}
+
+/* пока фильм едет, кольцо вокруг зрачка заполняется, «Войти» появляется, когда всё готово */
+.wait #in{pointer-events:none!important}.wait #in span{opacity:0}#in span{transition:opacity .5s,transform 1.2s var(--e),filter 1s,letter-spacing .6s}.wait #in.yes circle{stroke-dashoffset:var(--ld,1);transition:stroke-dashoffset .35s linear}.wait .go{opacity:.35;pointer-events:none}
 </style></head><body>
 <video id="p" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <script>(function(){var v=document.getElementById('p'),a=innerWidth/innerHeight,h=a<.867,q=location.search;if(/[?&](film|shot)/.test(q)){v.remove();return}
@@ -69,7 +72,7 @@ v.src='assets/intro-'+(h?'h':'w')+'.mp4';v.play().catch(function(){})})()</scrip
 <script>(function(){var d=document.documentElement,go=document.getElementById('go');if(/[?&]shot/.test(location.search))d.classList.add('shot');
 // внутри сайта ссылка просит страницу убрать заставку, отдельно открывает href
 if(parent!==window)go.addEventListener('click',function(e){e.preventDefault();parent.postMessage('kuzem:enter','*')});
-addEventListener('message',function(e){if(e.source===parent&&e.data==='kuzem:site-ready')d.classList.add('ready')});
+if(parent!==window&&!/[?&](film|piece|shot)/.test(location.search))d.classList.add('wait');addEventListener('message',function(e){if(e.source!==parent)return;if(e.data==='kuzem:site-ready'){d.classList.remove('wait');d.classList.add('ready')}else if(/^kuzem:load:/.test(e.data))d.style.setProperty('--ld',1-e.data.slice(11))});
 function old(){if(!d.classList.contains('on'))d.classList.add('old')}addEventListener('unhandledrejection',old);addEventListener('error',old);if(!window.DecompressionStream||!HTMLScriptElement.supports||!HTMLScriptElement.supports('importmap'))old()})()</script>
 <script>(function(){var q=new URLSearchParams(location.search),l=q.get('lang')||'ru',T={ru:['Войти','Поверни кольцо','Свой глаз'],tt:['Кер','Йөзекне борып кара','Үз күзең']}[l],$=function(s){return document.querySelector(s)};
 var NM={cup:'К\uE012ЗЕМ',tat:'КҮЗЕМ',v:'К\uE013ЗЕМ',eye:'К\uE014ЗЕМ'}[q.get('name')||'v'];if(NM)$('.logo').textContent=NM;if(T){document.documentElement.lang=l;$('#go span').textContent=$('#in span').textContent=T[0];$('#hint').textContent=T[1];$('#own span:last-child').textContent=T[2]}window.KUZEM_LANG=l;
