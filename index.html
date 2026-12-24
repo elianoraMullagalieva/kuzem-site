@@ -153,7 +153,7 @@ video{will-change:transform}
 .sp b:focus-visible{outline:2px solid #4e523a;outline-offset:-4px}
 @container (max-width:289px){.ib{padding:13px 12px 12px}.ib .ds{min-height:2.8em}.sp{grid-column:1/-1;order:3;grid-template-columns:1fr 1fr;margin-top:6px}.sp b{padding:0 4px;letter-spacing:.06em}}
 @media(max-width:760px){.ib{padding:16px 20px 18px}.ib .nm{font-size:32px!important}.ib .ds{font-size:12px!important;opacity:.72}.sp b{min-height:44px;padding:0 14px;font-size:10px}}
-</style></head>
+</style><style>/* узкая карточка: две равные половины, слово целиком */.sp{grid-template-columns:1fr 1fr!important}@container (max-width:289px){.ib{padding:13px 12px 12px!important}.ib .nm{font-size:24px!important}.sp b{padding:0 4px!important;font-size:clamp(8px,4.9cqw,9.5px)!important;letter-spacing:.04em!important}}</style><style>.ib .ds{text-wrap:balance}</style></head>
 <body class="instr">
 <script src="ru.js"></script><script src="snd/sound.js"></script>
 <script>

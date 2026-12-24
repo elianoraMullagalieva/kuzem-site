@@ -190,10 +190,12 @@ function loop(now) {
   if (mv && was && raw < 250 && warm++ > 25) { fps.push(raw); if (fps.length > 30) { const m = fps.reduce((a, b) => a + b) / fps.length; KUZEM.stat.fps = 1000 / m; fps = []; if (!Q.has('lv')) { slow = m > 18.4 ? slow + 1 : 0; if (slow > 1 && lv < levels.length - 1) { slow = 0; warm = 10; lv++; res(); } } } }
   was = mv; requestAnimationFrame(loop);
 }
-size(); if (intro != null) pose(0); place(0); D.py = S.yaw; await gl.compileAsync(scene, cam);
+size(); if (intro != null) pose(0); place(0); D.py = S.yaw; // материалы готовим в фоне и сразу под те холсты, в которые рисуем: иначе видеокарта собирает их второй раз и всё замирает
+performance.mark('kuzem-c0'); gl.setRenderTarget(F); await gl.compileAsync(scene, cam); performance.mark('kuzem-c1');
+quad.material = mixM; gl.setRenderTarget(B0); await gl.compileAsync(qs, quadCam); quad.material = outM; gl.setRenderTarget(null); await gl.compileAsync(qs, quadCam); performance.mark('kuzem-c2');
 // подробная сетка и карта серебра. Пока они едут, гость видит заранее снятое вращение (#p)
 const rich = async () => { const [f, sl] = await Promise.all([load('assets/full.kz'), tex('assets/silver.webp', rep)]); gl.initTexture(sl); ring.geometry.dispose(); drop.geometry.dispose(); ring.geometry = f.geo.ring; drop.geometry = f.geo.drop; U.uTex.value.dispose(); U.uTex.value = sl; dirty = true; performance.mark('kuzem-full'); KUZEM.rich = true; };
-const pv = document.querySelector('#p'), rolling = intro != null && pv && !pv.paused && !pv.error; frame(true); frame(false); n = 0;
+const pv = document.querySelector('#p'), rolling = intro != null && pv && !pv.paused && !pv.error; frame(true); performance.mark('kuzem-c3'); await new Promise(requestAnimationFrame); frame(false); n = 0; performance.mark('kuzem-c4');
 const more = Q.has('lite') ? Promise.resolve() : rich().catch(() => {});
 if (rolling) {
   // передача: 3D готово, поза та же, что в кадре ролика
