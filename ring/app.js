@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { load, unzip, again } from './mesh.js';
-import { VERT, SILVER_FRAG, EYE_FRAG, BACK_FRAG, GEM_VERT, GEM_FRAG, GROUND_VERT, GROUND_FRAG, SHADOW_FRAG } from './shaders.js';
+import { load, unzip, again } from './mesh.js?v=10';
+import { VERT, SILVER_FRAG, EYE_FRAG, BACK_FRAG, GEM_VERT, GEM_FRAG, GROUND_VERT, GROUND_FRAG, SHADOW_FRAG } from './shaders.js?v=10';
 const Q = new URLSearchParams(location.search), V3 = THREE.Vector3;
 const touch = matchMedia('(pointer:coarse)').matches, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const canvas = document.querySelector('#c');
@@ -73,13 +73,15 @@ const levels = [1, .86, .74, .64, .55, .48]; let lv = touch ? 1 : maxD > 1.4 ? 2
 const res = () => { dpr = maxD * levels[lv]; A.setSize(Math.round(W * dpr), Math.round(H * dpr)); }; // чёткость меняем без пересоздания холста
 function size() { if (!innerWidth || !innerHeight) return; W = innerWidth; H = innerHeight; dpr = maxD * levels[lv]; gl.setPixelRatio(maxD); gl.setSize(W, H, false); A.setSize(Math.round(W * dpr), Math.round(H * dpr)); [F, B0, B1].forEach(t => t.setSize(Math.round(W * maxD), Math.round(H * maxD))); cam.aspect = W / H; outM.uniforms.px.value.set(1 / W, 1 / H); outM.uniforms.asp.value = W / H; n = 0; dirty = true; }
 addEventListener('resize', size);
+// короткое касание зрачка это вход, движение пальцем это вращение
+let tap = null; const inPupil = e => { const h = window.KUZEM && KUZEM.hole, el = document.querySelector('#in'); return !!h && !!el && el.classList.contains('yes') && Math.hypot(e.clientX - h[0], e.clientY - h[1]) < Math.max(34, h[2] * 1.1); };
 const pts = new Map; let pd = 0; const hint = document.querySelector('#hint');
-canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = true; S.vy = S.ve = 0; S.tyaw = S.tel = null; pd = 0; canvas.classList.add('g'); hint.classList.add('off'); });
-canvas.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = true; tap = inPupil(e) && pts.size === 1 ? [e.clientX, e.clientY, performance.now()] : null; S.vy = S.ve = 0; S.tyaw = S.tel = null; pd = 0; canvas.classList.add('g'); hint.classList.add('off'); });
+canvas.addEventListener('pointermove', e => { if (tap && Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) > 9) tap = null; const p = pts.get(e.pointerId); if (!p) { const o = inPupil(e); canvas.classList.toggle('inn', o); document.documentElement.classList.toggle('hov', o); return; } const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
   if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pd) { S.tz = null; S.z = clamp(S.z + (d - pd) / 260, 0, 1); } pd = d; dirty = true; return; }
   const k = (1 - .62 * S.z) * 5.4 / Math.min(W, 900); S.vy = dx * k * 60; S.ve = dy * k * 60 * .75; S.yaw += dx * k; S.el = clamp(S.el + dy * k * .75, 3 * rad, 84 * rad); lastMove = performance.now(); dirty = true; });
 let lastMove = 0; const clamp = THREE.MathUtils.clamp, up = e => { pts.delete(e.pointerId); pd = 0; if (!pts.size) { drag = false; if (performance.now() - lastMove > 70) S.vy = S.ve = 0; canvas.classList.remove('g'); } };
-canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('pointerup', e => { const t = tap; tap = null; up(e); if (t && performance.now() - t[2] < 600) document.querySelector('#go').click(); }); canvas.addEventListener('pointercancel', up);
 const inCard = Q.has('piece') && parent !== window; if (inCard) canvas.style.touchAction = 'pan-y';
 canvas.addEventListener('wheel', e => { e.preventDefault(); if (inCard && !e.ctrlKey) { parent.postMessage({ kuzemWheel: e.deltaY * (e.deltaMode === 1 ? 16 : 1) }, location.origin); return; } S.tz = clamp((S.tz ?? S.z) - e.deltaY * (e.ctrlKey ? .008 : .0011), 0, 1); hint.classList.add('off'); }, { passive: false });
 const near = a => { const t = Math.PI * 2; return a + Math.round((S.yaw - a) / t) * t; };
@@ -106,8 +108,8 @@ function swing(dt) { const v = (S.yaw - D.py) / dt; D.py = S.yaw; const acc = cl
   dropG.rotation.set(D.x, 0, D.z); return Math.abs(D.x - fx / w2) + Math.abs(D.z) + (Math.abs(D.vx) + Math.abs(D.vz)) * .1 > 1e-3; }
 // полёт: DV.k приближение (по логарифму), DV.c наведение, DV.y где в зрачке точка (в долях радиуса)
 // влетаем прямо в зрачок: он растёт на весь экран, а внутри него уже следующая сцена (её показывает страница по KUZEM.hole)
-let DV = null, DW = null; const DIVE = +(Q.get('dl') || 1.9), OPEN = .5, qn = (a, b, t) => { const q = Math.min(1, Math.max(0, (t - a) / (b - a))); return q * q * q * (q * (6 * q - 15) + 10); };
-const diveTo = (t, f) => { const q = Math.min(1, t / DIVE), a = qn(0, .7, t); S.yaw = f.y + (f.y1 - f.y) * a; S.el = f.e + (.5 - f.e) * a; U.uPup.value = f.p + (2.3 - f.p) * qn(0, 1, t); U.uDive.value = qn(0, .5, t); DV = { t, k: Math.pow(q, 1.75), c: qn(0, 1, t), y: 0 }; };
+let DV = null, DW = null; const DIVE = +(Q.get('dl') || 1.5), OPEN = .5, qn = (a, b, t) => { const q = Math.min(1, Math.max(0, (t - a) / (b - a))); return q * q * q * (q * (6 * q - 15) + 10); };
+const diveTo = (t, f) => { const q = Math.min(1, t / DIVE), a = qn(0, .6, t); S.yaw = f.y + (f.y1 - f.y) * a; S.el = f.e + (.5 - f.e) * a; U.uPup.value = f.p + (2.3 - f.p) * qn(0, 1, t); U.uDive.value = qn(0, .5, t); DV = { t, k: Math.pow(q, 2.1), c: qn(0, .85, t), y: 0 }; };
 // x, y, r в пикселях: центр зрачка и его радиус на экране; show 0..1, tt время для дыхания
 const dot = (x, y, r) => { const u = outM.uniforms, t = DV ? DV.t : 0; u.dp.value.set(x / W, 1 - y / H); u.dr.value = .16 * Math.pow(clamp((t - .5) / 1.2, 0, 1), 1.5); u.da.value = 0; KUZEM.hole = [x, y, r]; };
 const foc = new V3(0, 1.1, 0), tgt = new V3, tmp = new V3; let fk = S.f === 'ring' ? 0 : 1, fw = new V3().copy(S.f === 'drop' ? dropP : eyeP);
@@ -139,18 +141,18 @@ function frame(moving) {
 const inEl = document.querySelector('#in'), root = document.documentElement; let quiet = 0, open_ = 0;
 const eN = new V3, eC = new V3, eR = new V3;
 function invite(dt, now) {
-  if (!inEl) return false; const busy = drag || Math.abs(S.vy) > .25 || root.classList.contains('ph') || S.z > .3 || Q.has('shot') && !Q.has('open');
+  if (!inEl) return false; const busy = drag && !tap || Math.abs(S.vy) > .25 || root.classList.contains('ph') || S.z > .3 || Q.has('shot') && !Q.has('open');
   const dive = root.classList.contains('dive'); quiet = busy ? 0 : quiet + dt;
-  if (!dive && quiet > 2.6 && S.tyaw == null && Math.abs(S.yaw - near(-.06)) > .02) { S.tyaw = near(-.06); if (S.el < .24 || S.el > .5) S.tel = .36; }
+  if (!dive && quiet > 1.6 && S.tyaw == null && Math.abs(S.yaw - near(-.06)) > .02) { S.tyaw = near(-.06); if (S.el < .24 || S.el > .5) S.tel = .36; }
   eN.set(0, 0, 1).applyMatrix3(U.uRingRot.value); const face = eN.dot(eC.copy(cam.position).normalize());
-  const t = dive || (quiet > .7 && face > .86) ? 1 : 0, d = t - open_; if (Math.abs(d) > .002) open_ += d * (1 - Math.exp(-dt * (t ? 2.1 : 7)));
+  const t = dive || (quiet > .4 && face > .86) ? 1 : 0, d = t - open_; if (Math.abs(d) > .002) open_ += d * (1 - Math.exp(-dt * (t ? 3 : 9)));
   if (!DW) U.uDive.value = .9 * open_; const P = DW ? U.uPup.value : (Q.has('piece') ? .74 : 1.18) + 1.04 * open_, ch = Math.abs(P - U.uPup.value) > .002; if (ch) U.uPup.value = P;
   const [X, Y, T, Z] = U.uEye.value.toArray(), p = (o, x, y) => { o.set(X + x, Y + y, Z - .9 + (Y + y) * T).applyMatrix4(tilt.matrixWorld).project(cam); o.x = (o.x * .5 + .5) * W; o.y = (.5 - o.y * .5) * H; return o; };
   p(eC, 0, 0); p(eR, P, 0); const rad_ = Math.hypot(eR.x - eC.x, eR.y - eC.y);
   inEl.style.transform = `translate(${eC.x.toFixed(1)}px,${eC.y.toFixed(1)}px) translate(-50%,-50%)`; inEl.style.setProperty('--r', rad_.toFixed(1) + 'px');
   dot(eC.x, eC.y, Math.hypot(eR.x - eC.x, eR.y - eC.y));
   if (DW && rad_ > Math.hypot(Math.max(eC.x, W - eC.x), Math.max(eC.y, H - eC.y)) * 1.12) DW.full = true; // зрачок закрыл весь экран, дальше рисовать нечего
-  inEl.classList.toggle('yes', open_ > .72 && !dive); return ch; }
+  inEl.classList.toggle('yes', open_ > .4 && !dive && !busy); return ch; }
 // ---------- режим съёмки: поза, зрачок и вход зависят только от времени t, поэтому проход каждый раз одинаковый
 const F0 = 3, sm = (a, b, t) => { const q = clamp((t - a) / (b - a), 0, 1); return q * q * q * (q * (6 * q - 15) + 10); }; let ft = -1;
 const pose = t => { S.yaw = (-62 + 58.5 * sm(-.5, 2.8, t) + (Q.has('film') && !Q.has('intro') ? 1.6 * Math.sin((t - 1.7) * 2.1) * sm(1.5, 2.4, t) : 0)) * rad; S.el = (25 - 4.4 * sm(0, 2.5, t)) * rad; S.z = 0; S.f = 'ring'; U.uPup.value = 1.18 + 1.04 * sm(1, 2.5, t); DV = null; U.uDive.value = .9 * sm(1, 2.4, t);  if (t > F0) diveTo(t - F0, { y: S.yaw, y1: -.03, e: S.el, p: U.uPup.value }); };
@@ -162,11 +164,11 @@ KUZEM.film = (t, fine) => {
   if (fine) { for (let i = 0; i < fine; i++) frame(false); outM.uniforms.a.value = outM.uniforms.b.value = B1.texture; outM.uniforms.w.value = 1; pass(outM, null); }
   cam.clearViewOffset(); cam.updateProjectionMatrix();
   const [X, Y, T, Z] = U.uEye.value.toArray(), p = (o, x) => { o.set(X + x, Y, Z - .9 + Y * T).applyMatrix4(tilt.matrixWorld).project(cam); o.x = (o.x * .5 + .5) * W; o.y = (.5 - o.y * .5) * H; return o; };
-  p(eC, 0); p(eR, U.uPup.value); const r = Math.hypot(eR.x - eC.x, eR.y - eC.y), st = inEl.style, c = inEl.querySelector('circle').style, bye = 1 - sm(F0, F0 + .25, t);
+  p(eC, 0); p(eR, U.uPup.value); const r = Math.hypot(eR.x - eC.x, eR.y - eC.y), st = inEl.style, bye = 1 - sm(F0, F0 + .25, t);
   st.transform = `translate(${eC.x.toFixed(2)}px,${eC.y.toFixed(2)}px) translate(-50%,-50%)`; st.setProperty('--r', r.toFixed(2) + 'px'); st.opacity = sm(1.1, 1.7, t) * bye;
-  inEl.querySelector('span').style.opacity = sm(1.3, 1.9, t); c.strokeDashoffset = 1 - clamp(t / F0, 0, 1); document.documentElement.style.setProperty('--bye', bye.toFixed(3));
+  inEl.querySelector('span').style.opacity = sm(1.3, 1.9, t); document.documentElement.style.setProperty('--bye', bye.toFixed(3));
   return [eC.x, eC.y, r]; };
-const V = { yaw: 0, el: 0, z: 0 }; let intro = Q.has('yaw') || Q.has('shot') || Q.has('film') || Q.has('still') || calm ? null : 0;
+const V = { yaw: 0, el: 0, z: 0 }; const PR = 1.6; let intro = Q.has('yaw') || Q.has('shot') || Q.has('film') || Q.has('still') || calm ? null : 0;
 KUZEM.moving = () => intro != null || drag || Math.abs(S.vy) > .05 || S.tyaw != null || !!DW;
 KUZEM.dive = () => { if (DW) return; if (form) { setForm(form.to); form = null; } S.vy = S.ve = 0; S.tyaw = S.tel = S.tz = null; DW = { t: 0, y: S.yaw, y1: near(-.03), e: S.el, p: U.uPup.value }; if (!Q.has('lv') && maxD * levels[lv] > 1.05) { lv = Math.max(lv, maxD > 1.4 ? 5 : 2); res(); } };
 function loop(now) {
@@ -174,7 +176,7 @@ function loop(now) {
   if (!drag) { const f = Math.exp(-dt * 2.9); S.vy *= f; S.ve *= Math.exp(-dt * 4); if (Math.abs(S.vy) > .004 || Math.abs(S.ve) > .004) { S.yaw += S.vy * dt; S.el = clamp(S.el + S.ve * dt, 3 * rad, 84 * rad); mv = true; } else S.vy = S.ve = 0; }
   const k = 1 - Math.exp(-dt * 4.2), go = (key, t) => { if (S[t] == null) { V[key] = 0; return; } const d = S[t] - S[key], w = 5.2; if (Math.abs(d) < 4e-4 && Math.abs(V[key]) < 4e-3) { S[key] = S[t]; S[t] = null; V[key] = 0; } else { const s = Math.ceil(dt / .008), h = dt / s; for (let i = 0; i < s; i++) { V[key] += ((S[t] - S[key]) * w * w - 2 * w * V[key]) * h; S[key] += V[key] * h; } } mv = true; };
   if (intro != null && (drag || S.vy || S.ve || S.tyaw != null || S.tz != null || DW)) intro = null;
-  if (intro != null) { intro += Math.min(dt, 1 / 40); pose(Math.min(intro, 2.95)); open_ = (U.uPup.value - 1.18) / 1.04; mv = true; if (intro >= 2.95) intro = null; }
+  if (intro != null) { intro += Math.min(dt, 1 / 40) * PR; pose(Math.min(intro, 2.95)); open_ = (U.uPup.value - 1.18) / 1.04; mv = true; if (intro >= 2.95) intro = null; }
   if (DW) { DW.t += Math.min(raw / 1000, 1 / 30); diveTo(DW.t, DW); mv = true; if (!DW.o && DW.t >= OPEN) { DW.o = true; parent.postMessage('kuzem:open', '*'); } if (DW.t > 3.2) return; }
   go('yaw', 'tyaw'); go('el', 'tel'); go('z', 'tz');
   if (S.f === 'ring' && S.z > .08 && S.tz == null) S.f = 'eye'; 
@@ -194,12 +196,12 @@ performance.mark('kuzem-c0'); gl.setRenderTarget(F); await gl.compileAsync(scene
 quad.material = mixM; gl.setRenderTarget(B0); await gl.compileAsync(qs, quadCam); quad.material = outM; gl.setRenderTarget(null); await gl.compileAsync(qs, quadCam); performance.mark('kuzem-c2');
 // подробная сетка и карта серебра. Пока они едут, гость видит заранее снятое вращение (#p)
 const rich = async () => { const [f, sl] = await Promise.all([load('assets/full.kz'), tex('assets/silver.webp', rep)]); gl.initTexture(sl); ring.geometry.dispose(); drop.geometry.dispose(); ring.geometry = f.geo.ring; drop.geometry = f.geo.drop; U.uTex.value.dispose(); U.uTex.value = sl; dirty = true; performance.mark('kuzem-full'); KUZEM.rich = true; };
-const pv = document.querySelector('#p'), rolling = intro != null && pv && !pv.paused && !pv.error; frame(true); performance.mark('kuzem-c3'); await new Promise(requestAnimationFrame); frame(false); n = 0; performance.mark('kuzem-c4');
+const pv = document.querySelector('#p'), rolling = intro != null && pv && !pv.paused && !pv.error; if (rolling) pv.playbackRate = PR; frame(true); performance.mark('kuzem-c3'); await new Promise(requestAnimationFrame); frame(false); n = 0; performance.mark('kuzem-c4');
 const more = Q.has('lite') ? Promise.resolve() : rich().catch(() => {});
 if (rolling) {
   // передача: 3D готово, поза та же, что в кадре ролика
   await Promise.race([more, new Promise(r => setTimeout(r, 3500))]); frame(true);
-  while (!pv.ended && pv.currentTime < 2.2) await new Promise(requestAnimationFrame);
+  while (!pv.ended && pv.currentTime < 1.6) await new Promise(requestAnimationFrame);
   intro = Math.min(pv.currentTime, 2.94); pose(intro); swing(1 / 60); D.vx = D.vz = D.pv = 0; D.py = S.yaw; open_ = (U.uPup.value - 1.18) / 1.04; quiet = 2; place(0); n = 0; frame(true);
 }
 document.documentElement.classList.add('on'); performance.mark('kuzem-live'); last = performance.now(); if (!Q.has('film')) requestAnimationFrame(loop);

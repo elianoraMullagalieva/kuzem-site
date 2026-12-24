@@ -137,3 +137,77 @@ body.lt.buying:not(.deep) header nav a,body.lt.buying:not(.deep) header .logo{co
 
 @media(max-width:359px){.way{gap:11px;font-size:10px;letter-spacing:.05em}.way .bk{white-space:nowrap;letter-spacing:.02em}}
 @media(max-width:359px){.act{gap:10px}.act .go2{white-space:nowrap;padding-left:8px;padding-right:8px;letter-spacing:.06em}}
+
+
+/* выбор в карточке: крупно капсом татарское слово, под ним русский перевод */
+.row>b,.row>b label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;opacity:1}.row>b label{flex:1}
+.row>b i,.duo i{font:400 17px/1.1 'Kuzem Serif Light',serif;font-style:normal;text-transform:uppercase;letter-spacing:.05em}
+.row>b small{font:500 12px Manrope,sans-serif;opacity:.65;text-align:right}
+.opts button{letter-spacing:.05em}
+.duo button{display:grid;justify-items:center;align-content:center;gap:5px;min-height:56px;padding:7px 18px 8px}
+.duo small{font:500 11px/1 Manrope,sans-serif;letter-spacing:.01em;opacity:.65}.duo button[aria-pressed=true] small{opacity:.8}
+@media(max-width:359px){.duo button{padding-left:12px;padding-right:12px}}
+/* телефон: снимок выше, украшение целиком и с воздухом под шапкой */
+@media(max-width:760px){#flow.pg .fv{height:min(100vw + 90px,60svh)}}
+@media(max-width:760px){.three iframe{height:calc(100% + 44px)}}
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (min-height:761px){.st .sub{margin-bottom:22px}.row{padding:14px 0}.row>b{margin-bottom:10px}.act{padding-top:16px}}
+@media(max-width:359px){.row>b i{font-size:15px;letter-spacing:.02em}.row>b small{font-size:11px}.row>b,.row>b label{gap:10px;white-space:nowrap}.three iframe{height:calc(100% + 16px)}}
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (max-height:880px){#flow.pg .act{position:sticky;bottom:-36px;margin:0 -8px;padding:18px 8px 26px;background:linear-gradient(rgba(11,11,10,0),#0b0b0a 24%)}#flow.pg .act .go2{background:#0b0b0a}#flow.pg .act .go2:hover{background:var(--fg)}}
+
+/* карточка по сетке: выбор делит строку поровну, выбранное отмечено рамкой, залита только главная кнопка */
+.duo,.opts[data-k=size]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.opts[data-k=size]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.duo button,.opts[data-k=size] button{padding-left:4px;padding-right:4px}
+.opts:not(.eye) button{border-color:rgba(239,232,220,.16);color:rgba(239,232,220,.72)}
+.opts:not(.eye) button[aria-pressed=true]{background:rgba(239,232,220,.07);border-color:var(--fg);color:var(--fg)}
+#flow [data-s=piece] .act{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:10px}
+#flow [data-s=piece] .act .go2{padding:0 10px;min-height:58px;white-space:nowrap}
+#flow [data-s=piece] .act .main{background:var(--fg);border-color:var(--fg);color:#0b0b0a}#flow [data-s=piece] .act .main:hover{background:#fff;border-color:#fff}
+#flow [data-s=piece] .act .sec{background:#0b0b0a;border-color:rgba(239,232,220,.28);font-weight:500}#flow [data-s=piece] .act .sec:hover{background:#0b0b0a;border-color:var(--fg);color:var(--fg)}
+@media(max-width:359px){#flow [data-s=piece] .act{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+
+
+/* ===== карточка по образцу Lichi: слева лента снимков, справа узкий короткий блок по центру, без маленьких превью ===== */
+#flow.pg .st{min-height:100%}#flow.pg .st:not(.on){display:none}
+[data-s=piece] .way{padding-bottom:0}[data-s=piece] .mid{width:100%;max-width:430px;margin:auto}
+[data-s=piece] h2{font-size:clamp(44px,3.8vw,64px)}
+[data-s=piece] h2{margin-bottom:26px}
+[data-s=piece] .row{padding:14px 0 16px}
+[data-s=piece] .row>b{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px;opacity:1}
+[data-s=piece] .row>b span,[data-s=piece] .row>b label{flex:none;font:400 17px/1.1 'Kuzem Serif Light',serif;text-transform:uppercase;letter-spacing:.05em}
+[data-s=piece] .row>b small{font:500 12px Manrope,sans-serif;opacity:.65}[data-s=piece] .row>b small span{font:inherit;text-transform:none;letter-spacing:0}
+[data-s=piece] .eye{gap:12px}[data-s=piece] .eye button{width:46px;height:46px;min-height:46px}[data-s=piece] .eye .iris{width:36px;height:36px}
+.lids{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.num{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lids button{display:grid;justify-items:center;align-content:center;gap:7px;padding:12px 8px 11px!important}.lids svg{width:min(100%,104px);height:auto;overflow:visible;opacity:.62;transition:opacity .3s}.lids button:hover svg,.lids button[aria-pressed=true] svg{opacity:1}
+.lids small{font:500 11px/1.1 Manrope,sans-serif;letter-spacing:.01em;opacity:.8}
+.num button{min-width:0;padding:0;min-height:46px}
+[data-s=piece] .grv{border-bottom:0}[data-s=piece] .word{min-height:44px;margin-bottom:12px}
+.wds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wds button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:52px;padding:6px 4px;background:none;border:1px solid rgba(239,232,220,.16);color:var(--fg);cursor:pointer;transition:border-color .3s}.wds button:hover{border-color:rgba(239,232,220,.6)}
+.wds i{font:400 16px/1.1 'Kuzem Serif Light',serif;font-style:normal;text-transform:uppercase;letter-spacing:.05em}.wds small{font:500 11px/1 Manrope,sans-serif;opacity:.65}
+#flow.pg [data-s=piece] .act{position:static;margin:0;padding:28px 0 0;background:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
+#flow [data-s=piece] .act .go2{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 10px;letter-spacing:.12em}
+.act .go2 svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.2;overflow:visible}.main svg{width:24px;height:11px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.main:hover svg{transform:translateX(6px)}
+.eyes{width:37px;height:13px}.eyes circle{fill:currentColor;stroke:none}.eyes g{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.sec:hover .eyes g{transform:translateX(3px)}
+#flow [data-s=piece] .act .sec{background:none}
+/* точки вместо превью */
+.dots{display:grid;gap:9px;pointer-events:none;z-index:3;mix-blend-mode:difference}.dots i{width:4px;height:4px;border-radius:50%;background:#fff;opacity:.4;transition:opacity .3s,transform .3s}.dots i.on{opacity:1;transform:scale(1.6)}
+#flow:not(.pg) .dots,#flow.fit .dots{display:none}
+#flow.pg .dots{position:sticky;bottom:44px;width:4px;height:0;margin-left:44px;align-content:end}
+.reel .ph1+.ph1{margin-top:0}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+#flow.pg .fv{height:min(100vw + 40px,56svh);overflow:hidden}
+#flow.pg .reel{display:block;height:100%;overflow:hidden auto;scroll-snap-type:y mandatory;overscroll-behavior:auto}
+#flow.pg .reel .ph1{height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+#flow.pg .dots{position:absolute;left:20px;top:50%;bottom:auto;height:auto;margin:0;transform:translateY(-50%)}
+#flow.pg .three{height:100%}
+#flow.pg .fp{padding:14px 20px 0}#flow.pg .st{min-height:0}[data-s=piece] .mid{max-width:none;margin:8px 0 0}
+[data-s=piece] h2{font-size:44px;margin-bottom:18px}
+#flow.pg [data-s=piece] .act{position:sticky;bottom:0;z-index:4;margin:0 -20px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#0b0b0a}
+#flow.pg .sim{margin-top:28px}}
+@media(min-width:761px) and (max-aspect-ratio:1/1){#flow.pg .fv{height:58svh}#flow.pg .fp{padding:20px 40px 0}[data-s=piece] .mid{max-width:560px;margin:8px auto 0}#flow.pg .dots{left:40px}}
+@media(max-width:359px){.lids,.num,.wds{gap:6px}.lids small{font-size:10px}#flow [data-s=piece] .act .go2{gap:7px;padding:0 4px;letter-spacing:.05em}.eyes{width:30px;height:11px}.main svg{width:18px}}
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (max-height:760px){[data-s=piece] .row{padding:10px 0 11px}[data-s=piece] .row>b{margin-bottom:7px}[data-s=piece] h2{font-size:42px;margin-bottom:12px}.lids button{padding:7px 6px!important}.lids svg{width:84px}}
+.dots{mix-blend-mode:normal}.dots i{background:var(--fg);transition:opacity .3s,transform .3s,background .3s}body.lt .dots i{background:#151515}
+[data-s=piece] .way{width:100%;max-width:430px;margin:0 auto}@media(min-width:761px) and (max-aspect-ratio:1/1){[data-s=piece] .way{max-width:560px}}@media(max-width:760px){[data-s=piece] .way{max-width:none}}
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (max-height:940px){#flow.pg [data-s=piece] .act{position:sticky;bottom:-36px;margin:0;padding:18px 0 26px;background:#0b0b0a}}
+@media(min-width:761px) and (min-aspect-ratio:1/1){#flow.pg .fp{padding-top:84px}}
+[data-s=piece] .mid{padding-top:14px}@media(max-width:760px){[data-s=piece] .mid{padding-top:8px}}

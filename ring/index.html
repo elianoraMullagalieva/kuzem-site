@@ -36,28 +36,32 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}butt
 
 @font-face{font-family:KL;src:url(../i/font/kuzem-tumar.woff2) format("woff2");font-display:swap}
 .logo,.logo span{font-family:KL,serif}.logo{letter-spacing:.015em;font-size:32px}#hint,#own,.go,#in{font-family:KL,serif}#snd{font-family:KL,serif!important;min-height:44px;top:max(12px,env(safe-area-inset-top))!important}.go{top:max(12px,env(safe-area-inset-top));margin:0}@media(max-width:380px){#ui button{width:40px}#ui>div{gap:0}#ui{gap:6px}}
-/* вход живёт в зрачке: слово и волосяной круг, который дорисовывается, когда зрачок раскрылся */
+/* вход живёт в зрачке: одно слово и крошечная галочка под ним, без обводки. Касание ловит само кольцо: нажал, вошёл, повёл, повернул */
 .go{opacity:0;pointer-events:none}.old .go,.go:focus-visible{opacity:1;pointer-events:auto}
 #in{font-size:clamp(12px,calc(var(--r,30px)*.32),30px)}#in span{text-transform:uppercase;letter-spacing:clamp(.06em,calc(var(--r,30px)*.004),.2em);margin-right:-.1em;grid-area:1/1}#in.yes:hover span{letter-spacing:clamp(.1em,calc(var(--r,30px)*.0052),.26em)}
-#in svg{grid-area:1/1;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}#in circle{fill:none;stroke:currentColor;stroke-width:1px;vector-effect:non-scaling-stroke;opacity:.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s,opacity .5s,transform .7s var(--e);transform-origin:50px 50px}#in.yes circle{stroke-dashoffset:0;transition:stroke-dashoffset 1.7s .35s var(--e),opacity .5s,transform .7s var(--e)}#in.yes:hover circle{opacity:1;transform:scale(1.06)}
+
 #snd{left:auto!important;right:28px}@media(max-width:719px){#snd{right:20px}#snd span{position:static!important;width:auto!important;height:auto!important;clip-path:none!important}.logo{text-align:left;left:20px}}
 @media(max-width:719px) and (min-height:481px){#hint{top:auto!important}}
 @media(max-width:719px) and (max-height:680px){#hint{display:none}}@media(max-width:340px){#ui button{width:36px!important}#ui{gap:4px!important}#ui #own{padding:0 4px!important}}
 /* режим съёмки: без подсказки, курсора и плавностей браузера, всё ведёт время */
 .film,.film *{cursor:none!important;transition:none!important;animation:none!important}.film #hint{display:none!important}.film .logo,.film #ui,.film #snd{opacity:var(--bye,1)!important}.film #in span{transform:none;filter:none}.film #in{pointer-events:none}
 
-/* пока фильм едет, кольцо вокруг зрачка заполняется, «Войти» появляется, когда всё готово */
-.wait #in{pointer-events:none!important}.wait #in span{opacity:0}#in span{transition:opacity .5s,transform 1.2s var(--e),filter 1s,letter-spacing .6s}.wait #in.yes circle{stroke-dashoffset:var(--ld,1);transition:stroke-dashoffset .35s linear}.wait .go{opacity:.35;pointer-events:none}
+#in,#in.yes{pointer-events:none}#in span{transition:opacity .5s,transform .9s var(--e),filter .7s,letter-spacing .6s}
+#in{align-content:center;justify-items:center;grid-template-columns:auto;gap:clamp(4px,calc(var(--r,30px)*.13),13px)}#in span{grid-area:auto!important}
+#in svg{width:clamp(7px,calc(var(--r,30px)*.17),15px);height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1px;opacity:.85}#in path{vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#in.yes{transition:opacity .5s!important}#in.yes svg{animation:nod 2.6s ease-in-out .8s infinite}@keyframes nod{0%,60%,100%{transform:none}30%{transform:translateY(2px)}}
+#c.inn{cursor:pointer}.hov #in span{letter-spacing:clamp(.1em,calc(var(--r,30px)*.0052),.26em)}
+.wait .go{opacity:.35;pointer-events:none}
 .piece,.piece body,.piece #p{background:#424432!important}.piece #p{object-position:-9999px 0}</style></head><body>
 <video id="p" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <script>(function(){var v=document.getElementById('p'),a=innerWidth/innerHeight,h=a<.867,q=location.search;if(/[?&](film|shot)/.test(q)){v.remove();return}
 v.poster='assets/poster-'+(h?'h':'w')+'.webp';if(/[?&](yaw|still)/.test(q)||a>2.4||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 // на узком экране камера чуть ближе или дальше, выравниваем размер кольца под живое 3D
 if(h){var d=function(x){return Math.max(14.6/(.230868*x)+9,82)},A=.43,k=a>A?d(A)*A/(d(a)*a):1;v.style.transform='scale('+k.toFixed(4)+')'}
-v.src='assets/intro-'+(h?'h':'w')+'.mp4';v.play().catch(function(){})})()</script>
+v.src='assets/intro-'+(h?'h':'w')+'.mp4';v.defaultPlaybackRate=v.playbackRate=1.6;v.play().catch(function(){})})()</script>
 <canvas id="c" tabindex="0" aria-label="Küzem ring in 3D. Turn it with the mouse, a finger or arrow keys"></canvas>
 <h1 class="logo" aria-label="Küzem">KÜZEM</h1>
-<a class="go" id="go" href="../index.html"><span>Enter</span></a><a id="in" href="../index.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" pathLength="1"/></svg><span>Enter</span></a>
+<a class="go" id="go" href="../index.html"><span>Enter</span></a><a id="in" href="../index.html" aria-hidden="true" tabindex="-1"><span>Enter</span><svg viewBox="0 0 14 7" aria-hidden="true"><path d="M1 1l6 5 6-5"/></svg></a>
 <p id="hint">Turn the ring</p>
 <div id="ui"><div role="group" aria-label="Eye shape">
 <button data-form="-1" aria-pressed="false" aria-label="Narrow shape" title="Narrow"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M2 14.5C10 8.6 15.500 7.200 21 7.200S32.500 9.500 40 15.500C32 19.800 27 20.600 21 20.600S9.500 18.500 2 14.500Z"/><circle cx="21" cy="13.900" r="5"/></svg></button>
@@ -76,4 +80,4 @@ if(parent!==window&&!/[?&](film|piece|shot)/.test(location.search))d.classList.a
 function old(){if(!d.classList.contains('on'))d.classList.add('old')}addEventListener('unhandledrejection',old);addEventListener('error',old);if(!window.DecompressionStream||!HTMLScriptElement.supports||!HTMLScriptElement.supports('importmap'))old()})()</script>
 <script>(function(){var q=new URLSearchParams(location.search),l=q.get('lang')||'ru',T={ru:['Войти','Поверни кольцо','Свой глаз'],tt:['Кер','Йөзекне борып кара','Үз күзең']}[l],$=function(s){return document.querySelector(s)};
 var NM={cup:'К\uE012ЗЕМ',tat:'КҮЗЕМ',v:'К\uE013ЗЕМ',eye:'К\uE014ЗЕМ'}[q.get('name')||'v'];if(NM)$('.logo').textContent=NM;if(T){document.documentElement.lang=l;$('#go span').textContent=$('#in span').textContent=T[0];$('#hint').textContent=T[1];$('#own span:last-child').textContent=T[2]}window.KUZEM_LANG=l;
-$('#in').addEventListener('click',function(e){e.preventDefault();$('#go').click()})})()</script><script type="module" src="app.js"></script><script src="../snd/sound.js"></script><script src="auto.js"></script></body></html>
+$('#in').addEventListener('click',function(e){e.preventDefault();$('#go').click()})})()</script><script type="module" src="app.js?v=10"></script><script src="../snd/sound.js?v=10"></script><script src="auto.js?v=10"></script></body></html>

@@ -137,6 +137,7 @@ video{will-change:transform}
 </style>
 <style>
 #ring{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#4e523a;transition:opacity .75s ease .7s,transform 1.45s cubic-bezier(.6,0,.8,.4)}
+#veil{position:fixed;inset:0;z-index:10000;pointer-events:none;background:#000}
 #ring.off{pointer-events:none;transition:none;will-change:opacity}
 html .stage>:not(video):not(canvas):not(.pup):not(.fin){transition:filter .7s ease}html.fly .stage>:not(video):not(canvas):not(.pup):not(.fin){filter:opacity(0);transition:none}
 #shop{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9998;background:#070707;opacity:0;transition:opacity .75s ease}#shop.on{opacity:1}
@@ -154,45 +155,54 @@ html .stage>:not(video):not(canvas):not(.pup):not(.fin){transition:filter .7s ea
 .sp b:focus-visible{outline:2px solid #4e523a;outline-offset:-4px}
 @container (max-width:289px){.ib{padding:13px 12px 12px}.ib .ds{min-height:2.8em}.sp{grid-column:1/-1;order:3;grid-template-columns:1fr 1fr;margin-top:6px}.sp b{padding:0 4px;letter-spacing:.06em}}
 @media(max-width:760px){.ib{padding:16px 20px 18px}.ib .nm{font-size:32px!important}.ib .ds{font-size:12px!important;opacity:.72}.sp b{min-height:44px;padding:0 14px;font-size:10px}}
-</style><style>/* узкая карточка: две равные половины, слово целиком */.sp{grid-template-columns:1fr 1fr!important}@container (max-width:289px){.ib{padding:13px 12px 12px!important}.ib .nm{font-size:24px!important}.sp b{padding:0 4px!important;font-size:clamp(8px,4.9cqw,9.5px)!important;letter-spacing:.04em!important}}</style><style>.ib .ds{text-wrap:balance}</style><style id="fx24">@media(min-width:761px){#gz .h{font-size:min(3vw,54px)!important;max-width:4.6em;line-height:1!important}}.foot span+span{display:none!important}@media(max-width:760px){.foot{display:none!important}}header .logo,header .logo:visited{color:inherit;text-decoration:none}@media(max-width:760px){#gz.t.t{bottom:20px!important;left:20px!important;right:20px!important}#gz .lab{display:none}#gz .h{font-size:30px!important;line-height:1!important}}</style><link rel="stylesheet" href="angles.css">
+</style><style>/* точки-глазики над Ү не касаются строки сверху */@media(min-width:761px){.t.first .lab{margin-bottom:26px!important}}</style><style>/* узкая карточка: две равные половины, слово целиком */.sp{grid-template-columns:1fr 1fr!important}@container (max-width:289px){.ib{padding:13px 12px 12px!important}.ib .nm{font-size:24px!important}.sp b{padding:0 4px!important;font-size:clamp(8px,4.9cqw,9.5px)!important;letter-spacing:.04em!important}}</style><style>.ib .ds{text-wrap:balance}</style><style id="fx24">@media(min-width:761px){#gz .h{font-size:min(3vw,54px)!important;max-width:4.6em;line-height:1!important}}.foot span+span{display:none!important}@media(max-width:760px){.foot{display:none!important}}header .logo,header .logo:visited{color:inherit;text-decoration:none}@media(max-width:760px){#gz.t.t{bottom:20px!important;left:20px!important;right:20px!important}#gz .lab{display:none}#gz .h{font-size:30px!important;line-height:1!important}}</style><link rel="stylesheet" href="angles.css?v=12">
 </head>
 <body class="instr">
-<script src="ru.js"></script><script src="snd/sound.js"></script>
+<script src="ru.js?v=12"></script><script src="snd/sound.js?v=10"></script>
 <script>
 /* Кольцо на время загрузки. Фильм качается следом и ждёт входа. Из каталога сразу открывается фильм */
 (function(){
-var FILM=/[?&]film/.test(location.search),st,from=!FILM&&(/shop[^/]*\.html/.test(document.referrer)||location.hash==='#shop'),ring=null,live=false,ready=false;
+var FILM=/[?&]film/.test(location.search),st,SEEN=false,NAV=(performance.getEntriesByType('navigation')[0]||{}).type,from,ring=null,live=false,ready=false;
+try{SEEN=!!sessionStorage.getItem('kuzem-in')}catch(e){}
+// кольцо пропускаем только тем, кто уже влетал в этой вкладке и вернулся из магазина. Обновили страницу или пришли впервые: вход играет всегда
+from=!FILM&&(location.hash==='#shop'||(SEEN&&NAV!=='reload'&&/shop[^/]*\.html/.test(document.referrer)));
 function film(){var v=document.getElementById('v');if(!v.src){v.preload='auto';v.src=window.filmSrc;v.load()}return v}
 function say(p){try{ring&&ring.contentWindow.postMessage('kuzem:load:'+p.toFixed(3),'*')}catch(e){}}
 // фильм скачивается целиком, пока крутится кольцо: после входа интернет уже не нужен. Кольцо вокруг зрачка показывает, сколько готово
-function load(u,last){var v=document.getElementById('v'),ac=window.AbortController?new AbortController():null,t0=performance.now(),slow=false;
+var want=false,cut=null,got=0,began=false;
+function start(){if(began)return;began=true;load(window.filmSrc)}
+// после влёта: фильм готов, играем. Скачано больше половины, ждём остаток на первом кадре. Меньше, играем прямо из сети
+function roll(){var v=document.getElementById('v');want=true;if(!v.src&&(!began||got<.5)){began=true;if(cut)cut();film()}if(v.src)v.play().catch(function(){})}
+function load(u,last){var v=document.getElementById('v'),ac=window.AbortController?new AbortController():null,t0=performance.now(),slow=false,off=false;if(ac)cut=function(){off=true;ac.abort()};
   function direct(){if(!v.src){v.preload='auto';v.src=u;v.load()}setTimeout(function(){ready=true;tell()},6000)}
   if(!window.fetch||!window.ReadableStream||!ac)return direct();
   fetch(u,{signal:ac.signal}).then(function(r){if(!r.ok||!r.body)throw 0;var n=+r.headers.get('content-length')||0,g=0,C=[],R=r.body.getReader();
-    return (function next(){return R.read().then(function(x){if(x.done)return new Blob(C,{type:'video/mp4'});C.push(x.value);g+=x.value.length;if(n)say(Math.min(.97,g/n));
+    return (function next(){return R.read().then(function(x){if(x.done)return new Blob(C,{type:'video/mp4'});C.push(x.value);g+=x.value.length;if(n)got=g/n;
       var dt=(performance.now()-t0)/1000;if(n&&dt>2.5&&g/n<.9&&dt*(n/g)>(last?25:14)){slow=true;ac.abort();throw 0}return next()})})()})
-  .then(function(b){v.preload='auto';v.src=URL.createObjectURL(b);v.load()})
-  .catch(function(){if(slow&&!last){var w='i/film-web.mp4?v=7';if(u!==w)return load(w,true)}direct()})}
-function tell(){if(live&&ready&&ring)ring.contentWindow.postMessage('kuzem:site-ready','*')}
-if(!from){ring=document.createElement('iframe');ring.id='ring';ring.title='Küzem ring';ring.src='ring/index.html'+(location.search?location.search+(FILM&&!/[?&]lang=/.test(location.search)?'':''):'');document.body.appendChild(ring)}
+  .then(function(b){v.preload='auto';if(off||v.src)return;v.src=URL.createObjectURL(b);v.load();if(want)v.play().catch(function(){})})
+  .catch(function(){if(off)return;if(slow&&!last){var w='i/film-web.mp4?v=7';if(u!==w){got=0;return load(w,true)}}direct();if(want)v.play().catch(function(){})})}
+function tell(){if(live&&ring)ring.contentWindow.postMessage('kuzem:site-ready','*')}
+if(!from){ring=document.createElement('iframe');ring.id='ring';ring.title='Küzem ring';ring.src='ring/index.html'+(location.search?location.search+'&v=10':'?v=10');document.body.appendChild(ring)}
 addEventListener('DOMContentLoaded',function(){
   st=document.querySelector('.stage');var v=document.getElementById('v');
   if(!ring){var v0=film();if(location.hash!=='#shop')v0.play().catch(function(){});return}
-  st.inert=true;v.addEventListener('canplaythrough',function(){ready=true;tell()},{once:true});if(!FILM)setTimeout(function(){load(window.filmSrc)},700);
+  st.inert=true;v.addEventListener('canplaythrough',function(){ready=true;tell()},{once:true});if(!FILM)setTimeout(start,5000);
 });
 var P=null;
-// влёт: в зрачке проступает фильм, радужка расходится за края экрана
-// переход: кольцо сообщает, где на экране зрачок и какой он величины (KUZEM.hole). В этом круге прозрачно, сквозь него видна следующая сцена
-var OP=.5,DL=1.9;
-function hole(r,v){var h=r.contentWindow.KUZEM.hole,w=innerWidth,H=innerHeight,m=Math.min(w,H),x=h[0],y=h[1],q=h[2],c=function(a,b){var t=Math.max(0,Math.min(1,(q/m-a)/(b-a)));return t*t*(3-2*t)},
-  R=Math.hypot(Math.max(x,w-x),Math.max(y,H-y)),g='radial-gradient(circle at '+x.toFixed(1)+'px '+y.toFixed(1)+'px,rgba(0,0,0,'+(1-c(.1,.36)).toFixed(3)+') '+(q*.74).toFixed(1)+'px,#000 '+(q*1.02).toFixed(1)+'px)';
-  r.style.webkitMaskImage=r.style.maskImage=g;v.style.transform='scale('+(.88+.12*c(.1,.46)).toFixed(5)+')';return q*.74>=R}
-function reveal(r,v){if(r.done)return;r.done=1;var d=document.documentElement,t0=performance.now();d.classList.add('fly');r.style.transition='none';r.style.background='none';setTimeout(function(){v.play().catch(function(){})},2900);
-  (function go(){var e=false;try{e=hole(r,v)}catch(x){e=true}if(!e&&performance.now()-t0<2600)return requestAnimationFrame(go);v.style.transform='';d.classList.remove('fly');r.remove();ring=null;st.inert=false})()}
-// режим съёмки ?film: 3 с кольцо, влёт в зрачок, фильм. С ?film&step кадры выдаёт KuzemFilm.at(t, качество)
+// влёт: чёрный зрачок закрывает весь экран, из черноты сразу включается первый кадр фильма: олива и героиня, кадр стоит на месте, без зума
+var DL=1.5,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function covered(r){var h=r.contentWindow.KUZEM.hole,w=innerWidth,H=innerHeight;return h[2]>=1.1*Math.hypot(Math.max(h[0],w-h[0]),Math.max(h[1],H-h[1]))}
+function veil(e,v){var d=document.documentElement,o=document.getElementById('veil'),s=function(a,b){var t=Math.max(0,Math.min(1,(e-a)/(b-a)));return t*t*t*(t*(6*t-15)+10)};
+  if(!o){o=document.createElement('div');o.id='veil';document.body.appendChild(o)}
+  o.style.opacity=1-s(0,.4);
+  if(e>.3)d.classList.remove('fly');if(e<.42)return false;o.remove();return true}
+function reveal(r,v){if(r.done)return;r.done=1;try{sessionStorage.setItem('kuzem-in','1')}catch(e){}var d=document.documentElement,t0=performance.now(),c0=0;d.classList.add('fly');r.style.transition='none';
+  (function go(){var n=performance.now(),e=calm||n-t0>2600;if(!c0){try{e=e||covered(r)}catch(x){e=true}if(e){c0=n;veil(0,v);r.remove();ring=null;setTimeout(roll,900)}}
+    if(!c0||!veil((n-c0)/1000,v))return requestAnimationFrame(go);d.classList.remove('fly');st.inert=false})()}
+// режим съёмки ?film: 3 с кольцо, влёт в зрачок, стена, фильм. С ?film&step кадры выдаёт KuzemFilm.at(t, качество)
 function shoot(){var v=document.getElementById('v'),r=ring,w=r.contentWindow,d=document,pt=0,on=false;v.muted=true;v.pause();d.documentElement.classList.add('film');r.classList.add('off');
-  var s=function(a,b,t){t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)},V0=6.4;
-  function at(t,fine){if(!r.end&&t<3+DL+.2){w.KUZEM.film(t,fine);d.documentElement.classList.toggle('fly',t>=3+OP);r.style.background=t<3+OP?'':'none';if(t>=3+OP&&(hole(r,v)||t>=3+DL)){r.end=1;r.style.display='none';v.style.transform='';d.documentElement.classList.remove('fly')}}}
+  var s=function(a,b,t){t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)},V0=5.4;
+  function at(t,fine){if(r.end)return;d.documentElement.classList.toggle('fly',t>=3.5&&(!r.cv||t-r.cv<=.3));if(!r.cv){w.KUZEM.film(t,fine);if(t>=3.5&&(covered(r)||t>=3+DL)){r.cv=t;r.style.display='none'}}if(r.cv&&veil(t-r.cv,v))r.end=1}
   function ready(){return w.KUZEM&&w.KUZEM.film&&w.KUZEM.rich&&v.readyState>3&&d.fonts.status==='loaded'&&w.document.fonts.status==='loaded'}
   [d,w.document].forEach(function(q){[].forEach.call(q.querySelectorAll('.snd'),function(b){b.classList.add('on')})});at0();
   function at0(){if(!w.KUZEM||!w.KUZEM.film)return setTimeout(at0,30);at(0);(function wait(){if(!ready())return setTimeout(wait,60);
@@ -200,8 +210,8 @@ function shoot(){var v=document.getElementById('v'),r=ring,w=r.contentWindow,d=d
       window.__c=c;render(c);c=Math.min(Math.floor(c*24+1e-6)/24,8)+.001;if(Math.abs(v.currentTime-c)<.0005)return go();v.addEventListener('seeked',go,{once:true});v.currentTime=c})}};
     if(/[?&]step/.test(location.search))return;
     var t0=0;setTimeout(function(){requestAnimationFrame(function run(n){t0=t0||n;var t=(n-t0)/1000;at(t);if(!on&&t>=V0){on=true;v.play().catch(function(){})}if(!r.end)requestAnimationFrame(run);else{r.remove();ring=null;st.inert=false}})},400)})()}}
-addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)return;if(e.data==='kuzem:open')return reveal(ring,film());
-  if(e.data==='kuzem:live'){live=true;tell();if(FILM){film();shoot()}}
+addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)return;if(e.data==='kuzem:open')return reveal(ring,document.getElementById('v'));
+  if(e.data==='kuzem:live'){live=true;tell();if(!FILM)start();if(FILM){film();shoot()}}
   if(e.data==='kuzem:enter'){var v=document.getElementById('v'),r=ring;if(r.classList.contains('off'))return;r.classList.add('off');setTimeout(function(){reveal(r,v)},live&&!matchMedia('(prefers-reduced-motion:reduce)').matches?4500:0)}
 });
 })();
@@ -223,9 +233,8 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
   </header>
 
   <div class="t first" data-a="0" data-b="1.3" style="left:50%;top:11%;transform:translateX(-50%);text-align:center;width:min(90vw,900px)">
-    <div class="lab">Collection I · Tumar</div>
-    <div class="h">KÜZ <i>TİMÄSEN</i></div>
-    <div class="p" style="margin:14px auto 0">May no evil eye touch you.</div>
+    <div class="lab">A collection with your eye</div>
+    <div class="h">MİNEM <i>KÜZEM</i></div>
   </div>
   <div class="t" data-a="1.7" data-b="3.1" style="left:44px;top:24%">
     <div class="lab">My daughter</div>
@@ -325,6 +334,6 @@ window.KuzemShell={get open(){return !!f},story:function(){close(true);history.p
 addEventListener('popstate',function(e){(e.state&&e.state.shop)?open('',false):close(false)});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="shop.html"]'),b=e.target.closest('[data-h]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();open(b?b.dataset.h:a.hash,true)});
 if(location.hash==='#shop'){document.getElementById('v').src=window.filmSrc;open('',false);S&&S.auto()}})();</script>
-<script src="angles.js"></script><script>document.querySelectorAll('.fin .cd').forEach(function(c){var m=c.querySelector('.ph img');KuzemTurn(c.querySelector('.ph'),KuzemSets[m.alt.normalize('NFC')])})</script>
+<script src="angles.js?v=12"></script><script>document.querySelectorAll('.fin .cd').forEach(function(c){var m=c.querySelector('.ph img');KuzemTurn(c.querySelector('.ph'),KuzemSets[m.alt.normalize('NFC')])})</script>
 </body>
 </html>
