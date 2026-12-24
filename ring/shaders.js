@@ -109,7 +109,7 @@ void main(){ vec3 p=position,n=normal; vO=p; vB=_bake;
 
 export const SILVER_FRAG = /* glsl */`
 uniform float uExpo; ${COMMON}
-uniform sampler2D uTex; uniform float uMicro;
+uniform sampler2D uTex; uniform float uMicro, uSand;
 varying vec3 vP,vN,vO,vNo; varying vec4 vB; out vec4 frag;
 // тёмные пятна старого серебра там же, где на героине: слева внизу, островок справа внизу, крапины справа вверху
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -138,30 +138,35 @@ void main(){
   float sp=uIsDrop>.5?0.:spots(vO,rt);
   float amp=uMicro*mix(.42,1.1,lid)*(1.+.35*sp);
   vec3 no=normalize(No+m*amp-No*dot(No,m)*amp);
-  mat3 M=mat3(transpose(inverse(mat3(1.))));
+  // шлифовка: короткие риски в одну сторону, чуть разного наклона
+  float px0=length(fwidth(vO)); vec2 sq=(w.x>w.y&&w.x>w.z)?vO.zy:(w.y>w.z?vO.xz:vO.xy); float sgr=0.;
+  if(uSand>0.){ vec2 a1=vec2(sq.x*.94+sq.y*.34,sq.y*.94-sq.x*.34),a2=vec2(sq.x*.99+sq.y*.10,sq.y*.99-sq.x*.10);
+    float g1=ns(a1*vec2(1.5,17.)),g2=ns(a2*vec2(2.3,31.)+7.); sgr=(g1*.6+g2*.4-.5)*uSand*smoothstep(.16,.03,px0);
+    vec3 dir=(w.x>w.y&&w.x>w.z)?vec3(0.,.94,-.34):(w.y>w.z?vec3(-.34,0.,.94):vec3(-.34,.94,0.)); no=normalize(no+(dir-No*dot(No,dir))*sgr*.34); }
   vec3 Nn=normalize(uModelRot*no);
   // размытие микрорельефа вдали переводим в шероховатость
   float px=length(fwidth(vO)); float far=smoothstep(.004,.05,px);
-  float rough=clamp(.35+.42*(rt-.5)+.09*wear+.17*pit-.12*ridge+far*.05+.10*sp,.12,.7);
+  float rough=clamp(.35+.42*(rt-.5)+.09*wear+.17*pit-.12*ridge+far*.05+.10*sp+uSand*.15,.12,.82);
   vec3 R=reflect(-V,Nn); if(dot(R,N)<0.02) R=normalize(R+N*(.04-dot(R,N)));
   bool self=uIsDrop>.5; vec3 Rs=reflect(-V,N); Rs=normalize(mix(Rs,R,.25));
   vec3 A=reflectScene(vP,R,Rs,N,rough,self);
   // второй слой: матовая потёртость поверх полировки
   vec3 Rb=normalize(mix(R,Nn,.18)); vec3 B=envL(vP,Rb,.78)*mix(.35,1.,ao);
-  float haze=clamp(.40+.16*wear+.40*(rt-.5)+.25*pit-.2*ridge+.18*sp,.06,.8);
+  float haze=clamp(.40+.16*wear+.40*(rt-.5)+.25*pit-.2*ridge+.18*sp+uSand*.24,.06,.92);
   vec3 L=mix(A,B,haze);
   float nv=sat(dot(Nn,V)); vec3 F=SILVER+(1.-SILVER)*pow(1.-nv,5.);
   // патина в углублениях, светлые рёбра
   float tar=sat(pit*.85+(1.-smoothstep(.25,.85,ao))*.75+.14*wear); vec3 pat=mix(vec3(1.),vec3(.27,.243,.22),tar);
   float so=mix(.06,1.,pow(smoothstep(.08,.86,ao),1.25));
   vec3 c=L*F*pat*so*(1.+.10*ridge)*mix(vec3(.90,.893,.886),vec3(1.03),smg);
+  c*=1.+sgr*.42;
   c*=mix(vec3(1.),vec3(.45,.438,.428)*(.80+.55*smoothstep(.45,.75,rt)),sp);
   frag=vec4(tone(c),1.);
 }`;
 
 export const EYE_FRAG = /* glsl */`
 uniform float uExpo; ${COMMON}
-uniform sampler2D uIris,uIris2; uniform float uMix; uniform vec4 uEye; // EX,EY,T,YA
+uniform sampler2D uIris,uIris2; uniform float uMix,uPup,uDive; uniform vec4 uEye; // EX,EY,T,YA
 vec3 irisT(vec2 u){ vec3 a=texture(uIris,u).rgb; return uMix>0.?mix(a,texture(uIris2,u).rgb,uMix):a; }
 varying vec3 vP,vN,vO,vNo; varying vec4 vB; out vec4 frag;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -181,8 +186,8 @@ void main(){
   // плоскость радужки: z - y*T = YA - глубина, лёгкая воронка к зрачку
   float dz=rd.z-rd.y*T; float D=1.30; float t=0.; vec2 q=s;
   for(int k=0;k<3;k++){ float r=length(q); float dep=D+.22*smoothstep(3.6,1.2,r); t=((uEye.w-dep)-(vO.z-vO.y*T))/dz; q=s+rd.xy*t; }
-  float ri=length(q); vec2 uv=q/3.93/1.04*.5+.5;
-  vec3 ic=irisT(uv); ic*=ic; ic=mix(vec3(dot(ic,vec3(.3,.6,.1))),ic,mix(.80,1.,smoothstep(1.6,2.6,ri))); // ~ sRGB -> линейно
+  float ri=length(q); const float R0=1.18; float rr=ri<uPup?ri*R0/uPup:R0+(ri-uPup)*(3.93-R0)/(3.93-uPup); vec2 uv=q*(rr/max(ri,1e-3))/3.93/1.04*.5+.5; // зрачок дышит
+  vec3 ic=irisT(uv); ic*=ic; ic=mix(vec3(dot(ic,vec3(.3,.6,.1))),ic,mix(.80,1.,smoothstep(1.6,2.6,rr))); // ~ sRGB -> линейно
   // свет в радужке: линза роговицы собирает его напротив источника
   vec3 kl=normalize(toO*(uLC[0]-vP)); float ca=.80+.62*dot(q/3.9,-kl.xy)+.12*(1.-ri/3.9);
   vec3 P2=vP; vec3 il=irr(P2,normalize(uRingRot*vec3(0.,T*-.6,1.)),.25);
@@ -197,7 +202,7 @@ void main(){
   // --- влажный блик: чистое стекло
   vec3 R=reflect(-V,N); float nv=sat(dot(N,V)); float F=.043+.957*pow(1.-nv,5.);
   float wob=.02; vec3 Nw=normalize(N+wob*.12*vec3(ns(s*2.)-.5,ns(s*2.+7.)-.5,0.)); R=reflect(-V,Nw);
-  gS=.74; vec3 sp=reflectScene(vP,R,R,N,mix(.2,.05,win)+.3*smoothstep(3.4,3.9,rs)*smoothstep(5.2,4.3,rs),false); gS=1.;
+  gS=.74; vec3 sp=reflectScene(vP,R,R,N,mix(.2,.05,win)+.3*smoothstep(3.4,3.9,rs)*smoothstep(5.2,4.3,rs),false); gS=1.; sp*=(1.-uDive)*(1.-.86*smoothstep(1.3,2.15,uPup)*smoothstep(uPup+.25,uPup-.35,ri));
   c+=sp*F*smoothstep(.05,.5,ao)*mix(.55,1.35,win);
   frag=vec4(tone(c),1.);
 }`;

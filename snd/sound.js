@@ -3,7 +3,7 @@
 if(window.KuzemSound)return;
 var base=document.currentScript.src.replace(/[^/]*$/,''),LOOP=48,PAD=.5,AC=window.AudioContext||window.webkitAudioContext;
 // курай ведёт всегда (выбор Эли 23.12), остальные только подкрашивают
-var MIX={ring:{iris:{base:.9,kurai:1.15,strings:.4},'iris-amber':{base:.9,kurai:1.05,strings:.45,dombra:.32},'iris-blue':{base:.8,kurai:1.05,strings:.35,glass:.45},own:{base:.9,kurai:1.1,strings:.55,glass:.2}},
+var MIX={ring:{iris:{base:.9,kurai:1.15,strings:.4},'iris-amber':{base:.9,kurai:1.05,strings:.45,dombra:.32},'iris-blue':{base:.8,kurai:1.05,strings:.35,glass:.45},'iris-green':{base:.9,kurai:1.1,strings:.4,dombra:.15},own:{base:.9,kurai:1.1,strings:.55,glass:.2}},
  film:{base:.9,strings:.75,kurai:1.15,glass:.2},shop:{base:.7,strings:.35,kurai:.8,glass:.15},piece:{base:.7,strings:.6,kurai:1,glass:.1},finale:{base:.8,strings:.6,kurai:1.15,glass:.25,dombra:.28}};
 // разгон: сначала дыхание и гул, потом струнные, потом курай
 var WAKE=18,IN={base:0,strings:4,kurai:7,dombra:7,glass:7},wake=0,VOL=.75;
@@ -37,10 +37,10 @@ var S=window.KuzemSound={
   form:function(m,soft){fx(m<0?'f0':m>0?'f2':'f1',soft?.3:.8)},
   spin:function(v){if(!tr.silver)return;var g=on?Math.min(1,Math.max(0,(v-.25)/5)):0;if(Math.abs(g-(tr.silver.v||0))<.015)return;tr.silver.v=g;tr.silver.g.gain.setTargetAtTime(g*.9,c.currentTime,g?.06:.25)},
   fx:fx,sub:function(f){subs.push(f);f(on)},
-  // кнопка: четыре полоски, живые, когда звук включён
-  button:function(d){var b=d.createElement('button');b.type='button';b.className='snd';b.innerHTML='<i></i><i></i><i></i><i></i><span></span>';b.addEventListener('click',function(e){e.stopPropagation();S.toggle()});
-    if(!d.getElementById('snd-css')){var s=d.createElement('style');s.id='snd-css';s.textContent='.snd{display:inline-flex;align-items:center;gap:2px;min-width:44px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0}.snd i{width:1px;height:12px;background:currentColor;transform:scaleY(.18);transition:transform .4s}.snd span{margin-left:8px;white-space:nowrap}.snd.on i{animation:snd 1.5s ease-in-out infinite alternate}.snd.on i:nth-child(2){animation-duration:1.05s;animation-delay:-.4s}.snd.on i:nth-child(3){animation-duration:1.8s;animation-delay:-.9s}.snd.on i:nth-child(4){animation-duration:1.25s;animation-delay:-.2s}@keyframes snd{from{transform:scaleY(.2)}to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.snd.on i{animation:none;transform:scaleY(.7)}}';d.head.appendChild(s)}
-    S.sub(function(v){if(!d.defaultView)throw 0;b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',v?'Turn sound off':'Turn sound on');b.lastChild.textContent=v?'Sound on':'Sound off'});return b}
+  // переключатель: слово и рычажок. Влево тихо, вправо играет
+  button:function(d){var b=d.createElement('button');b.type='button';b.className='snd';b.setAttribute('role','switch');b.innerHTML='<span>'+({ru:'Звук',tt:'Тавыш'}[(d.defaultView||window).KUZEM_LANG]||'Sound')+'</span><i></i>';b.addEventListener('click',function(e){e.stopPropagation();S.toggle()});
+    if(!d.getElementById('snd-css')){var s=d.createElement('style');s.id='snd-css';s.textContent='.snd{display:inline-flex;align-items:center;gap:9px;min-width:44px;min-height:44px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;white-space:nowrap}.snd i{position:relative;width:30px;height:16px;border:1px solid currentColor;border-radius:9px;transition:background .3s;flex:none}.snd i::after{content:"";position:absolute;left:3px;top:3px;width:8px;height:8px;border-radius:50%;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.1,1)}.snd.on i{background:currentColor}.snd.on i::after{transform:translateX(14px);background:var(--sndk,#4e523a)}@media(prefers-reduced-motion:reduce){.snd i,.snd i::after{transition:none}}';d.head.appendChild(s)}
+    S.sub(function(v){if(!d.defaultView)throw 0;b.classList.toggle('on',v);b.setAttribute('aria-checked',v)});return b}
 };
 document.addEventListener('visibilitychange',function(){if(!c||!on)return;document.hidden?c.suspend():c.resume()});
 })();

@@ -1,18 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>Күзем. Ring</title><meta name="theme-color" content="#4e523a">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>Küzem. Ring</title><meta name="theme-color" content="#4e523a">
 <link rel="preload" as="image" href="assets/poster-w.webp" media="(min-aspect-ratio:867/1000)" fetchpriority="high"><link rel="preload" as="image" href="assets/poster-h.webp" media="(max-aspect-ratio:867/1000)" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="assets/kuzem-thin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../i/font/kuzem-tumar.woff2" crossorigin>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <link rel="modulepreload" href="app.js"><link rel="modulepreload" href="mesh.js"><link rel="modulepreload" href="shaders.js"><link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><script>window.KZ={};['lite','sdf'].forEach(function(k){(KZ['assets/'+k+'.kz']=fetch('assets/'+k+'.kz').then(function(r){if(!r.ok)throw r.status;return r.blob()})).catch(function(){})})</script>
 <style>
-@font-face{font-family:Kuzem;src:url(assets/kuzem-thin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Kuzem;src:url(../i/font/kuzem-tumar.woff2) format("woff2");font-display:swap}
 :root{--l:#f1eadb;--o:#4e523a;--b:#5b1626;--sb:env(safe-area-inset-bottom,0px);--e:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;margin:0}html,body{height:100%;background:var(--o);color:var(--l);overflow:hidden;font-family:Kuzem,Georgia,serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
-#p,#c{position:fixed;inset:0;width:100%;height:100%;display:block}#p img{width:100%;height:100%;object-fit:cover;display:block}
-#c{touch-action:none;cursor:grab;opacity:0;transition:opacity .7s ease;outline-offset:-4px}#c.g{cursor:grabbing}.on #c{opacity:1}
+#p,#c{position:fixed;inset:0;width:100%;height:100%;display:block}#p{object-fit:cover;background:var(--o)}
+#c{touch-action:none;cursor:grab;opacity:0;transition:opacity .45s ease;outline-offset:-4px}#c.g{cursor:grabbing}.on #c{opacity:1}
 .logo{position:fixed;top:max(22px,env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:30px;font-weight:400;letter-spacing:.04em;line-height:1.3;pointer-events:none}
 button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:1.5px solid var(--l);outline-offset:3px}
-.go{position:fixed;z-index:3;top:max(18px,env(safe-area-inset-top));right:28px;min-height:48px;padding:0 26px;display:flex;align-items:center;justify-content:center;border-radius:24px;background:var(--l);color:var(--b);text-decoration:none;font-size:18px;transition:background .3s}.go:hover{background:#fffaf0}
+.go{position:fixed;z-index:3;top:max(20px,env(safe-area-inset-top));right:28px;min-height:44px;margin-top:-12px;display:flex;align-items:center;text-decoration:none;font-size:17px;letter-spacing:.02em}.go span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--e);padding-bottom:2px}.go:hover span{background-size:100% 1px}
+#in{position:fixed;left:0;top:0;z-index:2;width:max(48px,calc(var(--r,30px)*2));height:max(48px,calc(var(--r,30px)*2));border-radius:50%;display:grid;place-items:center;text-decoration:none;color:var(--l);font-size:clamp(14px,calc(var(--r,30px)*.54),46px);line-height:1;letter-spacing:.015em;opacity:0;pointer-events:none;transition:opacity .25s}#in.yes{opacity:1;pointer-events:auto;transition:opacity 1s .1s}#in span{display:block;transform:scale(.72);filter:blur(5px);transition:transform 1.2s var(--e),filter 1s}#in.yes span{transform:none;filter:none}#in.yes:hover span{letter-spacing:.06em;transition:letter-spacing .6s var(--e)}
 #ui{position:fixed;z-index:2;left:0;right:0;bottom:calc(24px + var(--sb));display:flex;justify-content:center;align-items:center;gap:34px;pointer-events:none}
 #ui::before{content:"";position:fixed;left:0;right:0;bottom:0;height:190px;pointer-events:none;background:linear-gradient(to top,rgba(62,66,45,.94),rgba(62,66,45,.62) 48%,rgba(62,66,45,0));z-index:-1;opacity:.75}#ui>div{display:flex;align-items:center;gap:4px;pointer-events:auto}
 #ui button{width:52px;height:52px;display:grid;place-items:center;position:relative;border-radius:50%}
@@ -24,19 +25,36 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}butt
 #own .i{border:1px dashed var(--l);box-shadow:none;display:grid;place-items:center;background-image:var(--ph)}#own .i::before,#own .i::after{content:"";position:absolute;width:11px;height:1px;background:currentColor}#own .i::after{transform:rotate(90deg)}#own.has .i{border:0}#own.has .i::before,#own.has .i::after{display:none}
 #hint{position:fixed;z-index:3;left:0;right:0;bottom:calc(92px + var(--sb));text-align:center;font-size:16px;opacity:0;pointer-events:none;transition:opacity .7s}.on #hint{opacity:.8;transition-delay:.5s}.on #hint.off,.ph #hint{opacity:0;transition-delay:0s}
 #ui{transition:opacity .4s}.ph #ui{opacity:0;visibility:hidden}.old #ui{display:none}
-@media(max-width:719px){.go{top:auto;bottom:calc(16px + var(--sb));left:20px;right:20px;transition:opacity .3s}.ph .go{opacity:0;visibility:hidden}#ui{bottom:calc(76px + var(--sb));gap:12px}#ui::before{height:240px;opacity:1}#ui>div{gap:0}#ui button{width:48px;height:48px}[data-form] svg{width:38px;height:25px}#ui #own{padding:0 8px}#ui #own span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ui #own::before{left:3px;top:3px}#hint{bottom:calc(134px + var(--sb))}}
+@media(max-width:719px){.go{right:20px}.ph .go{opacity:0;visibility:hidden}#ui{bottom:calc(20px + var(--sb));gap:8px}#ui::before{height:240px;opacity:1}#ui>div{gap:0}#ui button{width:44px;height:48px}.i{width:28px;height:28px}#ui button::before{inset:6px 4px}[data-form] svg{width:35px;height:23px}#ui #own{padding:0 8px}#ui #own span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ui #own::before{left:3px;top:3px}#hint{bottom:calc(84px + var(--sb))}}
 /* на невысоких экранах подсказка уходит под логотип, чтобы не встречаться с каплей */
 @media(max-height:860px) and (min-width:720px),(max-height:680px){#hint{bottom:auto;top:66px}}
 @media(max-width:359px){#ui{gap:4px}#ui button{width:44px}#ui #own{padding:0 6px}}
-@media(max-height:480px){.logo{font-size:22px;top:10px}#ui{bottom:10px}#hint{display:none}.go{top:10px;bottom:auto;left:auto;right:16px}}
+@media(max-height:480px){.logo{font-size:22px;top:10px}#ui{bottom:10px}#hint{display:none}.go{top:10px;right:16px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 .shot #c{opacity:1;transition:none}.shot #p,.shot .logo,.shot #ui,.shot #hint,.shot .go{display:none}
-@media(min-width:720px){#hint{top:calc(max(22px,env(safe-area-inset-top)) + 46px)!important;bottom:auto!important}}.piece .logo,.piece .go,.piece #ui,.piece #snd,.piece #hint{display:none!important}#snd{position:fixed;z-index:3;top:max(20px,env(safe-area-inset-top));left:28px;font:400 17px Kuzem,Georgia,serif;opacity:.85;transition:opacity .35s}.dive #snd{opacity:0}@media(max-width:719px){#snd{left:20px}#snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}#ui,.logo,#hint,.go{transition:opacity .35s}.dive #ui,.dive .logo,.dive #hint,.dive .go{opacity:0!important;pointer-events:none}
+@media(min-width:720px){#hint{top:calc(max(22px,env(safe-area-inset-top)) + 46px)!important;bottom:auto!important}}.piece .logo,.piece #in,.piece .go,.piece #ui,.piece #snd,.piece #hint{display:none!important}#snd{position:fixed;z-index:3;top:max(20px,env(safe-area-inset-top));left:28px;font:400 17px Kuzem,Georgia,serif;opacity:.85;transition:opacity .35s}.dive #snd{opacity:0}@media(max-width:719px){#snd{left:20px}#snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}#ui,.logo,#hint,.go{transition:opacity .35s}.dive #in{opacity:0!important;transition:opacity .14s!important}.dive #ui,.dive .logo,.dive #hint,.dive .go{opacity:0!important;pointer-events:none}
+
+@font-face{font-family:KL;src:url(../i/font/kuzem-tumar.woff2) format("woff2");font-display:swap}
+.logo,.logo span{font-family:KL,serif}.logo{letter-spacing:.015em;font-size:32px}#hint,#own,.go,#in{font-family:KL,serif}#snd{font-family:KL,serif!important;min-height:44px;top:max(12px,env(safe-area-inset-top))!important}.go{top:max(12px,env(safe-area-inset-top));margin:0}@media(max-width:380px){#ui button{width:40px}#ui>div{gap:0}#ui{gap:6px}}
+/* вход живёт в зрачке: слово и волосяной круг, который дорисовывается, когда зрачок раскрылся */
+.go{opacity:0;pointer-events:none}.old .go,.go:focus-visible{opacity:1;pointer-events:auto}
+#in{font-size:clamp(12px,calc(var(--r,30px)*.32),30px)}#in span{text-transform:uppercase;letter-spacing:clamp(.06em,calc(var(--r,30px)*.004),.2em);margin-right:-.1em;grid-area:1/1}#in.yes:hover span{letter-spacing:clamp(.1em,calc(var(--r,30px)*.0052),.26em)}
+#in svg{grid-area:1/1;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}#in circle{fill:none;stroke:currentColor;stroke-width:1px;vector-effect:non-scaling-stroke;opacity:.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s,opacity .5s,transform .7s var(--e);transform-origin:50px 50px}#in.yes circle{stroke-dashoffset:0;transition:stroke-dashoffset 1.7s .35s var(--e),opacity .5s,transform .7s var(--e)}#in.yes:hover circle{opacity:1;transform:scale(1.06)}
+#snd{left:auto!important;right:28px}@media(max-width:719px){#snd{right:20px}#snd span{position:static!important;width:auto!important;height:auto!important;clip-path:none!important}.logo{text-align:left;left:20px}}
+@media(max-width:719px) and (min-height:481px){#hint{top:auto!important}}
+@media(max-width:719px) and (max-height:680px){#hint{display:none}}@media(max-width:340px){#ui button{width:36px!important}#ui{gap:4px!important}#ui #own{padding:0 4px!important}}
+/* режим съёмки: без подсказки, курсора и плавностей браузера, всё ведёт время */
+.film,.film *{cursor:none!important;transition:none!important;animation:none!important}.film #hint{display:none!important}.film .logo,.film #ui,.film #snd{opacity:var(--bye,1)!important}.film #in span{transform:none;filter:none}.film #in{pointer-events:none}
 </style></head><body>
-<picture id="p"><source srcset="assets/poster-h.webp" media="(max-aspect-ratio:867/1000)"><img src="assets/poster-w.webp" alt="Күзем silver ring with a glass eye and a teardrop stone" decoding="async"></picture>
-<canvas id="c" tabindex="0" aria-label="Күзем ring in 3D. Turn it with the mouse, a finger or arrow keys"></canvas>
-<h1 class="logo" aria-label="Күзем">К&#xE002;ЗЕМ</h1>
-<a class="go" id="go" href="../index.html"><span>Enter the site</span></a>
+<video id="p" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+<script>(function(){var v=document.getElementById('p'),a=innerWidth/innerHeight,h=a<.867,q=location.search;if(/[?&](film|shot)/.test(q)){v.remove();return}
+v.poster='assets/poster-'+(h?'h':'w')+'.webp';if(/[?&](yaw|still)/.test(q)||a>2.4||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+// на узком экране камера чуть ближе или дальше, выравниваем размер кольца под живое 3D
+if(h){var d=function(x){return Math.max(14.6/(.230868*x)+9,82)},A=.43,k=a>A?d(A)*A/(d(a)*a):1;v.style.transform='scale('+k.toFixed(4)+')'}
+v.src='assets/intro-'+(h?'h':'w')+'.mp4';v.play().catch(function(){})})()</script>
+<canvas id="c" tabindex="0" aria-label="Küzem ring in 3D. Turn it with the mouse, a finger or arrow keys"></canvas>
+<h1 class="logo" aria-label="Küzem">KÜZEM</h1>
+<a class="go" id="go" href="../index.html"><span>Enter</span></a><a id="in" href="../index.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" pathLength="1"/></svg><span>Enter</span></a>
 <p id="hint">Turn the ring</p>
 <div id="ui"><div role="group" aria-label="Eye shape">
 <button data-form="-1" aria-pressed="false" aria-label="Narrow shape" title="Narrow"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M2 14.5C10 8.6 15.500 7.200 21 7.200S32.500 9.500 40 15.500C32 19.800 27 20.600 21 20.600S9.500 18.500 2 14.500Z"/><circle cx="21" cy="13.900" r="5"/></svg></button>
@@ -44,12 +62,15 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}butt
 <button data-form="1" aria-pressed="false" aria-label="Wide shape" title="Wide"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M4 14.500C10 4 15.500 1.800 21 1.800S31.500 5.500 38 15.500C31 24 27 25.800 21 25.800S9.500 22.500 4 14.500Z"/><circle cx="21" cy="13.800" r="6.200"/></svg></button></div>
 <div role="group" aria-label="Iris colour">
 <button data-color="iris" aria-pressed="true" aria-label="Grey iris with amber" title="Grey with amber"><span class="i" style="background-image:url(assets/iris-m.webp)"></span></button>
-<button data-color="iris-amber" aria-pressed="false" aria-label="Amber iris" title="Amber"><span class="i" style="background-image:url(assets/iris-amber-m.webp)"></span></button>
+<button data-color="iris-amber" aria-pressed="false" aria-label="Brown iris" title="Brown"><span class="i" style="background-image:url(assets/iris-amber-m.webp)"></span></button>
+<button data-color="iris-green" aria-pressed="false" aria-label="Hazel green iris" title="Hazel green"><span class="i" style="background-image:url(assets/iris-green-m.webp)"></span></button>
 <button data-color="iris-blue" aria-pressed="false" aria-label="Grey blue iris" title="Grey blue"><span class="i" style="background-image:url(assets/iris-blue-m.webp)"></span></button>
 <button id="own" aria-pressed="false" title="Your own iris photo" aria-label="Your own iris photo"><span class="i"></span><span>Your eye</span></button></div></div>
 <script>(function(){var d=document.documentElement,go=document.getElementById('go');if(/[?&]shot/.test(location.search))d.classList.add('shot');
 // внутри сайта ссылка просит страницу убрать заставку, отдельно открывает href
 if(parent!==window)go.addEventListener('click',function(e){e.preventDefault();parent.postMessage('kuzem:enter','*')});
-addEventListener('message',function(e){if(e.source===parent&&e.data==='kuzem:site-ready')go.firstElementChild.textContent='Ready, enter'});
+addEventListener('message',function(e){if(e.source===parent&&e.data==='kuzem:site-ready')d.classList.add('ready')});
 function old(){if(!d.classList.contains('on'))d.classList.add('old')}addEventListener('unhandledrejection',old);addEventListener('error',old);if(!window.DecompressionStream||!HTMLScriptElement.supports||!HTMLScriptElement.supports('importmap'))old()})()</script>
-<script type="module" src="app.js"></script><script src="../snd/sound.js"></script><script src="auto.js"></script></body></html>
+<script>(function(){var q=new URLSearchParams(location.search),l=q.get('lang')||'ru',T={ru:['Войти','Поверни кольцо','Свой глаз'],tt:['Кер','Йөзекне борып кара','Үз күзең']}[l],$=function(s){return document.querySelector(s)};
+var NM={cup:'К\uE012ЗЕМ',tat:'КҮЗЕМ',v:'К\uE013ЗЕМ',eye:'К\uE014ЗЕМ'}[q.get('name')||'v'];if(NM)$('.logo').textContent=NM;if(T){document.documentElement.lang=l;$('#go span').textContent=$('#in span').textContent=T[0];$('#hint').textContent=T[1];$('#own span:last-child').textContent=T[2]}window.KUZEM_LANG=l;
+$('#in').addEventListener('click',function(e){e.preventDefault();$('#go').click()})})()</script><script type="module" src="app.js"></script><script src="../snd/sound.js"></script><script src="auto.js"></script></body></html>

@@ -3,7 +3,7 @@
 <head><link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KÜZEM · Collection I · Tumar</title>
+<title>KÜZEM · видео в макете</title>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;800;900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Oranienbaum&family=Pinyon+Script&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--fg:#efe8dc;--line:rgba(239,232,220,.24)}
@@ -93,11 +93,11 @@ nav a,nav a:visited{color:inherit;text-decoration:none}
 .fin .fh{grid-template-columns:1fr;gap:14px;padding:0 18px}.fin .h{font-size:44px!important}.fin .fr{align-items:flex-start}.fin .fr p{text-align:left;font-size:14px}
 .fin .fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fin .ed{aspect-ratio:4/5}.fin .ed .cap{left:18px;bottom:18px}
 .fin .fg::-webkit-scrollbar{display:none}
-.fin .ds{display:none}
+
 .fin .inf{padding:12px 14px 14px;min-height:0}.fin .nm{font-size:20px}}
 
 /* v5: тоньше и мельче, выход из зрачка через блики */
-@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-serif-tatar.woff2?v=2) format('woff2');font-display:block}
+@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-tumar.woff2) format('woff2');font-display:block}
 body.instr{--hs:clamp(40px,min(5.8vw,10.5vh),96px)}
 body.instr .h{font-family:'Kuzem Serif Light','Instrument Serif',serif!important;font-size:clamp(36px,3.9vw,66px)!important;line-height:.96!important;letter-spacing:.012em!important;font-synthesis:none}
 body.instr .rax .h,body.instr .fin .h{font-size:var(--hs)!important;line-height:.95!important;white-space:nowrap}
@@ -132,41 +132,57 @@ video{will-change:transform}
 .fin .ph{width:100%}.fin .cd,.fin .ed{transition-duration:.9s}
 @media (min-width:761px) and (max-width:1100px){.fin .ph{min-height:0}}
 @media (max-width:760px){header{padding:20px 18px!important}header nav a:first-child{padding-left:0}.t:not(.first):not(.fin):not(.rax){bottom:62px!important}}
-@font-face{font-family:'Kuzem Thin';src:url(i/font/kuzem-serif-tatar-thin.woff2) format('woff2')}
+@font-face{font-family:'Kuzem Thin';src:url(i/font/kuzem-tumar.woff2) format('woff2')}
 .logo{font-family:'Kuzem Thin','Kuzem Serif Light',serif!important;font-style:normal!important;font-size:27px!important;line-height:1.3!important;letter-spacing:.03em!important}
 </style>
 <style>
 #ring{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#4e523a;transition:opacity .75s ease .7s,transform 1.45s cubic-bezier(.6,0,.8,.4)}
-#ring.off{opacity:0;transform:scale(1.7);pointer-events:none}
+#ring.off{pointer-events:none;transition:none;will-change:opacity}
 #shop{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9998;background:#070707;opacity:0;transition:opacity .75s ease}#shop.on{opacity:1}
-@media (prefers-reduced-motion:reduce){#ring{transition:opacity .3s}#ring.off{transform:none}}
-#sndbox .snd{min-height:0;margin:-14px 0;height:44px}@media(max-width:760px){header .right{gap:0!important;justify-self:stretch!important;justify-content:flex-end;min-width:0}header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}#sndbox{margin-right:0}#sndbox .snd{justify-content:center}#sndbox span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (prefers-reduced-motion:reduce){#ring{transition:opacity .3s}#ring.off{transition:opacity .4s;opacity:0}}
+#sndbox .snd{min-height:0;margin:-14px 0;height:44px}@media(max-width:760px){header .right{gap:0!important;justify-self:stretch!important;justify-content:flex-end;min-width:0}header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}#sndbox{margin-right:0}#sndbox .snd{justify-content:center}}
 </style>
-</head>
+<style>/* телефон: слово «Sound» остаётся, у сумки только значок и число */@media(max-width:760px){.bw{display:none}header .right{gap:10px!important}header .right .snd{gap:6px;min-width:0}header .right .snd span{position:static!important;width:auto!important;height:auto!important;clip-path:none!important}header .right .ic{gap:4px;white-space:nowrap}#sndbox{margin:0}}@media(max-width:350px){header .right .snd span{display:none}}</style>
+<style>@media(max-width:760px){.t.first .p{font-size:17px!important;letter-spacing:.05em!important;opacity:1!important}.fin .ds{font-size:12px!important;opacity:.72!important}}html.film,html.film *{cursor:none!important}</style><style>header .logo,header .logo span{letter-spacing:.015em!important}.h,.nm,.t .h{letter-spacing:-.008em!important}</style><style>@media(min-width:761px){.t.first .p{max-width:none!important;white-space:nowrap}}</style><style>@media(max-width:760px){.fr p{white-space:normal!important;min-width:0;text-wrap:balance}.fr .shopbtn{flex:none}}</style></head>
 <body class="instr">
-<script src="snd/sound.js"></script>
+<script src="ru.js"></script><script src="snd/sound.js"></script>
 <script>
 /* Кольцо на время загрузки. Фильм качается следом и ждёт входа. Из каталога сразу открывается фильм */
 (function(){
-var st,from=/shop[^/]*\.html/.test(document.referrer)||location.hash==='#shop',ring=null,live=false,ready=false;
+var FILM=/[?&]film/.test(location.search),st,from=!FILM&&(/shop[^/]*\.html/.test(document.referrer)||location.hash==='#shop'),ring=null,live=false,ready=false;
 function film(){var v=document.getElementById('v');if(!v.src){v.preload='auto';v.src=window.filmSrc;v.load()}return v}
 function tell(){if(live&&ready&&ring)ring.contentWindow.postMessage('kuzem:site-ready','*')}
-if(!from){ring=document.createElement('iframe');ring.id='ring';ring.title='Күзем ring';ring.src='ring/index.html';document.body.appendChild(ring)}
+if(!from){ring=document.createElement('iframe');ring.id='ring';ring.title='Küzem ring';ring.src='ring/index.html'+(location.search?location.search+(FILM&&!/[?&]lang=/.test(location.search)?'':''):'');document.body.appendChild(ring)}
 addEventListener('DOMContentLoaded',function(){
   st=document.querySelector('.stage');var v=document.getElementById('v');
   if(!ring){var v0=film();if(location.hash!=='#shop')v0.play().catch(function(){});return}
   st.inert=true;v.addEventListener('canplay',function(){ready=true;tell()},{once:true});setTimeout(film,5000);
 });
-addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)return;
-  if(e.data==='kuzem:live'){live=true;film();tell()}
-  if(e.data==='kuzem:enter'){var v=film(),r=ring;st.inert=false;r.classList.add('off');
-    setTimeout(function(){v.play().catch(function(){})},700);setTimeout(function(){r.remove();ring=null},1600)}
+var P=null;
+// влёт: в зрачке проступает фильм, радужка расходится за края экрана
+// камера уже внутри зрачка, темнота посветлела до оливкового: кольцо растворяется, под ним идёт фильм
+function reveal(r,v){if(r.done)return;r.done=1;setTimeout(function(){v.play().catch(function(){})},350);r.style.transition='opacity .6s cubic-bezier(.45,0,.35,1)';r.style.opacity=0;setTimeout(function(){r.remove();ring=null;st.inert=false},650)}
+// режим съёмки ?film: 3 с кольцо, влёт в зрачок, фильм. С ?film&step кадры выдаёт KuzemFilm.at(t, качество)
+function shoot(){var v=document.getElementById('v'),r=ring,w=r.contentWindow,d=document,pt=0,on=false;v.muted=true;v.pause();d.documentElement.classList.add('film');r.classList.add('off');
+  var s=function(a,b,t){t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)},V0=4.47;
+  function at(t,fine){if(t<4.8){r.style.display='';w.KUZEM.film(t,fine);r.style.transition='none';r.style.opacity=1-s(4.12,4.72,t)}else r.style.display='none'}
+  function ready(){return w.KUZEM&&w.KUZEM.film&&w.KUZEM.rich&&v.readyState>3&&d.fonts.status==='loaded'&&w.document.fonts.status==='loaded'}
+  [d,w.document].forEach(function(q){[].forEach.call(q.querySelectorAll('.snd'),function(b){b.classList.add('on')})});at0();
+  function at0(){if(!w.KUZEM||!w.KUZEM.film)return setTimeout(at0,30);at(0);(function wait(){if(!ready())return setTimeout(wait,60);
+    window.KuzemFilm={ready:true,video:V0,at:function(t,fine){at(t,fine);var c=Math.max(0,t-V0),h=Math.max(0,t-pt);pt=t;return new Promise(function(y){var go=function(){requestAnimationFrame(function(){d.getAnimations().forEach(function(a){a.pause();a.currentTime=(+a.currentTime||0)+h*1000});requestAnimationFrame(y)})};
+      window.__c=c;render(c);c=Math.min(Math.floor(c*24+1e-6)/24,8)+.001;if(Math.abs(v.currentTime-c)<.0005)return go();v.addEventListener('seeked',go,{once:true});v.currentTime=c})}};
+    if(/[?&]step/.test(location.search))return;
+    var t0=0;setTimeout(function(){requestAnimationFrame(function run(n){t0=t0||n;var t=(n-t0)/1000;at(t);if(!on&&t>=V0){on=true;v.play().catch(function(){})}if(t<4.8)requestAnimationFrame(run);else{r.remove();ring=null;st.inert=false}})},400)})()}}
+addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)return;if(e.data==='kuzem:open')return reveal(ring,film());
+  if(e.data==='kuzem:live'){live=true;tell();if(FILM){film();shoot()}else setTimeout(film,900)/* фильм грузим, когда кольцо уже повернулось */}
+  if(e.data==='kuzem:enter'){var v=film(),r=ring;if(r.classList.contains('off'))return;r.classList.add('off');setTimeout(function(){reveal(r,v)},live&&!matchMedia('(prefers-reduced-motion:reduce)').matches?4500:0)}
 });
 })();
 </script>
 <div class="stage">
+
   <video id="v" poster="i/film-poster-4k.jpg" muted playsinline preload="auto"></video>
-  <script>/* 4K Topaz на больших экранах, лёгкая 1080p на телефонах и медленной сети */(function(){var v=document.getElementById('v'),c=navigator.connection||{},big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800&&innerWidth>760&&!c.saveData&&!/2g/.test(c.effectiveType||'');window.filmSrc=big?'i/film-4k.mp4?v=6':'i/film-web.mp4?v=6';})();</script>
+  <script>/* 4K Topaz на больших экранах, лёгкая 1080p на телефонах и медленной сети */(function(){var v=document.getElementById('v'),c=navigator.connection||{},big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800&&innerWidth>760&&!c.saveData&&!/2g/.test(c.effectiveType||'');window.filmSrc=big?'i/film-4k.mp4?v=7':'i/film-web.mp4?v=7';})();</script>
   <div class="sh"></div>
   <img class="pup" id="pup" src="i/pupil.jpg?v=6" alt="">
   <div class="black" id="blk"></div>
@@ -175,21 +191,21 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
   <div class="noise" id="nz"></div>
   <header>
     <nav><a href="shop.html">Collection</a><a href="shop.html#rings">Rings</a><a href="shop.html#earrings">Earrings</a><a class="on" href="index.html">Story</a></nav>
-    <span class="logo"><span aria-label="Күзем">К&#xE002;ЗЕМ</span></span>
-    <span class="right"><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>Search</span><span id="sndbox"></span><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 5h11l-1 9.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 015 0v1"/></svg>Bag (0)</span></span>
+    <span class="logo"><span aria-label="Küzem">KÜZEM</span></span>
+    <span class="right"><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>Search</span><span id="sndbox"></span><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 5h11l-1 9.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 015 0v1"/></svg><span class="bw">Bag </span><span>(0)</span></span></span>
   </header>
 
-  <div class="t first" data-a="0" data-b="1.5" style="left:50%;top:11%;transform:translateX(-50%);text-align:center;width:min(90vw,900px)">
+  <div class="t first" data-a="0" data-b="1.3" style="left:50%;top:11%;transform:translateX(-50%);text-align:center;width:min(90vw,900px)">
     <div class="lab">Collection I · Tumar</div>
-    <div class="h">Күз <i>тимәсен</i></div>
+    <div class="h">KÜZ <i>TİMÄSEN</i></div>
     <div class="p" style="margin:14px auto 0">May no evil eye touch you.</div>
   </div>
   <div class="t" data-a="1.7" data-b="3.1" style="left:44px;top:24%">
     <div class="lab">My daughter</div>
-    <div class="h" lang="tt">Кызым</div>
+    <div class="h" lang="tt">Qızım</div>
   </div>
   <div class="t" data-a="99" data-b="99" style="left:32px;top:28%">
-    <div class="lab">күзем</div>
+    <div class="lab">küzem</div>
     <div class="h">küzem<br><i>my eye</i></div>
     <div class="p">The dearest one is called “my eye”.</div>
   </div>
@@ -198,21 +214,21 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
     <div class="h"><i>the gaze</i><br>that keeps</div>
   </div>
   <div class="t rax" data-a="7.95" data-b="8.95" style="left:0;right:0;top:0;bottom:0">
-    <div class="h">Рәхмәт, әни.</div>
+    <div class="h">RÄXMÄT, ÄNİ.</div>
   </div>
   <div class="t fin" data-a="8.95" data-b="99">
     <div class="fh">
-      <div><div class="lab">Collection I · Tumar</div><div class="h" id="fh">Күз тимәсен</div></div>
+      <div><div class="lab">Collection I · Tumar</div><div class="h" id="fh">KÜZ TİMÄSEN</div></div>
       <div class="fr"><p>Ten pieces, one gaze</p><a href="shop.html" class="shopbtn">Shop <span class="ar">→</span></a></div>
     </div>
     <div class="fg">
-      <a href="shop.html#rings" class="cd" style="--d:0.10s"><span class="ph"><img src="i/shop/ring-on.jpg" alt="Küzem"><img class="b" src="i/shop/ring-b.jpg" alt=""><span class="tg">Ring</span></span><span class="inf"><span class="nm">Күзем</span><span class="ds">Eye ring, silver teardrop</span></span></a>
-      <a href="shop.html#earrings" class="cd" style="--d:0.20s"><span class="ph"><img src="i/shop/long-b.jpg" alt="Çulpı"><img class="b" src="i/shop/long-on.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Чулпы</span><span class="ds">Long chains, sky blue eyes</span></span></a>
-      <a href="shop.html#headpieces" class="cd" style="--d:0.30s"><span class="ph"><img src="i/shop/head-34.jpg" alt="Tumar"><img class="b" src="i/shop/head-on.jpg" alt=""><span class="tg">Headpiece</span></span><span class="inf"><span class="nm">Тумар</span><span class="ds">Chain headpiece</span></span></a>
-      <a href="shop.html#bracelets" class="cd" style="--d:0.40s"><span class="ph"><img src="i/shop/cuff-a.jpg" alt="Qalqan"><img class="b" src="i/shop/cuff-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Калкан</span><span class="ds">Wide engraved cuff</span></span></a>
+      <a href="shop.html#rings" class="cd" style="--d:0.10s"><span class="ph"><img src="i/shop/ring-on.jpg" alt="Küzem"><img class="b" src="i/shop/ring-b.jpg" alt=""><span class="tg">Ring</span></span><span class="inf"><span class="nm">Küzem</span><span class="ds">Eye ring, silver teardrop</span></span></a>
+      <a href="shop.html#earrings" class="cd" style="--d:0.20s"><span class="ph"><img src="i/shop/long-b.jpg" alt="Çulpı"><img class="b" src="i/shop/long-on.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Çulpı</span><span class="ds">Long chains, sky blue eyes</span></span></a>
+      <a href="shop.html#headpieces" class="cd" style="--d:0.30s"><span class="ph"><img src="i/shop/head-34.jpg" alt="Tumar"><img class="b" src="i/shop/head-on.jpg" alt=""><span class="tg">Headpiece</span></span><span class="inf"><span class="nm">Tumar</span><span class="ds">Chain headpiece</span></span></a>
+      <a href="shop.html#bracelets" class="cd" style="--d:0.40s"><span class="ph"><img src="i/shop/cuff-a.jpg" alt="Qalqan"><img class="b" src="i/shop/cuff-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Qalqan</span><span class="ds">Wide engraved cuff</span></span></a>
       <a href="shop.html" class="ed" style="--d:0.5s"><img src="i/shop/ed-head.jpg" alt=""><span class="cap"><span class="lab">Collection I · Tumar</span><span class="et">May no evil eye touch you</span></span></a>
-      <a href="shop.html#earrings" class="cd" style="--d:0.6s"><span class="ph"><img src="i/shop/ear-l-on.jpg" alt="Karaş"><img class="b" src="i/shop/ear-l-b.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Караш</span><span class="ds">Eye earrings, teardrop</span></span></a>
-      <a href="shop.html#bracelets" class="cd" style="--d:0.7s"><span class="ph"><img src="i/shop/chain-a.jpg" alt="Yul"><img class="b" src="i/shop/chain-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Юл</span><span class="ds">Fine chain, eye charm</span></span></a>
+      <a href="shop.html#earrings" class="cd" style="--d:0.6s"><span class="ph"><img src="i/shop/ear-l-on.jpg" alt="Qaraş"><img class="b" src="i/shop/ear-l-b.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="nm">Qaraş</span><span class="ds">Eye earrings, teardrop</span></span></a>
+      <a href="shop.html#bracelets" class="cd" style="--d:0.7s"><span class="ph"><img src="i/shop/chain-a.jpg" alt="Yul"><img class="b" src="i/shop/chain-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="nm">Yul</span><span class="ds">Fine chain, eye charm</span></span></a>
     </div>
   </div>
 
@@ -231,8 +247,10 @@ const ss=(a,b,t)=>{const k=Math.max(0,Math.min(1,(t-a)/(b-a)));return k*k*(3-2*k
 function centre(){const tr=fh.style.transform;fh.style.transform='none';const r=fh.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(fh);const w=rg.getBoundingClientRect();fh.style.transform=tr;
   fin.style.setProperty('--dx',(innerWidth/2-(w.left+w.width/2))+'px');fin.style.setProperty('--dy',(innerHeight/2-(r.top+r.height/2))+'px');}
 let GW=0,GH=0,G=[];
-function size(){const d=Math.min(2,devicePixelRatio||1);GW=innerWidth;GH=innerHeight;gl.width=GW*d;gl.height=GH*d;gx.setTransform(d,0,0,d,0,0);
-  const n=GW<760?46:95;G=Array.from({length:n},()=>({a:Math.random()*6.283,r:.1+Math.random()*.72,s:Math.random()<.12?1.7:.5+Math.random()*.7,p:Math.random()*6.283,w:.5+Math.random()*1.3,v:.004+Math.random()*.01,l:Math.random()<.14,c:Math.random()<.3?'232,196,150':'206,222,222'}));if(!fin.classList.contains('set'))centre();}
+// в режиме съёмки искры каждый раз одинаковые
+let sd=7;const rnd=/[?&]film/.test(location.search)?()=>(sd=(sd*16807)%2147483647)/2147483647:Math.random;
+function size(){const d=Math.min(2,devicePixelRatio||1);GW=innerWidth;sd=7;GH=innerHeight;gl.width=GW*d;gl.height=GH*d;gx.setTransform(d,0,0,d,0,0);
+  const n=GW<760?46:95;G=Array.from({length:n},()=>({a:rnd()*6.283,r:.1+rnd()*.72,s:rnd()<.12?1.7:.5+rnd()*.7,p:rnd()*6.283,w:.5+rnd()*1.3,v:.004+rnd()*.01,l:rnd()<.14,c:rnd()<.3?'232,196,150':'206,222,222'}));if(!fin.classList.contains('set'))centre();}
 addEventListener('resize',size);size();(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{if(!fin.classList.contains('set'))centre()});
 // искры продолжают блики последнего кадра и медленно разлетаются от зрачка
 function glints(t){gx.clearRect(0,0,GW,GH);const R=Math.hypot(GW,GH)*.62,cx=GW*.5,cy=GH*.52;
@@ -243,6 +261,7 @@ function glints(t){gx.clearRect(0,0,GW,GH);const R=Math.hypot(GW,GH)*.62,cx=GW*.
 function tick(){
   let t=v.currentTime;
   if(v.ended){t=(v.duration||8)+(performance.now()-extra)/1000;}
+  if(window.__c!=null)t=window.__c;// покадровая съёмка ведёт время сама
   window.__t=t;
   render(t);
   requestAnimationFrame(tick);
@@ -265,7 +284,7 @@ requestAnimationFrame(tick);
 const CD=[...document.querySelectorAll('.fin .cd')];CD.forEach(c=>c.addEventListener('mouseenter',()=>CD.forEach(x=>x.classList.toggle('hov',x===c))));document.querySelector('.fin .fg').addEventListener('mouseleave',()=>CD.forEach(x=>x.classList.remove('hov')));
 </script>
 
-<script>/* звук главной: кнопка в шапке, «Рәхмәт, әни» и карточки меняют оркестровку */
+<script>/* звук главной: кнопка в шапке, «RÄXMÄT, ÄNİ» и карточки меняют оркестровку */
 (function(){var S=window.KuzemSound;if(!S)return;document.getElementById('sndbox').appendChild(S.button(document));if(!document.getElementById('ring'))S.stage('film');
 var r=false;addEventListener('click',function f(e){if(e.target.closest('.snd'))return;removeEventListener('click',f);S.touch()});
 setInterval(function(){if(document.getElementById('ring')||window.KuzemShell&&KuzemShell.open)return;var t=window.__t||0;if(t>=7.8&&!r){r=true;S.fx('rax',.9)}if(t<7)r=false;S.stage(t>=8.95?'finale':'film')},100)})();</script>
