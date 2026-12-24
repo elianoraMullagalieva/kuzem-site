@@ -266,7 +266,7 @@ void main(){ vec3 p=vec3((u.x-.5)*96.,uGround,(u.y-.5)*96.); float r=length(p.xz
   frag=vec4(mix(texture(uPrev,u).rg,s,uK),0.,1.); }`;
 export const GROUND_FRAG = /* glsl */`
 uniform float uExpo; ${COMMON}
-varying vec3 vP; out vec4 frag; uniform sampler2D uTex, uSh;
+varying vec3 vP; out vec4 frag; uniform sampler2D uTex, uSh; uniform float uCard;
 float gh(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.13); }
 float gv(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y); }
 void main(){
@@ -280,5 +280,8 @@ void main(){
   vec2 gp=p.xz*7.; float fw=length(fwidth(gp)); float gn=(gv(gp)+.6*gv(gp*2.3+9.)-.8)*smoothstep(1.6,.35,fw)+(gv(gp*.33+3.)-.5)*.5*smoothstep(3.5,.9,fw);
   c*=1.+.17*gn*exp(-r/80.);
   c*=mix(.17,1.,sh)*mix(.72,1.,sh2)*mix(.12,1.,ao);
-  c=mix(c,OLIVE,smoothstep(60.,190.,r)); frag=vec4(c,1.);
+  c=mix(c,OLIVE,smoothstep(60.,190.,r));
+  // в карточке украшения фон как на фото: та же олива и её неровная фактура
+  if(uCard>.5){ float m=gv(p.xz*.9+3.)*.5+gv(p.xz*2.1+7.)*.3+gv(p.xz*4.7)*.2-.5; float f2=(gv(gp*1.7+5.)-.5)*smoothstep(1.8,.4,fw*1.7); c*=vec3(.0545,.0578,.0319)/OLIVE*(1.+(.20*m+.20*f2)*exp(-r/90.)); }
+  frag=vec4(c,1.);
 }`;

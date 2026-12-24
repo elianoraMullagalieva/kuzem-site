@@ -48,7 +48,7 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}butt
 
 /* пока фильм едет, кольцо вокруг зрачка заполняется, «Войти» появляется, когда всё готово */
 .wait #in{pointer-events:none!important}.wait #in span{opacity:0}#in span{transition:opacity .5s,transform 1.2s var(--e),filter 1s,letter-spacing .6s}.wait #in.yes circle{stroke-dashoffset:var(--ld,1);transition:stroke-dashoffset .35s linear}.wait .go{opacity:.35;pointer-events:none}
-</style></head><body>
+.piece,.piece body,.piece #p{background:#424432!important}.piece #p{object-position:-9999px 0}</style></head><body>
 <video id="p" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <script>(function(){var v=document.getElementById('p'),a=innerWidth/innerHeight,h=a<.867,q=location.search;if(/[?&](film|shot)/.test(q)){v.remove();return}
 v.poster='assets/poster-'+(h?'h':'w')+'.webp';if(/[?&](yaw|still)/.test(q)||a>2.4||matchMedia('(prefers-reduced-motion:reduce)').matches)return;

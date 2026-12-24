@@ -36,7 +36,7 @@ const eye = add(tilt, g('eye'), mat(VERT, EYE_FRAG, { uKind: { value: 1 } })); c
 const drop = add(dropG, g('drop'), mat(VERT, SILVER_FRAG, { uMicro: { value: micro * .8 }, uIsDrop: { value: 1 } }));
 const np = meta.gem.planes.length;
 const gem = add(dropG, g('gem'), mat(GEM_VERT, GEM_FRAG.replaceAll('NP', String(np)), { uPl: { value: meta.gem.planes.map(p => new THREE.Vector4(...p)) }, uGemRot: { value: new THREE.Matrix3 }, uGemR: { value: meta.gem.r }, uBounce: { value: 6 } })); gem.position.set(...meta.gem.pos);
-const ground = add(scene, new THREE.CircleGeometry(700, 64).rotateX(-Math.PI / 2), mat(GROUND_VERT, GROUND_FRAG, { uSh: { value: null } })); ground.position.y = U.uGround.value;
+const ground = add(scene, new THREE.CircleGeometry(700, 64).rotateX(-Math.PI / 2), mat(GROUND_VERT, GROUND_FRAG, { uSh: { value: null }, uCard: { value: Q.has('piece') ? 1 : 0 } })); ground.position.y = U.uGround.value;
 tilt.updateMatrix();
 // та же формула разреза, что в shaders.js: точка подвеса капли едет вместе с веком
 const warp = (p, m) => { const [x, y, z] = p, h = y - (1.1 - .045 * x - .0105 * x * x), t = Math.min(1, Math.max(0, (z - 2) / 6)), w = t * t * (3 - 2 * t), e = Math.exp(-h * h / 25); return new V3(x - m * .035 * x * Math.exp(-h * h / 6.25) * w, y + m * .8 * (1 - .4 * x * x / 158.8) * Math.tanh(h / 1.6) * (.5 + .5 * e) * w, z); };
@@ -51,9 +51,9 @@ const qv = 'varying vec2 u; void main(){u=uv;gl_Position=vec4(position.xy,0.,1.)
 const mixM = new THREE.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, k: { value: 1 } }, vertexShader: qv, fragmentShader: 'uniform sampler2D a,b;uniform float k;varying vec2 u;void main(){gl_FragColor=mix(texture2D(b,u),texture2D(a,u),k);}', depthTest: false });
 const outM = new THREE.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, w: { value: 0 }, dp: { value: new THREE.Vector2 }, dr: { value: .01 }, da: { value: 0 }, dc: { value: new V3 }, ds: { value: 0 }, px: { value: new THREE.Vector2 }, asp: { value: 1 } }, vertexShader: qv, depthTest: false, fragmentShader: `uniform sampler2D a,b;uniform float w;uniform vec2 px;uniform float asp;uniform vec2 dp;uniform float dr,da;uniform vec3 dc;uniform float ds;varying vec2 u;
 float r(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
-void main(){ vec3 c=mix(texture2D(a,u).rgb,texture2D(b,u).rgb,w); vec3 bl=vec3(0.); for(int i=0;i<12;i++){ float t=float(i)*2.39996; float d=sqrt(float(i)+.5)*3.2; bl+=max(texture2D(a,u+vec2(cos(t),sin(t))*d*px).rgb-.72,0.);} c+=bl/12.*.22;
+void main(){ vec3 c=mix(texture2D(a,u).rgb,texture2D(b,u).rgb,w); if(dr>.002){ vec3 z=vec3(0.); float j=r(gl_FragCoord.xy); for(int i=0;i<20;i++) z+=texture2D(a,dp+(u-dp)*(1.-dr*(float(i)+j)/20.)).rgb; c=z/20.; } vec3 bl=vec3(0.); for(int i=0;i<12;i++){ float t=float(i)*2.39996; float d=sqrt(float(i)+.5)*3.2; bl+=max(texture2D(a,u+vec2(cos(t),sin(t))*d*px).rgb-.72,0.);} c+=bl/12.*.22;
  vec2 q=(u-.5)*vec2(min(asp,1.4),1.); c*=1.-.38*smoothstep(.28,1.05,length(q)); 
- c=mix(12.92*c,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c)); float dd=length((u-dp)*vec2(asp,1.))/dr; vec3 lc=dc*(1.-ds*.42*smoothstep(.1,1.05,length((u-.5)*vec2(min(asp,1.6),1.)))); c=mix(c,lc,da*clamp(smoothstep(1.,mix(.3,.02,ds),dd)+.2*(1.-ds)*exp(-dd*dd*.32),0.,1.)); c+=(r(gl_FragCoord.xy)-.5)/200.; gl_FragColor=vec4(c,1.);}` });
+ c=mix(12.92*c,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c)); vec3 lc=dc*(1.-.42*smoothstep(.1,1.05,length((u-.5)*vec2(min(asp,1.6),1.)))); c=mix(c,lc,da); c+=(r(gl_FragCoord.xy)-.5)/200.; gl_FragColor=vec4(c,1.);}` });
 const quad = new THREE.Mesh(qg, mixM); qs.add(quad); const pass = (m, t) => { quad.material = m; gl.setRenderTarget(t); gl.render(qs, quadCam); };
 // ---------- тень на столе
 let H0 = mk(0), H1 = mk(0), hm = 0, hi = 0, hs = null; [H0, H1].forEach(t => t.setSize(touch ? 224 : 288, touch ? 224 : 288));
@@ -80,7 +80,8 @@ canvas.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if
   const k = (1 - .62 * S.z) * 5.4 / Math.min(W, 900); S.vy = dx * k * 60; S.ve = dy * k * 60 * .75; S.yaw += dx * k; S.el = clamp(S.el + dy * k * .75, 3 * rad, 84 * rad); lastMove = performance.now(); dirty = true; });
 let lastMove = 0; const clamp = THREE.MathUtils.clamp, up = e => { pts.delete(e.pointerId); pd = 0; if (!pts.size) { drag = false; if (performance.now() - lastMove > 70) S.vy = S.ve = 0; canvas.classList.remove('g'); } };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-canvas.addEventListener('wheel', e => { e.preventDefault(); S.tz = clamp((S.tz ?? S.z) - e.deltaY * (e.ctrlKey ? .008 : .0011), 0, 1); hint.classList.add('off'); }, { passive: false });
+const inCard = Q.has('piece') && parent !== window; if (inCard) canvas.style.touchAction = 'pan-y';
+canvas.addEventListener('wheel', e => { e.preventDefault(); if (inCard && !e.ctrlKey) { parent.postMessage({ kuzemWheel: e.deltaY * (e.deltaMode === 1 ? 16 : 1) }, location.origin); return; } S.tz = clamp((S.tz ?? S.z) - e.deltaY * (e.ctrlKey ? .008 : .0011), 0, 1); hint.classList.add('off'); }, { passive: false });
 const near = a => { const t = Math.PI * 2; return a + Math.round((S.yaw - a) / t) * t; };
 canvas.addEventListener('dblclick', () => { S.f = 'eye'; S.tz = S.z > .4 ? 0 : 1; });
 // ---------- форма, цвет, своё фото
@@ -104,13 +105,11 @@ function swing(dt) { const v = (S.yaw - D.py) / dt; D.py = S.yaw; const acc = cl
   const s = Math.max(1, Math.ceil(dt / .004)), h = dt / s; for (let i = 0; i < s; i++) { D.vx += (-w2 * D.x - c * D.vx + fx) * h; D.vz += (-w2 * D.z - c * D.vz - fz) * h; D.x = clamp(D.x + D.vx * h, -.5, .28); D.z = clamp(D.z + D.vz * h, -.55, .55); }
   dropG.rotation.set(D.x, 0, D.z); return Math.abs(D.x - fx / w2) + Math.abs(D.z) + (Math.abs(D.vx) + Math.abs(D.vz)) * .1 > 1e-3; }
 // полёт: DV.k приближение (по логарифму), DV.c наведение, DV.y где в зрачке точка (в долях радиуса)
-// в зрачке светится салатовая точка, летим в неё: она заполняет экран и темнеет до оливкового первого экрана
-let DV = null, DW = null; const DIVE = 1.08, OPEN = 1.12, DOTY = .47, qn = (a, b, t) => { const q = Math.min(1, Math.max(0, (t - a) / (b - a))); return q * q * q * (q * (6 * q - 15) + 10); };
-const LIME = Q.get('dot') === '2' ? [.55, .62, .37] : [.66, .78, .38], OLIVE = [.318, .322, .236];
-const diveTo = (t, f) => { const q = Math.min(1, t / DIVE), a = qn(0, .7, t); S.yaw = f.y + (f.y1 - f.y) * a; S.el = f.e + (.5 - f.e) * a; U.uPup.value = f.p + (2.62 - f.p) * qn(0, .8, t); U.uDive.value = qn(0, .4, t); DV = { t, k: Math.pow(q, 2.1), c: qn(0, .62, t), y: DOTY * (1 - qn(0, .55, t)) }; };
+// влетаем прямо в зрачок: он растёт на весь экран, а внутри него уже следующая сцена (её показывает страница по KUZEM.hole)
+let DV = null, DW = null; const DIVE = +(Q.get('dl') || 1.9), OPEN = .5, qn = (a, b, t) => { const q = Math.min(1, Math.max(0, (t - a) / (b - a))); return q * q * q * (q * (6 * q - 15) + 10); };
+const diveTo = (t, f) => { const q = Math.min(1, t / DIVE), a = qn(0, .7, t); S.yaw = f.y + (f.y1 - f.y) * a; S.el = f.e + (.5 - f.e) * a; U.uPup.value = f.p + (2.3 - f.p) * qn(0, 1, t); U.uDive.value = qn(0, .5, t); DV = { t, k: Math.pow(q, 1.75), c: qn(0, 1, t), y: 0 }; };
 // x, y, r в пикселях: центр зрачка и его радиус на экране; show 0..1, tt время для дыхания
-const dot = (x, y, r, show, tt) => { const u = outM.uniforms, t = DV ? DV.t : 0, ro = (.085 + .012 * Math.sin(tt * 2.3)) + .8 * qn(.1, 1.02, t) + 3.4 * Math.pow(qn(.62, 1.34, t), 1.5), m = qn(.62, 1.5, t);
-  u.dp.value.set(x / W, 1 - (y - (DV ? DV.y : DOTY) * r) / H); u.dr.value = Math.max(1.5, ro * r) / H; u.da.value = DV ? 1 : show; u.ds.value = qn(.35, 1, t); u.dc.value.set(...LIME.map((v, i) => v + (OLIVE[i] - v) * m)); };
+const dot = (x, y, r) => { const u = outM.uniforms, t = DV ? DV.t : 0; u.dp.value.set(x / W, 1 - y / H); u.dr.value = .16 * Math.pow(clamp((t - .5) / 1.2, 0, 1), 1.5); u.da.value = 0; KUZEM.hole = [x, y, r]; };
 const foc = new V3(0, 1.1, 0), tgt = new V3, tmp = new V3; let fk = S.f === 'ring' ? 0 : 1, fw = new V3().copy(S.f === 'drop' ? dropP : eyeP);
 function place(dt) {
   const want = S.f === 'drop' ? dropP : eyeP; fw.lerp(want, dt ? 1 - Math.exp(-dt * 5) : 1);
@@ -145,11 +144,11 @@ function invite(dt, now) {
   if (!dive && quiet > 2.6 && S.tyaw == null && Math.abs(S.yaw - near(-.06)) > .02) { S.tyaw = near(-.06); if (S.el < .24 || S.el > .5) S.tel = .36; }
   eN.set(0, 0, 1).applyMatrix3(U.uRingRot.value); const face = eN.dot(eC.copy(cam.position).normalize());
   const t = dive || (quiet > .7 && face > .86) ? 1 : 0, d = t - open_; if (Math.abs(d) > .002) open_ += d * (1 - Math.exp(-dt * (t ? 2.1 : 7)));
-  if (!DW) U.uDive.value = .9 * open_; const P = DW ? U.uPup.value : 1.18 + 1.04 * open_, ch = Math.abs(P - U.uPup.value) > .002; if (ch) U.uPup.value = P;
+  if (!DW) U.uDive.value = .9 * open_; const P = DW ? U.uPup.value : (Q.has('piece') ? .74 : 1.18) + 1.04 * open_, ch = Math.abs(P - U.uPup.value) > .002; if (ch) U.uPup.value = P;
   const [X, Y, T, Z] = U.uEye.value.toArray(), p = (o, x, y) => { o.set(X + x, Y + y, Z - .9 + (Y + y) * T).applyMatrix4(tilt.matrixWorld).project(cam); o.x = (o.x * .5 + .5) * W; o.y = (.5 - o.y * .5) * H; return o; };
   p(eC, 0, 0); p(eR, P, 0); const rad_ = Math.hypot(eR.x - eC.x, eR.y - eC.y);
   inEl.style.transform = `translate(${eC.x.toFixed(1)}px,${eC.y.toFixed(1)}px) translate(-50%,-50%)`; inEl.style.setProperty('--r', rad_.toFixed(1) + 'px');
-  dot(eC.x, eC.y, rad_, Q.has('piece') ? 0 : clamp(open_ * 1.5 - .3, 0, 1), now / 1000);
+  dot(eC.x, eC.y, Math.hypot(eR.x - eC.x, eR.y - eC.y));
   if (DW && rad_ > Math.hypot(Math.max(eC.x, W - eC.x), Math.max(eC.y, H - eC.y)) * 1.12) DW.full = true; // зрачок закрыл весь экран, дальше рисовать нечего
   inEl.classList.toggle('yes', open_ > .72 && !dive); return ch; }
 // ---------- режим съёмки: поза, зрачок и вход зависят только от времени t, поэтому проход каждый раз одинаковый
@@ -158,7 +157,7 @@ const pose = t => { S.yaw = (-62 + 58.5 * sm(-.5, 2.8, t) + (Q.has('film') && !Q
 KUZEM.film = (t, fine) => {
   if (ft < 0 || t < ft) { pose(0); D.x = D.z = D.vx = D.vz = D.pv = 0; pose(.001); const y1 = S.yaw; pose(0); D.pv = (y1 - S.yaw) / .001; D.x = -clamp(D.pv * D.pv, 0, 40) * .9 / 150; D.py = S.yaw; hs = null; hm = hi = 0; ft = 0; }
   while (ft < t - 1e-6) { const h = Math.min(1 / 120, t - ft); ft += h; pose(ft); swing(h); }
-  place(0); { const [X, Y, T, Z] = U.uEye.value.toArray(), pp = (o, x) => { o.set(X + x, Y, Z - .9 + Y * T).applyMatrix4(tilt.matrixWorld).project(cam); o.x = (o.x * .5 + .5) * W; o.y = (.5 - o.y * .5) * H; }; cam.clearViewOffset(); cam.updateProjectionMatrix(); pp(eC, 0); pp(eR, U.uPup.value); dot(eC.x, eC.y, Math.hypot(eR.x - eC.x, eR.y - eC.y), sm(.9, 1.7, t), t); }
+  place(0); { const [X, Y, T, Z] = U.uEye.value.toArray(), pp = (o, x) => { o.set(X + x, Y, Z - .9 + Y * T).applyMatrix4(tilt.matrixWorld).project(cam); o.x = (o.x * .5 + .5) * W; o.y = (.5 - o.y * .5) * H; }; cam.clearViewOffset(); cam.updateProjectionMatrix(); pp(eC, 0); pp(eR, U.uPup.value); dot(eC.x, eC.y, Math.hypot(eR.x - eC.x, eR.y - eC.y)); }
   n = 0; frame(true);
   if (fine) { for (let i = 0; i < fine; i++) frame(false); outM.uniforms.a.value = outM.uniforms.b.value = B1.texture; outM.uniforms.w.value = 1; pass(outM, null); }
   cam.clearViewOffset(); cam.updateProjectionMatrix();
