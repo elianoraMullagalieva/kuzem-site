@@ -155,10 +155,10 @@ html .stage>:not(video):not(canvas):not(.pup):not(.fin){transition:filter .7s ea
 .sp b:focus-visible{outline:2px solid #4e523a;outline-offset:-4px}
 @container (max-width:289px){.ib{padding:13px 12px 12px}.ib .ds{min-height:2.8em}.sp{grid-column:1/-1;order:3;grid-template-columns:1fr 1fr;margin-top:6px}.sp b{padding:0 4px;letter-spacing:.06em}}
 @media(max-width:760px){.ib{padding:16px 20px 18px}.ib .nm{font-size:32px!important}.ib .ds{font-size:12px!important;opacity:.72}.sp b{min-height:44px;padding:0 14px;font-size:10px}}
-</style><style>/* точки-глазики над Ү не касаются строки сверху */@media(min-width:761px){.t.first .lab{margin-bottom:26px!important}}</style><style>/* узкая карточка: две равные половины, слово целиком */.sp{grid-template-columns:1fr 1fr!important}@container (max-width:289px){.ib{padding:13px 12px 12px!important}.ib .nm{font-size:24px!important}.sp b{padding:0 4px!important;font-size:clamp(8px,4.9cqw,9.5px)!important;letter-spacing:.04em!important}}</style><style>.ib .ds{text-wrap:balance}</style><style id="fx24">@media(min-width:761px){#gz .h{font-size:min(3vw,54px)!important;max-width:4.6em;line-height:1!important}}.foot span+span{display:none!important}@media(max-width:760px){.foot{display:none!important}}header .logo,header .logo:visited{color:inherit;text-decoration:none}@media(max-width:760px){#gz.t.t{bottom:20px!important;left:20px!important;right:20px!important}#gz .lab{display:none}#gz .h{font-size:30px!important;line-height:1!important}}</style><link rel="stylesheet" href="angles.css?v=12">
+</style><style>/* точки-глазики над Ү не касаются строки сверху */@media(min-width:761px){.t.first .lab{margin-bottom:26px!important}}</style><style>/* узкая карточка: две равные половины, слово целиком */.sp{grid-template-columns:1fr 1fr!important}@container (max-width:289px){.ib{padding:13px 12px 12px!important}.ib .nm{font-size:24px!important}.sp b{padding:0 4px!important;font-size:clamp(8px,4.9cqw,9.5px)!important;letter-spacing:.04em!important}}</style><style>.ib .ds{text-wrap:balance}</style><style id="fx24">@media(min-width:761px){#gz .h{font-size:min(3vw,54px)!important;max-width:4.6em;line-height:1!important}}.foot span+span{display:none!important}@media(max-width:760px){.foot{display:none!important}}header .logo,header .logo:visited{color:inherit;text-decoration:none}@media(max-width:760px){#gz.t.t{bottom:20px!important;left:20px!important;right:20px!important}#gz .lab{display:none}#gz .h{font-size:30px!important;line-height:1!important}}</style><link rel="stylesheet" href="angles.css?v=13">
 </head>
 <body class="instr">
-<script src="ru.js?v=12"></script><script src="snd/sound.js?v=10"></script>
+<script src="ru.js?v=13"></script><script src="snd/sound.js?v=10"></script>
 <script>
 /* Кольцо на время загрузки. Фильм качается следом и ждёт входа. Из каталога сразу открывается фильм */
 (function(){
@@ -334,6 +334,6 @@ window.KuzemShell={get open(){return !!f},story:function(){close(true);history.p
 addEventListener('popstate',function(e){(e.state&&e.state.shop)?open('',false):close(false)});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="shop.html"]'),b=e.target.closest('[data-h]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();open(b?b.dataset.h:a.hash,true)});
 if(location.hash==='#shop'){document.getElementById('v').src=window.filmSrc;open('',false);S&&S.auto()}})();</script>
-<script src="angles.js?v=12"></script><script>document.querySelectorAll('.fin .cd').forEach(function(c){var m=c.querySelector('.ph img');KuzemTurn(c.querySelector('.ph'),KuzemSets[m.alt.normalize('NFC')])})</script>
+<script src="angles.js?v=13"></script><script>document.querySelectorAll('.fin .cd').forEach(function(c){var m=c.querySelector('.ph img');KuzemTurn(c.querySelector('.ph'),KuzemSets[m.alt.normalize('NFC')])})</script>
 </body>
 </html>
