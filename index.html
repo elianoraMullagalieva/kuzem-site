@@ -155,10 +155,38 @@ html .stage>:not(video):not(canvas):not(.pup):not(.fin){transition:filter .7s ea
 .sp b:focus-visible{outline:2px solid #4e523a;outline-offset:-4px}
 @container (max-width:289px){.ib{padding:13px 12px 12px}.ib .ds{min-height:2.8em}.sp{grid-column:1/-1;order:3;grid-template-columns:1fr 1fr;margin-top:6px}.sp b{padding:0 4px;letter-spacing:.06em}}
 @media(max-width:760px){.ib{padding:16px 20px 18px}.ib .nm{font-size:32px!important}.ib .ds{font-size:12px!important;opacity:.72}.sp b{min-height:44px;padding:0 14px;font-size:10px}}
-</style><style>/* точки-глазики над Ү не касаются строки сверху */@media(min-width:761px){.t.first .lab{margin-bottom:26px!important}}</style><style>/* узкая карточка: две равные половины, слово целиком */.sp{grid-template-columns:1fr 1fr!important}@container (max-width:289px){.ib{padding:13px 12px 12px!important}.ib .nm{font-size:24px!important}.sp b{padding:0 4px!important;font-size:clamp(8px,4.9cqw,9.5px)!important;letter-spacing:.04em!important}}</style><style>.ib .ds{text-wrap:balance}</style><style id="fx24">@media(min-width:761px){#gz .h{font-size:min(3vw,54px)!important;max-width:4.6em;line-height:1!important}}.foot span+span{display:none!important}@media(max-width:760px){.foot{display:none!important}}header .logo,header .logo:visited{color:inherit;text-decoration:none}@media(max-width:760px){#gz.t.t{bottom:20px!important;left:20px!important;right:20px!important}#gz .lab{display:none}#gz .h{font-size:30px!important;line-height:1!important}}</style><link rel="stylesheet" href="angles.css?v=13">
+</style><style>/* точки-глазики над Ү не касаются строки сверху */@media(min-width:761px){.t.first .lab{margin-bottom:26px!important}}</style><style>/* узкая карточка: две равные половины, слово целиком */.sp{grid-template-columns:1fr 1fr!important}@container (max-width:289px){.ib{padding:13px 12px 12px!important}.ib .nm{font-size:24px!important}.sp b{padding:0 4px!important;font-size:clamp(8px,4.9cqw,9.5px)!important;letter-spacing:.04em!important}}</style><style>.ib .ds{text-wrap:balance}</style><style id="fx24">@media(min-width:761px){#gz .h{font-size:min(3vw,54px)!important;max-width:4.6em;line-height:1!important}}.foot span+span{display:none!important}@media(max-width:760px){.foot{display:none!important}}header .logo,header .logo:visited{color:inherit;text-decoration:none}@media(max-width:760px){#gz.t.t{bottom:20px!important;left:20px!important;right:20px!important}#gz .lab{display:none}#gz .h{font-size:30px!important;line-height:1!important}}</style><style id="eli25">
+/* версия 4: тексты, размеры и отступы из макетов Эли 25.12. Единица --u это один пиксель макета 1920 на 1080 */
+:root{--u:min(.0520833vw,.0925926vh)}
+body.instr .t .lab{font:400 11px/15px Manrope,sans-serif!important;letter-spacing:.1em!important;opacity:.7}
+body.instr .t .h i{font:inherit!important;letter-spacing:inherit!important}
+.two{display:grid}.two span{grid-area:1/1;transition:opacity .35s}.two span+span,#t2.b .two span{opacity:0}#t2.b .two span+span{opacity:1}
+.mb{display:none}
+@media(min-width:761px){
+#t1.t{top:12.037%!important}#t1 .lab{margin:0 0 calc(-3*var(--u))!important}
+body.instr #t1 .h{font-size:max(48px,calc(90*var(--u)))!important;line-height:1.3!important;letter-spacing:.007em!important}
+#t2{left:44px;top:24.074%}#t2 .lab{margin:0 0 calc(-7*var(--u))!important}
+body.instr #t2 .h{font-size:max(44px,calc(80*var(--u)))!important;line-height:1.3!important;letter-spacing:.01em!important}
+#gz.t,#t5.t{left:44px;bottom:11.111%}#t6.t{right:44px;bottom:11.111%}#gz .lab,#t5 .lab{margin:0 0 11px!important}
+body.instr #gz .h,body.instr #t5 .h,body.instr #t6 .h{font-size:max(32px,calc(55*var(--u)))!important;line-height:.98!important;letter-spacing:.012em!important;max-width:none!important;white-space:nowrap}
+.fin .fh{margin:40px 0 -5px!important}.fin .fr{gap:14px!important}.fin .fh>div:first-child{display:flex;align-items:baseline;gap:20px}.fin .fh .lab{margin:0!important;white-space:nowrap}
+body.instr .fin .fr p{font-family:'Kuzem Serif Light',serif!important;font-size:max(16px,calc(20*var(--u)))!important;line-height:1.3!important;letter-spacing:.012em!important;opacity:1}
+}
+@media(max-width:760px){
+body.instr{--hs:56px!important}body.instr .t .lab{margin:0 0 2px!important}
+body.instr #t1 .h,body.instr #t2 .h{font-size:56px!important;line-height:1.2!important;letter-spacing:.007em!important;white-space:nowrap}
+#t1 .lab{margin-bottom:8px!important}#t2.t{left:20px!important;top:auto!important;bottom:32px!important}
+#gz.t.t,#t5.t{left:20px!important;right:20px!important;bottom:32px!important}#t5.t{bottom:22px!important}#gz .lab{display:none!important}
+body.instr #t5 .h.h{font-size:36px!important}body.instr #gz .h,body.instr #t5 .h{font-size:40px!important;line-height:.98!important;letter-spacing:.012em!important}
+#t6{display:none!important}
+.fin .fh .lab,#t5 .lab,.pk{display:none!important}.mb{display:inline}
+body.instr .fin .fr p{font-family:'Kuzem Serif Light',serif!important;font-size:18px!important;line-height:1.1!important;letter-spacing:.012em!important;opacity:1}
+}
+@media(max-width:350px){body.instr{--hs:48px!important}body.instr #t1 .h,body.instr #t2 .h{font-size:48px!important}}
+</style><link rel="stylesheet" href="angles.css?v=13">
 </head>
 <body class="instr">
-<script src="ru.js?v=13"></script><script src="snd/sound.js?v=10"></script>
+<script src="ru.js?v=15"></script><script src="snd/sound.js?v=10"></script>
 <script>
 /* Кольцо на время загрузки. Фильм качается следом и ждёт входа. Из каталога сразу открывается фильм */
 (function(){
@@ -232,30 +260,37 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
     <span class="right"><a class="ic sch" href="shop.html#find" style="color:inherit;text-decoration:none"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>Search</a><span id="sndbox"></span><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 5h11l-1 9.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 015 0v1"/></svg><span class="bw">Bag </span><span>(0)</span></span></span>
   </header>
 
-  <div class="t first" data-a="0" data-b="1.3" style="left:50%;top:11%;transform:translateX(-50%);text-align:center;width:min(90vw,900px)">
+  <div class="t first" id="t1" data-a="0" data-b="1.3" style="left:50%;top:11%;transform:translateX(-50%);text-align:center;width:min(90vw,900px)">
     <div class="lab">A collection with your eye</div>
     <div class="h">MİNEM <i>KÜZEM</i></div>
   </div>
-  <div class="t" data-a="1.7" data-b="3.1" style="left:44px;top:24%">
-    <div class="lab">My daughter</div>
-    <div class="h" lang="tt">Qızım</div>
+  <div class="t" data-a="1.55" data-b="3.3" id="t2">
+    <div class="lab"><span class="pk">Wear the gaze of those you love</span><span class="mb">With the gaze of those you love</span></div>
+    <div class="h two" lang="tt"><span>Qızım</span><span>Äniem</span></div>
   </div>
   <div class="t" data-a="99" data-b="99" style="left:32px;top:28%">
     <div class="lab">küzem</div>
     <div class="h">küzem<br><i>my eye</i></div>
     <div class="p">The dearest one is called “my eye”.</div>
   </div>
-  <div class="t" data-a="3.4" data-b="4.6" id="gz" style="left:44px;bottom:120px">
+  <div class="t" data-a="3.4" data-b="4.8" id="gz">
     <div class="lab">родной взгляд</div>
-    <div class="h"><i>the gaze</i><br>that keeps</div>
+    <div class="h">a gaze<br>that<br>protects</div>
+  </div>
+  <div class="t" data-a="5.1" data-b="7.25" id="t5">
+    <div class="lab">Your one of a kind amulet</div>
+    <div class="h">Choose<br class="pk"> the shape<br>and colour</div>
+  </div>
+  <div class="t" data-a="5.8" data-b="7.25" id="t6">
+    <div class="h">and create<br>your own<br>amulet</div>
   </div>
   <div class="t rax" data-a="7.95" data-b="8.95" style="left:0;right:0;top:0;bottom:0">
     <div class="h">RÄXMÄT, ÄNİ.</div>
   </div>
   <div class="t fin" data-a="8.95" data-b="99">
     <div class="fh">
-      <div><div class="lab">Collection I · Tumar</div><div class="h" id="fh">KÜZ TİMÄSEN</div></div>
-      <div class="fr"><p>Ten pieces, one gaze</p><a href="shop.html" class="shopbtn">Shop <span class="ar">→</span></a></div>
+      <div><div class="h" id="fh">KÜZ TİMÄSEN</div><div class="lab">Collection I · Tumar</div></div>
+      <div class="fr"><p><span class="pk">Any piece - with the eye of your loved ones</span><span class="mb">With the eye of your loved ones</span></p><a href="shop.html" class="shopbtn">Shop <span class="ar">→</span></a></div>
     </div>
     <div class="fg">
       <a href="shop.html#piece-0" class="cd" style="--d:0.10s"><span class="ph"><img src="i/shop/ring-on.jpg" alt="Küzem"><img class="b" src="i/shop/ring-front.jpg" alt=""><span class="tg">Ring</span></span><span class="inf"><span class="ib"><span class="nm">Küzem</span><span class="sp"><b data-h="#try-0">Try on</b><b data-h="#buy-0">Buy</b></span><span class="ds">Eye ring, silver teardrop</span></span></span></a>
@@ -272,7 +307,7 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
 </div>
 <script>
 const v=document.getElementById('v'),blk=document.getElementById('blk'),nz=document.getElementById('nz'),tc=document.getElementById('tc');
-const T=[...document.querySelectorAll('.t')];
+const T=[...document.querySelectorAll('.t')],t2=document.getElementById('t2');if(innerWidth<761)document.getElementById('t5').dataset.b=innerHeight<700?6.5:6.95;
 // после 10 с видео заканчивается — держим чёрный экран с шумом 3 с, потом заново
 let extra=0;
 const fin=document.querySelector('.fin'),fh=document.getElementById('fh'),glow=document.getElementById('glow'),pup=document.getElementById('pup'),gl=document.getElementById('gl'),gx=gl.getContext('2d');
@@ -302,8 +337,13 @@ function tick(){
   render(t);
   requestAnimationFrame(tick);
 }
+// телефон: кадрирование Эли из макетов, доля свободного места слева. Переезд мягкий, к кольцу кадр снова по центру
+const mix=(a,b,k)=>a+(b-a)*k;
+function crop(t){return t<2?mix(50,36.5,ss(1,1.8,t)):t<4.3?mix(36.5,69.6,ss(2.75,4.05,t)):mix(69.6,50,ss(4.8,6.1,t))}
+let cw='';
 function render(t){
-  T.forEach(e=>e.classList.toggle('on',t>=+e.dataset.a&&t<+e.dataset.b));
+  const cp=innerWidth<=760?crop(t).toFixed(2)+'% 50%':'';if(cp!==cw)v.style.objectPosition=cw=cp;
+  T.forEach(e=>e.classList.toggle('on',t>=+e.dataset.a&&t<+e.dataset.b));t2.classList.toggle('b',t>=2.42);
   fin.classList.toggle('set',t>=9.75);
   document.body.classList.toggle('finon',t>=8.95);
   // кадр зрачка подхватывает ролик и летит дальше, гаснет до ровного тона
