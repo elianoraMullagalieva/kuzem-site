@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KÜZEM · видео в макете</title>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;800;900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Oranienbaum&family=Pinyon+Script&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="i/font/kuzem-eyes.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="i/font/manrope.woff2" crossorigin>
+<style>/* два шрифта сайта лежат рядом: Kuzem для слов, Manrope для мелкого */@font-face{font-family:Manrope;src:url(i/font/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}</style>
 <style>
 :root{--fg:#efe8dc;--line:rgba(239,232,220,.24)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -14,8 +15,8 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,7,.6),rgba(10,11,7,0) 16%,rgba(10,11,7,0) 70%,rgba(10,11,7,.6))}
 .black{position:absolute;inset:0;background:#0b0c08;opacity:0;transition:opacity .25s}
 .noise{position:absolute;inset:-50%;opacity:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");mix-blend-mode:overlay}
-header{position:absolute;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 32px;border-bottom:1px solid var(--line);font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.03em;text-transform:uppercase}
-.logo{font:900 20px 'Hanken Grotesk',sans-serif;letter-spacing:.05em;text-transform:none}
+header{position:absolute;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 32px;border-bottom:1px solid var(--line);font:400 11px/1.4 Manrope,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.logo{font:900 20px Manrope,sans-serif;letter-spacing:.05em;text-transform:none}
 nav{display:flex;gap:4px}
 nav a{padding:6px 11px;border-radius:99px;opacity:.65}
 nav a.on{opacity:1;box-shadow:inset 0 0 0 1px var(--line)}
@@ -23,24 +24,24 @@ nav a.on{opacity:1;box-shadow:inset 0 0 0 1px var(--line)}
 .pill{padding:7px 13px;border-radius:99px;background:var(--fg);color:#12130b}
 .t{position:absolute;z-index:4;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .5s}
 .t.on{opacity:1;transform:none;transition:opacity .6s .3s,transform .6s .3s}
-.lab{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:12px}
-.h{font:800 clamp(36px,4vw,64px)/.95 'Hanken Grotesk',sans-serif;letter-spacing:-.025em}
-.h i{font:italic 400 1.1em/.8 'Instrument Serif',serif;letter-spacing:0}
-.p{font:400 14px/1.5 'Hanken Grotesk',sans-serif;max-width:32ch;opacity:.85;margin-top:14px}
-.q{font:italic 400 clamp(26px,2.4vw,40px)/1.1 'Instrument Serif',serif;text-align:center}
-.foot{position:absolute;z-index:5;left:32px;right:32px;bottom:24px;display:flex;justify-content:space-between;font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.lab{font:400 11px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:12px}
+.h{font:800 clamp(36px,4vw,64px)/.95 Manrope,sans-serif;letter-spacing:-.025em}
+.h i{font:400 1.1em/.8 'Kuzem Serif Light',serif;letter-spacing:0}
+.p{font:400 14px/1.5 Manrope,sans-serif;max-width:32ch;opacity:.85;margin-top:14px}
+.q{font:400 clamp(26px,2.4vw,40px)/1.1 'Kuzem Serif Light',serif;text-align:center}
+.foot{position:absolute;z-index:5;left:32px;right:32px;bottom:24px;display:flex;justify-content:space-between;font:400 11px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .cards{position:absolute;z-index:4;left:32px;right:32px;bottom:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .cards div{aspect-ratio:1/1;border:1px solid var(--line);background:rgba(239,232,220,.04)}
-.cards p{font:400 11px 'IBM Plex Mono',monospace;margin-top:8px;opacity:.75;text-transform:uppercase}
+.cards p{font:400 11px Manrope,sans-serif;margin-top:8px;opacity:.75;text-transform:uppercase}
 
 header{border-bottom:0!important;font:400 11px/1.4 Manrope,sans-serif!important;letter-spacing:.08em!important;background:linear-gradient(rgba(5,5,5,.5),rgba(5,5,5,0))}
-.logo{font:italic 400 26px/1 'Instrument Serif',serif!important;justify-self:center;letter-spacing:0!important;white-space:nowrap;text-transform:none!important}
-.h{font:400 clamp(48px,6.4vw,104px)/.92 'Oranienbaum',serif!important;letter-spacing:.005em!important;text-transform:uppercase}
+.logo{font:400 26px/1 'Kuzem Serif Light',serif!important;justify-self:center;letter-spacing:0!important;white-space:nowrap;text-transform:none!important}
+.h{font:400 clamp(48px,6.4vw,104px)/.92 'Kuzem Serif Light',serif!important;letter-spacing:.005em!important;text-transform:uppercase}
 .h i{font:inherit!important;font-style:normal!important}
 .lab,.foot,.cards p{font-family:Manrope,sans-serif!important;letter-spacing:.12em!important}
-.p{font:400 clamp(14px,1.3vw,19px)/1.35 'Oranienbaum',serif!important;text-transform:uppercase;letter-spacing:.07em;max-width:40ch}
-.q{font:400 clamp(30px,3vw,52px)/1.05 'Oranienbaum',serif!important;text-transform:uppercase}
-body.instr .h,body.instr .p,body.instr .q{font-family:'Instrument Serif',serif!important}
+.p{font:400 clamp(14px,1.3vw,19px)/1.35 'Kuzem Serif Light',serif!important;text-transform:uppercase;letter-spacing:.07em;max-width:40ch}
+.q{font:400 clamp(30px,3vw,52px)/1.05 'Kuzem Serif Light',serif!important;text-transform:uppercase}
+body.instr .h,body.instr .p,body.instr .q{font-family:'Kuzem Serif Light',serif!important}
 .vsw{position:absolute;z-index:9;right:24px;bottom:56px;display:flex;gap:4px;font:500 10px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .vsw button{all:unset;cursor:pointer;padding:8px 11px;border-radius:99px;background:rgba(5,5,5,.5);opacity:.65}.vsw button.on{opacity:1;background:#efe8dc;color:#0b0b0b}
 nav a{box-shadow:none!important;border:0!important}.pill{background:none!important;color:inherit!important;padding:0!important}
@@ -68,7 +69,7 @@ nav a,nav a:visited{color:inherit;text-decoration:none}
 .fin .lab{font:500 11px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:14px}
 .fin .h{font-size:clamp(48px,min(7vw,10vh),120px)!important;line-height:.9!important}
 .fin .fr{display:flex;flex-direction:column;align-items:flex-end;gap:20px}
-.fin .fr p{max-width:34ch;font:400 17px/1.4 'Instrument Serif',serif;text-transform:uppercase;letter-spacing:.06em;text-align:right;opacity:.85}
+.fin .fr p{max-width:34ch;font:400 17px/1.4 'Kuzem Serif Light',serif;text-transform:uppercase;letter-spacing:.06em;text-align:right;opacity:.85}
 .fin .fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:100%}
 .fin .cd{display:block;background:#f1eee8;color:#151515;text-decoration:none;opacity:0;transform:translateY(24px);transition:opacity 1.2s var(--d),transform 1.2s var(--d)}
 .fin.on .cd{opacity:1;transform:none}
@@ -78,7 +79,7 @@ nav a,nav a:visited{color:inherit;text-decoration:none}
 .fin .cd:hover .ph img.b,.fin .cd.hov .ph img.b{opacity:1;transform:scale(1)}
 .fin .tg{position:absolute;left:16px;top:14px;z-index:2;font:500 10px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#efe8dc;opacity:.85}
 .fin .inf{display:flex;flex-direction:column;gap:6px;padding:16px 18px 20px;min-height:96px}
-.fin .nm{font:400 24px/1.05 'Instrument Serif',serif;text-transform:uppercase}
+.fin .nm{font:400 24px/1.05 'Kuzem Serif Light',serif;text-transform:uppercase}
 .fin .ds{font:400 11px/1.4 Manrope,sans-serif;letter-spacing:.04em;opacity:.6}
 .shopbtn{display:inline-flex!important;align-items:center;gap:14px;margin-top:0!important;padding:15px 24px!important;border:1px solid rgba(239,232,220,.42)!important;background:rgba(10,10,8,.28);font:500 11px Manrope,sans-serif!important;letter-spacing:.16em!important;transition:background .4s,color .4s,border-color .4s}
 .shopbtn:hover{background:#efe8dc;color:#0b0b0b!important;border-color:#efe8dc!important}
@@ -87,7 +88,7 @@ nav a,nav a:visited{color:inherit;text-decoration:none}
 .fin.on .ed{opacity:1;transform:none}
 .fin .ed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.fin .ed:hover img{transform:scale(1.03)}
 .fin .ed .cap{position:absolute;right:28px;top:26px;width:32%;text-align:right;align-items:flex-end;display:flex;flex-direction:column;gap:12px}
-.fin .ed .lab{margin:0;opacity:.8}.fin .ed .et{font:400 clamp(22px,2.1vw,36px)/.98 'Instrument Serif',serif;text-transform:uppercase}
+.fin .ed .lab{margin:0;opacity:.8}.fin .ed .et{font:400 clamp(22px,2.1vw,36px)/.98 'Kuzem Serif Light',serif;text-transform:uppercase}
 @media (max-width:760px){
 .t.fin{padding:84px 0 70px;gap:24px}
 .fin .fh{grid-template-columns:1fr;gap:14px;padding:0 18px}.fin .h{font-size:44px!important}.fin .fr{align-items:flex-start}.fin .fr p{text-align:left;font-size:14px}
@@ -97,11 +98,11 @@ nav a,nav a:visited{color:inherit;text-decoration:none}
 .fin .inf{padding:12px 14px 14px;min-height:0}.fin .nm{font-size:20px}}
 
 /* v5: тоньше и мельче, выход из зрачка через блики */
-@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-tumar.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-eyes.woff2) format('woff2');font-display:block}
 body.instr{--hs:clamp(40px,min(5.8vw,10.5vh),96px)}
-body.instr .h{font-family:'Kuzem Serif Light','Instrument Serif',serif!important;font-size:clamp(36px,3.9vw,66px)!important;line-height:.96!important;letter-spacing:.012em!important;font-synthesis:none}
+body.instr .h{font-family:'Kuzem Serif Light',serif!important;font-size:clamp(36px,3.9vw,66px)!important;line-height:.96!important;letter-spacing:.012em!important;font-synthesis:none}
 body.instr .rax .h,body.instr .fin .h{font-size:var(--hs)!important;line-height:.95!important;white-space:nowrap}
-.fin .ed .et,.fin .nm{font-family:'Kuzem Serif Light','Instrument Serif',serif}
+.fin .ed .et,.fin .nm{font-family:'Kuzem Serif Light',serif}
 video{will-change:transform}
 .black{transition:none}
 .glow{position:absolute;inset:-20%;z-index:1;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(38% 34% at 55% 63%,rgba(108,142,150,.42),rgba(60,88,92,.16) 48%,transparent 74%),radial-gradient(30% 40% at 24% 40%,rgba(86,104,82,.2),transparent 72%);animation:gz 11s ease-in-out infinite alternate}
@@ -132,7 +133,7 @@ video{will-change:transform}
 .fin .ph{width:100%}.fin .cd,.fin .ed{transition-duration:.9s}
 @media (min-width:761px) and (max-width:1100px){.fin .ph{min-height:0}}
 @media (max-width:760px){header{padding:20px 18px!important}header nav a:first-child{padding-left:0}.t:not(.first):not(.fin):not(.rax){bottom:62px!important}}
-@font-face{font-family:'Kuzem Thin';src:url(i/font/kuzem-tumar.woff2) format('woff2')}
+@font-face{font-family:'Kuzem Thin';src:url(i/font/kuzem-eyes.woff2) format('woff2')}
 .logo{font-family:'Kuzem Thin','Kuzem Serif Light',serif!important;font-style:normal!important;font-size:27px!important;line-height:1.3!important;letter-spacing:.03em!important}
 </style>
 <style>
@@ -183,10 +184,27 @@ body.instr #t5 .h.h{font-size:36px!important}body.instr #gz .h,body.instr #t5 .h
 body.instr .fin .fr p{font-family:'Kuzem Serif Light',serif!important;font-size:18px!important;line-height:1.1!important;letter-spacing:.012em!important;opacity:1}
 }
 @media(max-width:350px){body.instr{--hs:48px!important}body.instr #t1 .h,body.instr #t2 .h{font-size:48px!important}}
+</style><style id="eli26">
+/* под кольцом и под каталогом сцена фильма не рисуется */
+html:not(.fly):not(.film):has(#ring) .stage{visibility:hidden}html:has(#shop.on) .stage{visibility:hidden;transition:visibility 0s .8s}
+/* версия 5: одна фраза за раз. Строка медленно растворяется, на миг остаётся чистый кадр, на том же месте проступает следующая */
+.t:not(.fin):not(.rax){transform:none;transition:none;opacity:1}
+#t1.t{transform:translateX(-50%)!important}
+.t:not(.fin):not(.rax) .lab,.t:not(.fin):not(.rax)>.h .ln,#t1 .h,.two span{opacity:0;filter:blur(10px);transform:translateY(.1em);will-change:opacity,filter,transform;transition:opacity .42s ease-in,filter .42s ease-in,transform .42s ease-in}
+.t.on:not(.fin):not(.rax) .lab,.t.on:not(.fin):not(.rax)>.h .ln,#t1.on .h,#t2.on:not(.b) .two span:first-child,#t2.on.b .two span+span{opacity:1;filter:none;transform:none;transition:opacity .85s cubic-bezier(.3,0,.2,1),filter .85s cubic-bezier(.3,0,.2,1),transform 1.1s cubic-bezier(.2,.7,.1,1)}
+.t.on:not(.fin):not(.rax) .lab{opacity:.7}
+.t.on>.h .ln+.ln{transition-delay:.14s!important}#t2.on.b .two span+span{transition-delay:.3s!important}
+#t2:not(.b) .two span+span,#t2.b .two span:first-child{opacity:0}
+#t2:not(.on) .two span,#t2:not(.on).b .two span+span{opacity:0}.t[data-a="99"]{display:none}
+.ln{display:block;white-space:nowrap}
+@media(min-width:761px){#t1 .lab{position:relative;top:-9px}}
+@media(min-width:761px){#t6.t{left:44px;right:auto}}
+@media(max-width:760px){#t6.t{display:block!important;left:20px!important;right:20px!important;bottom:32px!important}#t5.t.t{bottom:32px!important}body.instr #t5 .h.h,body.instr #t6 .h.h,body.instr #gz .h.h{font-size:min(40px,10.4vw)!important;line-height:1!important;letter-spacing:.012em!important}}
+@media(prefers-reduced-motion:reduce){.t .lab,.t .ln,.t .h,.two span{filter:none!important;transform:none!important}}
 </style><link rel="stylesheet" href="angles.css?v=13">
 </head>
 <body class="instr">
-<script src="ru.js?v=15"></script><script src="snd/sound.js?v=10"></script>
+<script src="ru.js?v=16"></script><script src="snd/sound.js?v=11"></script>
 <script>
 /* Кольцо на время загрузки. Фильм качается следом и ждёт входа. Из каталога сразу открывается фильм */
 (function(){
@@ -210,7 +228,7 @@ function load(u,last){var v=document.getElementById('v'),ac=window.AbortControll
   .then(function(b){v.preload='auto';if(off||v.src)return;v.src=URL.createObjectURL(b);v.load();if(want)v.play().catch(function(){})})
   .catch(function(){if(off)return;if(slow&&!last){var w='i/film-web.mp4?v=7';if(u!==w){got=0;return load(w,true)}}direct();if(want)v.play().catch(function(){})})}
 function tell(){if(live&&ring)ring.contentWindow.postMessage('kuzem:site-ready','*')}
-if(!from){ring=document.createElement('iframe');ring.id='ring';ring.title='Küzem ring';ring.src='ring/index.html'+(location.search?location.search+'&v=10':'?v=10');document.body.appendChild(ring)}
+if(!from){ring=document.createElement('iframe');ring.id='ring';ring.title='Küzem ring';ring.src='ring/index.html'+(location.search?location.search+'&v=11':'?v=11');document.body.appendChild(ring)}
 addEventListener('DOMContentLoaded',function(){
   st=document.querySelector('.stage');var v=document.getElementById('v');
   if(!ring){var v0=film();if(location.hash!=='#shop')v0.play().catch(function(){});return}
@@ -260,11 +278,11 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
     <span class="right"><a class="ic sch" href="shop.html#find" style="color:inherit;text-decoration:none"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>Search</a><span id="sndbox"></span><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 5h11l-1 9.5h-9z"/><path d="M5.5 5V4a2.5 2.5 0 015 0v1"/></svg><span class="bw">Bag </span><span>(0)</span></span></span>
   </header>
 
-  <div class="t first" id="t1" data-a="0" data-b="1.3" style="left:50%;top:11%;transform:translateX(-50%);text-align:center;width:min(90vw,900px)">
+  <div class="t first" id="t1" data-a="0" data-b="1.15" style="left:50%;top:11%;transform:translateX(-50%);text-align:center;width:min(90vw,900px)">
     <div class="lab">A collection with your eye</div>
     <div class="h">MİNEM <i>KÜZEM</i></div>
   </div>
-  <div class="t" data-a="1.55" data-b="3.3" id="t2">
+  <div class="t" data-a="1.4" data-b="3.25" id="t2">
     <div class="lab"><span class="pk">Wear the gaze of those you love</span><span class="mb">With the gaze of those you love</span></div>
     <div class="h two" lang="tt"><span>Qızım</span><span>Äniem</span></div>
   </div>
@@ -273,23 +291,23 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
     <div class="h">küzem<br><i>my eye</i></div>
     <div class="p">The dearest one is called “my eye”.</div>
   </div>
-  <div class="t" data-a="3.4" data-b="4.8" id="gz">
+  <div class="t" data-a="3.5" data-b="4.75" id="gz">
     <div class="lab">родной взгляд</div>
-    <div class="h">a gaze<br>that<br>protects</div>
+    <div class="h"><span class="ln">a gaze</span><span class="ln">that protects</span></div>
   </div>
-  <div class="t" data-a="5.1" data-b="7.25" id="t5">
+  <div class="t" data-a="5" data-b="6.2" id="t5">
     <div class="lab">Your one of a kind amulet</div>
-    <div class="h">Choose<br class="pk"> the shape<br>and colour</div>
+    <div class="h"><span class="ln">Choose the shape</span><span class="ln">and colour</span></div>
   </div>
-  <div class="t" data-a="5.8" data-b="7.25" id="t6">
-    <div class="h">and create<br>your own<br>amulet</div>
+  <div class="t" data-a="6.4" data-b="7.6" id="t6">
+    <div class="h"><span class="ln">and create</span><span class="ln">your own amulet</span></div>
   </div>
   <div class="t rax" data-a="7.95" data-b="8.95" style="left:0;right:0;top:0;bottom:0">
     <div class="h">RÄXMÄT, ÄNİ.</div>
   </div>
   <div class="t fin" data-a="8.95" data-b="99">
     <div class="fh">
-      <div><div class="h" id="fh">KÜZ TİMÄSEN</div><div class="lab">Collection I · Tumar</div></div>
+      <div><div class="h" id="fh">KÜZ TİMÄSEN</div><div class="lab">Collection I</div></div>
       <div class="fr"><p><span class="pk">Any piece - with the eye of your loved ones</span><span class="mb">With the eye of your loved ones</span></p><a href="shop.html" class="shopbtn">Shop <span class="ar">→</span></a></div>
     </div>
     <div class="fg">
@@ -297,7 +315,7 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
       <a href="shop.html#piece-1" class="cd" style="--d:0.20s"><span class="ph"><img src="i/shop/long-b.jpg" alt="Çulpı"><img class="b" src="i/shop/long-on.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="ib"><span class="nm">Çulpı</span><span class="sp"><b data-h="#try-1">Try on</b><b data-h="#buy-1">Buy</b></span><span class="ds">Long chains, sky blue eyes</span></span></span></a>
       <a href="shop.html#piece-2" class="cd" style="--d:0.30s"><span class="ph"><img src="i/shop/head-34.jpg" alt="Tumar"><img class="b" src="i/shop/head-flat.jpg" alt=""><span class="tg">Headpiece</span></span><span class="inf"><span class="ib"><span class="nm">Tumar</span><span class="sp"><b data-h="#try-2">Try on</b><b data-h="#buy-2">Buy</b></span><span class="ds">Chain headpiece</span></span></span></a>
       <a href="shop.html#piece-3" class="cd" style="--d:0.40s"><span class="ph"><img src="i/shop/cuff-a.jpg" alt="Qalqan"><img class="b" src="i/shop/cuff-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="ib"><span class="nm">Qalqan</span><span class="sp"><b data-h="#try-3">Try on</b><b data-h="#buy-3">Buy</b></span><span class="ds">Wide engraved cuff</span></span></span></a>
-      <a href="shop.html" class="ed" style="--d:0.5s"><img src="i/shop/ed-head.jpg" alt=""><span class="cap"><span class="lab">Collection I · Tumar</span><span class="et">May no evil eye touch you</span></span></a>
+      <a href="shop.html" class="ed" style="--d:0.5s"><img src="i/shop/ed-head.jpg" alt=""><span class="cap"><span class="lab">Collection I</span><span class="et">May no evil eye touch you</span></span></a>
       <a href="shop.html#piece-4" class="cd" style="--d:0.6s"><span class="ph"><img src="i/shop/ear-l-on.jpg" alt="Qaraş"><img class="b" src="i/shop/ear-l-pair.jpg" alt=""><span class="tg">Earrings</span></span><span class="inf"><span class="ib"><span class="nm">Qaraş</span><span class="sp"><b data-h="#try-4">Try on</b><b data-h="#buy-4">Buy</b></span><span class="ds">Eye earrings, teardrop</span></span></span></a>
       <a href="shop.html#piece-5" class="cd" style="--d:0.7s"><span class="ph"><img src="i/shop/chain-a.jpg" alt="Yul"><img class="b" src="i/shop/chain-on.jpg" alt=""><span class="tg">Bracelet</span></span><span class="inf"><span class="ib"><span class="nm">Yul</span><span class="sp"><b data-h="#try-5">Try on</b><b data-h="#buy-5">Buy</b></span><span class="ds">Fine chain, eye charm</span></span></span></a>
     </div>
@@ -307,7 +325,7 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
 </div>
 <script>
 const v=document.getElementById('v'),blk=document.getElementById('blk'),nz=document.getElementById('nz'),tc=document.getElementById('tc');
-const T=[...document.querySelectorAll('.t')],t2=document.getElementById('t2');if(innerWidth<761)document.getElementById('t5').dataset.b=innerHeight<700?6.5:6.95;
+const T=[...document.querySelectorAll('.t')],t2=document.getElementById('t2');
 // после 10 с видео заканчивается — держим чёрный экран с шумом 3 с, потом заново
 let extra=0;
 const fin=document.querySelector('.fin'),fh=document.getElementById('fh'),glow=document.getElementById('glow'),pup=document.getElementById('pup'),gl=document.getElementById('gl'),gx=gl.getContext('2d');
@@ -320,7 +338,7 @@ function centre(){const tr=fh.style.transform;fh.style.transform='none';const r=
 let GW=0,GH=0,G=[];
 // в режиме съёмки искры каждый раз одинаковые
 let sd=7;const rnd=/[?&]film/.test(location.search)?()=>(sd=(sd*16807)%2147483647)/2147483647:Math.random;
-function size(){const d=Math.min(2,devicePixelRatio||1);GW=innerWidth;sd=7;GH=innerHeight;gl.width=GW*d;gl.height=GH*d;gx.setTransform(d,0,0,d,0,0);
+function size(){const d=Math.min(1.5,devicePixelRatio||1);GW=innerWidth;sd=7;GH=innerHeight;gl.width=GW*d;gl.height=GH*d;gx.setTransform(d,0,0,d,0,0);
   const n=GW<760?46:95;G=Array.from({length:n},()=>({a:rnd()*6.283,r:.1+rnd()*.72,s:rnd()<.12?1.7:.5+rnd()*.7,p:rnd()*6.283,w:.5+rnd()*1.3,v:.004+rnd()*.01,l:rnd()<.14,c:rnd()<.3?'232,196,150':'206,222,222'}));if(!fin.classList.contains('set'))centre();}
 addEventListener('resize',size);size();(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{if(!fin.classList.contains('set'))centre()});
 // искры продолжают блики последнего кадра и медленно разлетаются от зрачка
@@ -330,6 +348,7 @@ function glints(t){gx.clearRect(0,0,GW,GH);const R=Math.hypot(GW,GH)*.62,cx=GW*.
     if(g.l){const L=10+22*r;gx.strokeStyle='rgba('+g.c+','+o*.4+')';gx.lineWidth=.7;gx.beginPath();gx.moveTo(x,y);gx.lineTo(x+Math.cos(g.a)*L,y+Math.sin(g.a)*L);gx.stroke();}
     else{gx.fillStyle='rgba('+g.c+','+o+')';gx.beginPath();gx.arc(x,y,g.s,0,6.283);gx.fill();if(g.s>1.5){gx.fillStyle='rgba('+g.c+','+o*.13+')';gx.beginPath();gx.arc(x,y,g.s*4,0,6.283);gx.fill();}}}}
 function tick(){
+  if(window.__c==null&&(window.KuzemShell&&KuzemShell.open||document.getElementById('ring')&&!document.documentElement.classList.contains('fly')))return void requestAnimationFrame(tick);
   let t=v.currentTime;
   if(v.ended){t=(v.duration||8)+(performance.now()-extra)/1000;}
   if(window.__c!=null)t=window.__c;// покадровая съёмка ведёт время сама
@@ -343,7 +362,7 @@ function crop(t){return t<2?mix(50,36.5,ss(1,1.8,t)):t<4.3?mix(36.5,69.6,ss(2.75
 let cw='';
 function render(t){
   const cp=innerWidth<=760?crop(t).toFixed(2)+'% 50%':'';if(cp!==cw)v.style.objectPosition=cw=cp;
-  T.forEach(e=>e.classList.toggle('on',t>=+e.dataset.a&&t<+e.dataset.b));t2.classList.toggle('b',t>=2.42);
+  T.forEach(e=>e.classList.toggle('on',t>=+e.dataset.a&&t<+e.dataset.b));t2.classList.toggle('b',t>=2.3);
   fin.classList.toggle('set',t>=9.75);
   document.body.classList.toggle('finon',t>=8.95);
   // кадр зрачка подхватывает ролик и летит дальше, гаснет до ровного тона

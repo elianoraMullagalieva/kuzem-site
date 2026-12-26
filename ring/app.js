@@ -49,12 +49,14 @@ const mk = (s, z = s > 0) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.Hal
 let A = mk(touch ? 2 : 4), F = mk(0, true), B0 = mk(0), B1 = mk(0); const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), qs = new THREE.Scene, qg = new THREE.PlaneGeometry(2, 2);
 const qv = 'varying vec2 u; void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const mixM = new THREE.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, k: { value: 1 } }, vertexShader: qv, fragmentShader: 'uniform sampler2D a,b;uniform float k;varying vec2 u;void main(){gl_FragColor=mix(texture2D(b,u),texture2D(a,u),k);}', depthTest: false });
-const outM = new THREE.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, w: { value: 0 }, dp: { value: new THREE.Vector2 }, dr: { value: .01 }, da: { value: 0 }, dc: { value: new V3 }, ds: { value: 0 }, px: { value: new THREE.Vector2 }, asp: { value: 1 } }, vertexShader: qv, depthTest: false, fragmentShader: `uniform sampler2D a,b;uniform float w;uniform vec2 px;uniform float asp;uniform vec2 dp;uniform float dr,da;uniform vec3 dc;uniform float ds;varying vec2 u;
+const outM = new THREE.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, g: { value: null }, w: { value: 0 }, dp: { value: new THREE.Vector2 }, dr: { value: .01 }, da: { value: 0 }, dc: { value: new V3 }, ds: { value: 0 }, px: { value: new THREE.Vector2 }, asp: { value: 1 } }, vertexShader: qv, depthTest: false, fragmentShader: `uniform sampler2D a,b,g;uniform float w;uniform vec2 px;uniform float asp;uniform vec2 dp;uniform float dr,da;uniform vec3 dc;uniform float ds;varying vec2 u;
 float r(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
-void main(){ vec3 c=mix(texture2D(a,u).rgb,texture2D(b,u).rgb,w); if(dr>.002){ vec3 z=vec3(0.); float j=r(gl_FragCoord.xy); for(int i=0;i<20;i++) z+=texture2D(a,dp+(u-dp)*(1.-dr*(float(i)+j)/20.)).rgb; c=z/20.; } vec3 bl=vec3(0.); for(int i=0;i<12;i++){ float t=float(i)*2.39996; float d=sqrt(float(i)+.5)*3.2; bl+=max(texture2D(a,u+vec2(cos(t),sin(t))*d*px).rgb-.72,0.);} c+=bl/12.*.22;
+void main(){ vec3 c=mix(texture2D(a,u).rgb,texture2D(b,u).rgb,w); if(dr>.002){ vec3 z=vec3(0.); float j=r(gl_FragCoord.xy); for(int i=0;i<20;i++) z+=texture2D(a,dp+(u-dp)*(1.-dr*(float(i)+j)/20.)).rgb; c=z/20.; } c+=texture2D(g,u).rgb*.22;
  vec2 q=(u-.5)*vec2(min(asp,1.4),1.); c*=1.-.38*smoothstep(.28,1.05,length(q)); 
  c=mix(12.92*c,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c)); vec3 lc=dc*(1.-.42*smoothstep(.1,1.05,length((u-.5)*vec2(min(asp,1.6),1.)))); c=mix(c,lc,da); c+=(r(gl_FragCoord.xy)-.5)/200.; gl_FragColor=vec4(c,1.);}` });
-const quad = new THREE.Mesh(qg, mixM); qs.add(quad); const pass = (m, t) => { quad.material = m; gl.setRenderTarget(t); gl.render(qs, quadCam); };
+// свечение бликов считаем в маленьком холсте: на глаз то же самое, видеокарте в разы легче
+const G = mk(0), glowM = new THREE.ShaderMaterial({ uniforms: { a: { value: null }, px: outM.uniforms.px }, vertexShader: qv, depthTest: false, fragmentShader: 'uniform sampler2D a;uniform vec2 px;varying vec2 u;void main(){vec3 bl=vec3(0.);for(int i=0;i<12;i++){float t=float(i)*2.39996;float d=sqrt(float(i)+.5)*3.2;bl+=max(texture2D(a,u+vec2(cos(t),sin(t))*d*px).rgb-.72,0.);}gl_FragColor=vec4(bl/12.,1.);}' }); outM.uniforms.g.value = G.texture;
+const quad = new THREE.Mesh(qg, mixM); qs.add(quad); const pass = (m, t) => { if (m === outM) { glowM.uniforms.a.value = outM.uniforms.a.value; quad.material = glowM; gl.setRenderTarget(G); gl.render(qs, quadCam); } quad.material = m; gl.setRenderTarget(t); gl.render(qs, quadCam); };
 // ---------- тень на столе
 let H0 = mk(0), H1 = mk(0), hm = 0, hi = 0, hs = null; [H0, H1].forEach(t => t.setSize(touch ? 224 : 288, touch ? 224 : 288));
 const shM = mat(qv, SHADOW_FRAG, { uPrev: { value: null }, uTurn: { value: 0 }, uK: { value: 1 } }, { depthTest: false });
@@ -69,9 +71,9 @@ function shade() {
 // ---------- управление
 const rad = Math.PI / 180, S = { yaw: +(Q.get('yaw') ?? (calm ? -3.5 : -62)) * rad, el: +(Q.get('el') ?? (calm ? 20.6 : 25)) * rad, z: +(Q.get('z') ?? 0), vy: 0, ve: 0, vz: 0, f: Q.get('f') || 'ring', tz: null, tyaw: null, tel: null, mode: new V3 };
 let W = 1, H = 1, dpr = 1, maxD = Math.min(devicePixelRatio || 1, Q.has('film') ? 3 : 2), n = 0, dirty = true, drag = false, idle = 0;
-const levels = [1, .86, .74, .64, .55, .48]; let lv = touch ? 1 : maxD > 1.4 ? 2 : 0; if (Q.has('lv')) lv = +Q.get('lv');
+const levels = [1, .86, .74, .64, .55, .48]; let lv = touch ? 2 : maxD > 1.4 ? 4 : 1; /* в движении чёткость ниже, в покое кадр всегда дорисовывается до полной */ if (Q.has('lv')) lv = +Q.get('lv');
 const res = () => { dpr = maxD * levels[lv]; A.setSize(Math.round(W * dpr), Math.round(H * dpr)); }; // чёткость меняем без пересоздания холста
-function size() { if (!innerWidth || !innerHeight) return; W = innerWidth; H = innerHeight; dpr = maxD * levels[lv]; gl.setPixelRatio(maxD); gl.setSize(W, H, false); A.setSize(Math.round(W * dpr), Math.round(H * dpr)); [F, B0, B1].forEach(t => t.setSize(Math.round(W * maxD), Math.round(H * maxD))); cam.aspect = W / H; outM.uniforms.px.value.set(1 / W, 1 / H); outM.uniforms.asp.value = W / H; n = 0; dirty = true; }
+function size() { if (!innerWidth || !innerHeight) return; W = innerWidth; H = innerHeight; dpr = maxD * levels[lv]; gl.setPixelRatio(maxD); gl.setSize(W, H, false); A.setSize(Math.round(W * dpr), Math.round(H * dpr)); [F, B0, B1].forEach(t => t.setSize(Math.round(W * maxD), Math.round(H * maxD))); G.setSize(Math.ceil(W / 2), Math.ceil(H / 2)); cam.aspect = W / H; outM.uniforms.px.value.set(1 / W, 1 / H); outM.uniforms.asp.value = W / H; n = 0; dirty = true; }
 addEventListener('resize', size);
 // короткое касание зрачка это вход, движение пальцем это вращение
 let tap = null; const inPupil = e => { const h = window.KUZEM && KUZEM.hole, el = document.querySelector('#in'); return !!h && !!el && el.classList.contains('yes') && Math.hypot(e.clientX - h[0], e.clientY - h[1]) < Math.max(34, h[2] * 1.1); };
@@ -126,11 +128,11 @@ function place(dt) {
   [ring, eye, back].forEach(o => o.material.uniforms.uModelRot.value.copy(U.uRingRot.value)); drop.material.uniforms.uModelRot.value.setFromMatrix4(dropG.matrixWorld); gem.material.uniforms.uGemRot.value.setFromMatrix4(dropG.matrixWorld);
 }
 const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
-let off = 0, offW = 0, was = false, warm = 0, last = performance.now(), fps = [], slow = 0, NMAX = 40; window.KUZEM = { S, stat: { fps: 0 }, U, frames: () => Q.has('shot') && !Q.has('lite') && !KUZEM.rich ? 0 : n, low: () => tmp.set(0, -7.75, 1.4).applyMatrix4(dropG.matrixWorld).project(cam).y * -H / 2 + H / 2, form: setForm, tint: async (a, b, k) => { await need(a); await need(b); U.uIris.value = bank[a]; U.uIris2.value = bank[b]; U.uMix.value = k; }, gl, lv: () => lv, size: () => [A.width, A.height], full: () => [F.width, F.height], LG, shoot: (y, e, z, f, dt, k) => { S.yaw = y; S.el = e; S.z = z; S.f = f; swing(dt); place(dt); n = 0; for (let i = 0; i < k; i++) frame(false); return canvas.toDataURL('image/jpeg', .95); } };
+let off = 0, offW = 0, was = false, warm = 0, last = performance.now(), fps = [], slow = 0, NMAX = 24; window.KUZEM = { S, stat: { fps: 0 }, U, frames: () => Q.has('shot') && !Q.has('lite') && !KUZEM.rich ? 0 : n, low: () => tmp.set(0, -7.75, 1.4).applyMatrix4(dropG.matrixWorld).project(cam).y * -H / 2 + H / 2, form: setForm, tint: async (a, b, k) => { await need(a); await need(b); U.uIris.value = bank[a]; U.uIris2.value = bank[b]; U.uMix.value = k; }, gl, lv: () => lv, size: () => [A.width, A.height], full: () => [F.width, F.height], LG, shoot: (y, e, z, f, dt, k) => { S.yaw = y; S.el = e; S.z = z; S.f = f; swing(dt); place(dt); n = 0; for (let i = 0; i < k; i++) frame(false); return canvas.toDataURL('image/jpeg', .95); } };
 const shift = () => { if (off < .004) return; const e = cam.projectionMatrix.elements; if (W / H < .8) e[9] -= .46 * off; else if (W > 700) e[8] -= Math.min(.34, 380 / W) * off; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); };
-let soft = -1e9;
+let soft = -1e9, odd = false;
 function frame(moving) {
-  if (!DW || DW.t < .25) shade();
+  if ((!DW || DW.t < .25) && !(moving && lv > 2 && hs && (odd = !odd))) shade(); // на загруженном устройстве тень через кадр
   if (moving) { if (n > 6) soft = performance.now(); U.uSteps.value = DV ? 12 : lv > 2 ? 16 : 22; cam.clearViewOffset(); cam.updateProjectionMatrix(); shift(); gl.setRenderTarget(A); if (DW && DW.full) { gl.setClearColor(0, 1); gl.clear(); } else { gl.clear(); gl.render(scene, cam); } const sw = Q.has('film') ? 0 : Math.max(0, 1 - (performance.now() - soft) / 110); outM.uniforms.a.value = A.texture; outM.uniforms.b.value = sw ? B1.texture : A.texture; outM.uniforms.w.value = sw; pass(outM, null); return; }
   U.uSteps.value = 28;
   if (!n) { cam.clearViewOffset(); } else { const w = gl.domElement.width, h = gl.domElement.height; cam.setViewOffset(w, h, halton(n, 2) - .5, halton(n, 3) - .5, w, h); }
@@ -186,26 +188,28 @@ function loop(now) {
   if (swing(dt)) mv = true; if (fw.distanceToSquared(S.f === 'drop' ? dropP : eyeP) > 1e-5) mv = true;
   if (invite(dt, now)) mv = true;
   if (Q.has('spin')) { S.yaw += dt * +Q.get('spin'); mv = true; }
-  if (mv) { place(dt); n = 0; frame(true); } else if (n < NMAX) frame(false); else if (open_ > .1 && !Q.has('piece')) pass(outM, null); // точка дышит, само кольцо не пересчитываем
+  if (mv) { place(dt); n = 0; frame(true); } else if (n < NMAX) frame(false); // дальше кадр готов, видеокарта отдыхает
   // подбираем чёткость под устройство, только пока кольцо в движении
-  if (mv && was && raw < 250 && warm++ > 25) { fps.push(raw); if (fps.length > 30) { const m = fps.reduce((a, b) => a + b) / fps.length; KUZEM.stat.fps = 1000 / m; fps = []; if (!Q.has('lv')) { slow = m > 18.4 ? slow + 1 : 0; if (slow > 1 && lv < levels.length - 1) { slow = 0; warm = 10; lv++; res(); } } } }
+  if (mv && was && raw < 250 && warm++ > 8) { fps.push(raw); if (fps.length > 14) { const m = fps.reduce((a, b) => a + b) / fps.length; KUZEM.stat.fps = 1000 / m; fps = []; if (!Q.has('lv')) { slow = m > 18.4 ? slow + 1 : 0; if (slow > 0 && lv < levels.length - 1) { slow = 0; warm = 4; lv++; res(); } } } }
   was = mv; requestAnimationFrame(loop);
 }
 size(); if (intro != null) pose(0); place(0); D.py = S.yaw; // материалы готовим в фоне и сразу под те холсты, в которые рисуем: иначе видеокарта собирает их второй раз и всё замирает
 performance.mark('kuzem-c0'); gl.setRenderTarget(F); await gl.compileAsync(scene, cam); performance.mark('kuzem-c1');
-quad.material = mixM; gl.setRenderTarget(B0); await gl.compileAsync(qs, quadCam); quad.material = outM; gl.setRenderTarget(null); await gl.compileAsync(qs, quadCam); performance.mark('kuzem-c2');
+quad.material = mixM; gl.setRenderTarget(B0); await gl.compileAsync(qs, quadCam); quad.material = glowM; gl.setRenderTarget(G); await gl.compileAsync(qs, quadCam); quad.material = outM; gl.setRenderTarget(null); await gl.compileAsync(qs, quadCam); performance.mark('kuzem-c2');
 // подробная сетка и карта серебра. Пока они едут, гость видит заранее снятое вращение (#p)
 const rich = async () => { const [f, sl] = await Promise.all([load('assets/full.kz'), tex('assets/silver.webp', rep)]); gl.initTexture(sl); ring.geometry.dispose(); drop.geometry.dispose(); ring.geometry = f.geo.ring; drop.geometry = f.geo.drop; U.uTex.value.dispose(); U.uTex.value = sl; dirty = true; performance.mark('kuzem-full'); KUZEM.rich = true; };
 const pv = document.querySelector('#p'), rolling = intro != null && pv && !pv.paused && !pv.error; if (rolling) pv.playbackRate = PR; frame(true); performance.mark('kuzem-c3'); await new Promise(requestAnimationFrame); frame(false); n = 0; performance.mark('kuzem-c4');
 const more = Q.has('lite') ? Promise.resolve() : rich().catch(() => {});
 if (rolling) {
   // передача: 3D готово, поза та же, что в кадре ролика
-  await Promise.race([more, new Promise(r => setTimeout(r, 3500))]); frame(true);
-  while (!pv.ended && pv.currentTime < 1.6) await new Promise(requestAnimationFrame);
+  await Promise.race([more, new Promise(r => setTimeout(r, 6000))]); frame(true);
+  // ролик доигрывает поворот до конца, живое 3D подхватывает уже стоящее кольцо. Взялись за кольцо раньше, отдаём сразу
+  let grab = false; canvas.addEventListener('pointerdown', () => { grab = true; }, { once: true });
+  while (!grab && !pv.ended && !pv.paused && pv.currentTime < 2.9) await new Promise(requestAnimationFrame);
   intro = Math.min(pv.currentTime, 2.94); pose(intro); swing(1 / 60); D.vx = D.vz = D.pv = 0; D.py = S.yaw; open_ = (U.uPup.value - 1.18) / 1.04; quiet = 2; place(0); n = 0; frame(true);
 }
 document.documentElement.classList.add('on'); performance.mark('kuzem-live'); last = performance.now(); if (!Q.has('film')) requestAnimationFrame(loop);
-if (rolling) setTimeout(() => pv.pause(), 900);
+if (rolling) setTimeout(() => { pv.pause(); pv.style.display = 'none'; }, 900);
 if (Q.has('c')) { const k = COLORS[+Q.get('c')]; await need(k); color(k, true); }
 // остальные радужки грузим, когда кольцо в покое
 (function calmly() { if (Q.has('lite') || DW) return; if (KUZEM.moving() && !Q.has('film')) return setTimeout(calmly, 250); more.then(async () => { for (const k of COLORS) await need(k); }).catch(() => {}); })();

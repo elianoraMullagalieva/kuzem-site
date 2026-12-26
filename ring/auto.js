@@ -21,7 +21,7 @@ function step(now){
 // музыка: кнопка слева сверху, первое касание кольца включает, цвет меняет инструменты, вращение звенит серебром
 if(snd){var sb=snd.button(document);sb.id='snd';document.body.appendChild(sb);
   ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){addEventListener(n,function f(e){if(e.target.closest&&e.target.closest('#snd'))return;if(e.type==='keydown'&&/^(Tab|Shift|Meta|Control|Alt|Escape)$/.test(e.key))return;snd.touch();if(snd.running)removeEventListener(n,f,true)},true)});
-  if(!piece){snd.auto();if(!snd.muted)document.getElementById('hint').textContent={ru:'Поверни кольцо, и зазвучит музыка',tt:'Йөзекне бор, музыка уяныр'}[window.KUZEM_LANG]||'Turn the ring to wake the music'}
+  if(!piece){snd.prime&&snd.prime();snd.auto();if(!snd.muted)document.getElementById('hint').textContent={ru:'Поверни кольцо, и зазвучит музыка',tt:'Йөзекне бор, музыка уяныр'}[window.KUZEM_LANG]||'Turn the ring to wake the music'}
   document.querySelectorAll('[data-color]').forEach(function(b){b.addEventListener('click',function(){snd.color(b.dataset.color)})});
   document.getElementById('own').addEventListener('click',function(){snd.color('own')});
   bs.forEach(function(b){b.addEventListener('click',function(){snd.form(+b.dataset.form)})});

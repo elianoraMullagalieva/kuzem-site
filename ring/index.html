@@ -2,7 +2,7 @@
 <link rel="preload" as="image" href="assets/poster-w.webp" media="(min-aspect-ratio:867/1000)" fetchpriority="high"><link rel="preload" as="image" href="assets/poster-h.webp" media="(max-aspect-ratio:867/1000)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../i/font/kuzem-tumar.woff2" crossorigin>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<link rel="modulepreload" href="app.js"><link rel="modulepreload" href="mesh.js"><link rel="modulepreload" href="shaders.js"><link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><script>window.KZ={};['lite','sdf'].forEach(function(k){(KZ['assets/'+k+'.kz']=fetch('assets/'+k+'.kz').then(function(r){if(!r.ok)throw r.status;return r.blob()})).catch(function(){})})</script>
+<link rel="modulepreload" href="app.js?v=11"><link rel="modulepreload" href="mesh.js?v=10"><link rel="modulepreload" href="shaders.js?v=10"><link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><script>window.KZ={};['lite','sdf'].forEach(function(k){(KZ['assets/'+k+'.kz']=fetch('assets/'+k+'.kz').then(function(r){if(!r.ok)throw r.status;return r.blob()})).catch(function(){})})</script>
 <style>
 @font-face{font-family:Kuzem;src:url(../i/font/kuzem-tumar.woff2) format("woff2");font-display:swap}
 :root{--l:#f1eadb;--o:#4e523a;--b:#5b1626;--sb:env(safe-area-inset-bottom,0px);--e:cubic-bezier(.2,.7,.1,1)}
@@ -80,4 +80,4 @@ if(parent!==window&&!/[?&](film|piece|shot)/.test(location.search))d.classList.a
 function old(){if(!d.classList.contains('on'))d.classList.add('old')}addEventListener('unhandledrejection',old);addEventListener('error',old);if(!window.DecompressionStream||!HTMLScriptElement.supports||!HTMLScriptElement.supports('importmap'))old()})()</script>
 <script>(function(){var q=new URLSearchParams(location.search),l=q.get('lang')||'ru',T={ru:['Войти','Поверни кольцо','Свой глаз'],tt:['Кер','Йөзекне борып кара','Үз күзең']}[l],$=function(s){return document.querySelector(s)};
 var NM={cup:'К\uE012ЗЕМ',tat:'КҮЗЕМ',v:'К\uE013ЗЕМ',eye:'К\uE014ЗЕМ'}[q.get('name')||'v'];if(NM)$('.logo').textContent=NM;if(T){document.documentElement.lang=l;$('#go span').textContent=$('#in span').textContent=T[0];$('#hint').textContent=T[1];$('#own span:last-child').textContent=T[2]}window.KUZEM_LANG=l;
-$('#in').addEventListener('click',function(e){e.preventDefault();$('#go').click()})})()</script><script type="module" src="app.js?v=10"></script><script src="../snd/sound.js?v=10"></script><script src="auto.js?v=10"></script></body></html>
+$('#in').addEventListener('click',function(e){e.preventDefault();$('#go').click()})})()</script><script type="module" src="app.js?v=11"></script><script src="../snd/sound.js?v=11"></script><script src="auto.js?v=11"></script></body></html>
