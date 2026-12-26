@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KÜZEM · видео в макете</title>
-<link rel="preload" as="font" type="font/woff2" href="i/font/kuzem-eyes.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="i/font/manrope.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="i/font/kuzem-eyes.woff2?v=2" crossorigin><link rel="preload" as="font" type="font/woff2" href="i/font/manrope.woff2" crossorigin>
 <style>/* два шрифта сайта лежат рядом: Kuzem для слов, Manrope для мелкого */@font-face{font-family:Manrope;src:url(i/font/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}</style>
 <style>
 :root{--fg:#efe8dc;--line:rgba(239,232,220,.24)}
@@ -98,7 +98,7 @@ nav a,nav a:visited{color:inherit;text-decoration:none}
 .fin .inf{padding:12px 14px 14px;min-height:0}.fin .nm{font-size:20px}}
 
 /* v5: тоньше и мельче, выход из зрачка через блики */
-@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-eyes.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Kuzem Serif Light';src:url(i/font/kuzem-eyes.woff2?v=2) format('woff2');font-display:block}
 body.instr{--hs:clamp(40px,min(5.8vw,10.5vh),96px)}
 body.instr .h{font-family:'Kuzem Serif Light',serif!important;font-size:clamp(36px,3.9vw,66px)!important;line-height:.96!important;letter-spacing:.012em!important;font-synthesis:none}
 body.instr .rax .h,body.instr .fin .h{font-size:var(--hs)!important;line-height:.95!important;white-space:nowrap}
@@ -133,7 +133,7 @@ video{will-change:transform}
 .fin .ph{width:100%}.fin .cd,.fin .ed{transition-duration:.9s}
 @media (min-width:761px) and (max-width:1100px){.fin .ph{min-height:0}}
 @media (max-width:760px){header{padding:20px 18px!important}header nav a:first-child{padding-left:0}.t:not(.first):not(.fin):not(.rax){bottom:62px!important}}
-@font-face{font-family:'Kuzem Thin';src:url(i/font/kuzem-eyes.woff2) format('woff2')}
+@font-face{font-family:'Kuzem Thin';src:url(i/font/kuzem-eyes.woff2?v=2) format('woff2')}
 .logo{font-family:'Kuzem Thin','Kuzem Serif Light',serif!important;font-style:normal!important;font-size:27px!important;line-height:1.3!important;letter-spacing:.03em!important}
 </style>
 <style>
@@ -197,14 +197,15 @@ html:not(.fly):not(.film):has(#ring) .stage{visibility:hidden}html:has(#shop.on)
 #t2:not(.b) .two span+span,#t2.b .two span:first-child{opacity:0}
 #t2:not(.on) .two span,#t2:not(.on).b .two span+span{opacity:0}.t[data-a="99"]{display:none}
 .ln{display:block;white-space:nowrap}
+/* телефон: фразы по центру */@media(max-width:760px){#t2.t,#gz.t.t,#t5.t.t,#t6.t{text-align:center;left:20px!important;right:20px!important}#t2 .two{justify-items:center}body.instr #t2 .lab,body.instr #gz .h.h,body.instr #t5 .h.h,body.instr #t6 .h.h{text-align:center!important;max-width:none!important;width:100%!important}body.instr #gz .h.h,body.instr #t5 .h.h,body.instr #t6 .h.h{line-height:1.16!important}}
 @media(min-width:761px){#t1 .lab{position:relative;top:-9px}}
 @media(min-width:761px){#t6.t{left:44px;right:auto}}
-@media(max-width:760px){#t6.t{display:block!important;left:20px!important;right:20px!important;bottom:32px!important}#t5.t.t{bottom:32px!important}body.instr #t5 .h.h,body.instr #t6 .h.h,body.instr #gz .h.h{font-size:min(40px,10.4vw)!important;line-height:1!important;letter-spacing:.012em!important}}
+@media(max-width:760px){#t6.t{display:block!important;left:20px!important;right:20px!important;bottom:32px!important}#t5.t.t{bottom:32px!important}body.instr #t5 .h.h,body.instr #t6 .h.h,body.instr #gz .h.h{font-size:min(40px,10.4vw)!important;line-height:1.16!important;letter-spacing:.012em!important}}
 @media(prefers-reduced-motion:reduce){.t .lab,.t .ln,.t .h,.two span{filter:none!important;transform:none!important}}
 </style><link rel="stylesheet" href="angles.css?v=13">
 </head>
 <body class="instr">
-<script src="ru.js?v=16"></script><script src="snd/sound.js?v=11"></script>
+<script src="ru.js?v=17"></script><script src="snd/sound.js?v=11"></script>
 <script>
 /* Кольцо на время загрузки. Фильм качается следом и ждёт входа. Из каталога сразу открывается фильм */
 (function(){

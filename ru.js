@@ -12,8 +12,8 @@ function tr(s){var k=s.trim();if(!k)return s;if(!en){if(T[k])return s.replace(k,
   k.indexOf(' pieces are yours.')>0&&(s=s.replace(/(\d+) pieces are yours\./,'Украшений: $1.'));
   if(/^(Ring|Earrings?|Bracelet|Headpiece|Ear cuff)(, |$)/.test(k))s=s.replace(/Ear cuff|Earrings|Earring|Bracelet|Headpiece|Ring/,function(m){return T[m]}).replace('grey iris','серая радужка').replace('brown iris','карая радужка').replace('hazel iris','ореховая радужка').replace('blue iris','голубая радужка').replace('narrow eye','узкий глаз').replace('collection eye','глаз коллекции').replace('wide eye','широкий глаз').replace(/size (\d+)/,'размер $1').replace(/“(.*)” inside/,'внутри «$1»')}
   if(!lat)N.forEach(function(n){s=s.split(n[0]).join(n[1])});return s}
-// глазики: не больше одного места на фразу. Над Ү в крупных словах и вместо краткой в «Выбирай», больше нигде
-function eyes(s,p){if(en||lat||!p||!p.closest||!p.closest('.t:not(.fin) .h,#fh,h1'))return s;return s.replace(/[\uE013Ү]/,'\uE015').replace(/Выбирай/,'Выбира\uE018')}
+// глазики: не больше одного места на фразу. Над Ү в крупных словах и над «У» (форму, уникальный), в «О» (который), больше нигде
+function eyes(s,p){if(en||lat||!p||!p.closest||!p.closest('.t:not(.fin) .h,#fh,h1'))return s;return s.replace(/[\uE013Ү]/,'\uE015').replace(/форму/,'форм\uE019').replace(/уникальный/,'\uE019никальный').replace(/который/,'к\uE01Aторый')}
 function walk(e){if(e.nodeType===3){if(/^(SCRIPT|STYLE)$/.test((e.parentNode||{}).nodeName))return;var v=eyes(tr(e.nodeValue),e.parentNode);if(v!==e.nodeValue)e.nodeValue=v;return}if(e.nodeType!==1||/^(SCRIPT|STYLE|IFRAME)$/.test(e.nodeName))return;var p=e.getAttribute('placeholder');if(p&&!en&&T[p])e.setAttribute('placeholder',T[p]);[].slice.call(e.childNodes).forEach(walk)}
 if(!en)document.documentElement.lang='ru';window.KUZEM_LANG=en?'en':'ru';
 walk(document.body);new MutationObserver(function(L){L.forEach(function(m){[].forEach.call(m.addedNodes,walk)})}).observe(document.body,{childList:true,subtree:true})})();
