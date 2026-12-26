@@ -374,6 +374,6 @@ window.KuzemShell={get open(){return !!f},story:function(){close(true);history.p
 addEventListener('popstate',function(e){(e.state&&e.state.shop)?open('',false):close(false)});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="shop.html"]'),b=e.target.closest('[data-h]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();open(b?b.dataset.h:a.hash,true)});
 if(location.hash==='#shop'){document.getElementById('v').src=window.filmSrc;open('',false);S&&S.auto()}})();</script>
-<script src="angles.js?v=13"></script><script>document.querySelectorAll('.fin .cd').forEach(function(c){var m=c.querySelector('.ph img');KuzemTurn(c.querySelector('.ph'),KuzemSets[m.alt.normalize('NFC')])})</script>
+<script src="angles.js?v=14"></script><script>document.querySelectorAll('.fin .cd').forEach(function(c){var m=c.querySelector('.ph img');KuzemTurn(c.querySelector('.ph'),KuzemSets[m.alt.normalize('NFC')])})</script>
 </body>
 </html>
