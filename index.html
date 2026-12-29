@@ -227,7 +227,7 @@ function load(u,last){var v=document.getElementById('v'),ac=window.AbortControll
     return (function next(){return R.read().then(function(x){if(x.done)return new Blob(C,{type:'video/mp4'});C.push(x.value);g+=x.value.length;if(n)got=g/n;
       var dt=(performance.now()-t0)/1000;if(n&&dt>2.5&&g/n<.9&&dt*(n/g)>(last?25:14)){slow=true;ac.abort();throw 0}return next()})})()})
   .then(function(b){v.preload='auto';if(off||v.src)return;v.src=URL.createObjectURL(b);v.load();if(want)v.play().catch(function(){})})
-  .catch(function(){if(off)return;if(slow&&!last){var w='i/film-web.mp4?v=7';if(u!==w){got=0;return load(w,true)}}direct();if(want)v.play().catch(function(){})})}
+  .catch(function(){if(off)return;if(slow&&!last){var w=window.filmTall?u:'i/film-web.mp4?v=8';if(u!==w){got=0;return load(w,true)}}direct();if(want)v.play().catch(function(){})})}
 function tell(){if(live&&ring)ring.contentWindow.postMessage('kuzem:site-ready','*')}
 if(!from){ring=document.createElement('iframe');ring.id='ring';ring.title='Küzem ring';ring.src='ring/index.html'+(location.search?location.search+'&v=11':'?v=11');document.body.appendChild(ring)}
 addEventListener('DOMContentLoaded',function(){
@@ -254,7 +254,7 @@ function shoot(){var v=document.getElementById('v'),r=ring,w=r.contentWindow,d=d
   [d,w.document].forEach(function(q){[].forEach.call(q.querySelectorAll('.snd'),function(b){b.classList.add('on')})});at0();
   function at0(){if(!w.KUZEM||!w.KUZEM.film)return setTimeout(at0,30);at(0);(function wait(){if(!ready())return setTimeout(wait,60);
     window.KuzemFilm={ready:true,video:V0,at:function(t,fine){at(t,fine);var c=Math.max(0,t-V0),h=Math.max(0,t-pt);pt=t;return new Promise(function(y){var go=function(){requestAnimationFrame(function(){d.getAnimations().forEach(function(a){a.pause();a.currentTime=(+a.currentTime||0)+h*1000});requestAnimationFrame(y)})};
-      window.__c=c;render(c);c=Math.min(Math.floor(c*24+1e-6)/24,8)+.001;if(Math.abs(v.currentTime-c)<.0005)return go();v.addEventListener('seeked',go,{once:true});v.currentTime=c})}};
+      window.__c=c;render(ot(c));c=Math.min(Math.floor(c*24+1e-6),198)/24+.001;if(Math.abs(v.currentTime-c)<.0005)return go();v.addEventListener('seeked',go,{once:true});v.currentTime=c})}};
     if(/[?&]step/.test(location.search))return;
     var t0=0;setTimeout(function(){requestAnimationFrame(function run(n){t0=t0||n;var t=(n-t0)/1000;at(t);if(!on&&t>=V0){on=true;v.play().catch(function(){})}if(!r.end)requestAnimationFrame(run);else{r.remove();ring=null;st.inert=false}})},400)})()}}
 addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)return;if(e.data==='kuzem:open')return reveal(ring,document.getElementById('v'));
@@ -266,7 +266,9 @@ addEventListener('message',function(e){if(!ring||e.source!==ring.contentWindow)r
 <div class="stage">
 
   <video id="v" poster="i/film-poster-4k.jpg" muted playsinline preload="auto"></video>
-  <script>/* 4K Topaz на больших экранах, лёгкая 1080p на телефонах и медленной сети */(function(){var v=document.getElementById('v'),c=navigator.connection||{},big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800&&innerWidth>760&&!c.saveData&&!/2g/.test(c.effectiveType||'');window.filmSrc=big?'i/film-4k.mp4?v=7':'i/film-web.mp4?v=7';})();</script>
+  <script>/* 4K Topaz на больших экранах, вертикальный ролик на телефонах, лёгкая 1080p на медленной сети */(function(){var v=document.getElementById('v'),c=navigator.connection||{},big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800&&innerWidth>760&&!c.saveData&&!/2g/.test(c.effectiveType||'');function pick(){var tall=innerWidth<=760&&innerWidth/innerHeight<=.75;window.filmTall=tall;return window.filmSrc=tall?'i/film-phone.mp4?v=8':big?'i/film-4k.mp4?v=8':'i/film-web.mp4?v=8'}pick();
+  // экран повернули: берём ролик под новую форму с той же секунды
+  addEventListener('resize',function(){var was=window.filmTall,src=v.src,t=v.currentTime,go=!v.paused;if(pick()&&was===window.filmTall||!src||v.ended)return;v.src=window.filmSrc;v.addEventListener('loadedmetadata',function(){v.currentTime=t;if(go)v.play().catch(function(){})},{once:true});v.load()})})();</script>
   <div class="sh"></div>
   <img class="pup" id="pup" src="i/pupil.jpg?v=6" alt="">
   <div class="black" id="blk"></div>
@@ -348,11 +350,14 @@ function glints(t){gx.clearRect(0,0,GW,GH);const R=Math.hypot(GW,GH)*.62,cx=GW*.
     if(o<.02)continue;
     if(g.l){const L=10+22*r;gx.strokeStyle='rgba('+g.c+','+o*.4+')';gx.lineWidth=.7;gx.beginPath();gx.moveTo(x,y);gx.lineTo(x+Math.cos(g.a)*L,y+Math.sin(g.a)*L);gx.stroke();}
     else{gx.fillStyle='rgba('+g.c+','+o+')';gx.beginPath();gx.arc(x,y,g.s,0,6.283);gx.fill();if(g.s>1.5){gx.fillStyle='rgba('+g.c+','+o*.13+')';gx.beginPath();gx.arc(x,y,g.s*4,0,6.283);gx.fill();}}}}
+// в ролик вставлены 6 недостающих кадров; ot переводит его время в прежнее, чтобы тексты стояли на своих местах
+const KF=[49,73,78,97,121,145];
+function ot(x){const f=x*24;let i=0;for(;i<6;i++){const s=KF[i]-1+i;if(f<=s)break;if(f<s+2)return(KF[i]-1+(f-s)/2)/24}return(f-i)/24}
 function tick(){
   if(window.__c==null&&(window.KuzemShell&&KuzemShell.open||document.getElementById('ring')&&!document.documentElement.classList.contains('fly')))return void requestAnimationFrame(tick);
-  let t=v.currentTime;
-  if(v.ended){t=(v.duration||8)+(performance.now()-extra)/1000;}
-  if(window.__c!=null)t=window.__c;// покадровая съёмка ведёт время сама
+  let t=ot(v.currentTime);
+  if(v.ended){t=ot(v.duration||8.25)+(performance.now()-extra)/1000;}
+  if(window.__c!=null)t=ot(window.__c);// покадровая съёмка ведёт время сама
   window.__t=t;
   render(t);
   requestAnimationFrame(tick);
@@ -362,20 +367,20 @@ const mix=(a,b,k)=>a+(b-a)*k;
 function crop(t){return t<2?mix(50,36.5,ss(1,1.8,t)):t<4.3?mix(36.5,69.6,ss(2.75,4.05,t)):mix(69.6,50,ss(4.8,6.1,t))}
 let cw='';
 function render(t){
-  const cp=innerWidth<=760?crop(t).toFixed(2)+'% 50%':'';if(cp!==cw)v.style.objectPosition=cw=cp;
+  const cp=innerWidth<=760&&!window.filmTall?crop(t).toFixed(2)+'% 50%':'';if(cp!==cw)v.style.objectPosition=cw=cp;
   T.forEach(e=>e.classList.toggle('on',t>=+e.dataset.a&&t<+e.dataset.b));t2.classList.toggle('b',t>=2.3);
   fin.classList.toggle('set',t>=9.75);
   document.body.classList.toggle('finon',t>=8.95);
   // кадр зрачка подхватывает ролик и летит дальше, гаснет до ровного тона
-  const q=Math.max(0,t-7.6);
-  pup.style.opacity=t<7.58?0:1; pup.style.transform='scale('+(1+1.75*(1-Math.exp(-q*1.7))+q*.02)+')';
+  const q=Math.max(0,t-7.625);
+  pup.style.opacity=t<7.624?0:1; pup.style.transform='scale('+(1+1.75*(1-Math.exp(-q*1.7))+q*.02)+')';
   blk.style.opacity=.5*ss(7.7,8.5,t)+.3*ss(8.7,10.6,t);
   glow.style.opacity=.4*ss(8,9,t);
   const g=ss(7.6,8.3,t)*(1-.3*ss(9.8,11.4,t)); gl.style.opacity=g; if(g>0)glints(t);
   nz.style.opacity=ss(7.8,8.8,t)*.22;
   tc.textContent='00:'+String(Math.min(99,Math.floor(t))).padStart(2,'0');
 }
-window.seekTo=t=>{v.pause(); v.currentTime=Math.min(t,8); render(t);};
+window.seekTo=t=>{v.pause(); v.currentTime=Math.min(t,8.25); render(ot(t));};
 requestAnimationFrame(tick);
 const CD=[...document.querySelectorAll('.fin .cd')];CD.forEach(c=>c.addEventListener('mouseenter',()=>CD.forEach(x=>x.classList.toggle('hov',x===c))));document.querySelector('.fin .fg').addEventListener('mouseleave',()=>CD.forEach(x=>x.classList.remove('hov')));
 </script>
